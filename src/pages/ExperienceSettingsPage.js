@@ -7,7 +7,7 @@ import {normalizeExperience} from '../utils/experience';
 import './ExperienceOnboardingPage.css';
 
 const modules=['food','workout','weight','coach'];
-const modes=['simple','normal','complete'];
+const modes=['simple','complete'];
 const languages=[['pt','Português'],['en','English'],['es','Español'],['fr','Français']];
 
 export default function ExperienceSettingsPage() {
@@ -23,7 +23,7 @@ export default function ExperienceSettingsPage() {
     event.preventDefault();if(busy)return;
     setBusy(true);setMessage('');setError('');
     try{
-      const result=await state.save({...draft,completed:true});
+      const result=await state.save({...draft,mode:draft.mode==='simple'?'simple':'complete',completed:true});
       setMessage(result.source==='server'?'settings.saved':'settings.local');
     }catch{setError(t('experience.error'));}
     finally{setBusy(false);}
@@ -54,7 +54,7 @@ export default function ExperienceSettingsPage() {
           <div className="gg-experience-heading"><span>02 / {t('settings.mode')}</span><h2>{t('experience.complexity')}</h2></div>
           <div className="gg-experience-modes">
             {modes.map(key=><label key={key} className="gg-experience-mode">
-              <input type="radio" name="experience-mode" checked={draft.mode===key} disabled={busy}
+              <input type="radio" name="experience-mode" checked={(draft.mode==='simple'?'simple':'complete')===key} disabled={busy}
                 onChange={()=>setDraft(old=>({...old,mode:key}))}/>
               <span><strong>{t('experience.'+key)}</strong><small>{t('experience.'+key+'Detail')}</small></span>
             </label>)}

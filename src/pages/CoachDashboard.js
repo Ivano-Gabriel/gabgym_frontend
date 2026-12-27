@@ -16,6 +16,7 @@ export default function CoachDashboard(){
   const [students,setStudents]=useState([]);
   const [activeId,setActiveId]=useState(null);
   const [day,setDay]=useState(null);
+  const [detailKey,setDetailKey]=useState('');
   const [timeline,setTimeline]=useState([]);
   const [entryKind,setEntryKind]=useState('MESSAGE');
   const [entryText,setEntryText]=useState('');
@@ -56,9 +57,9 @@ export default function CoachDashboard(){
   useEffect(()=>{
     let alive=true;
     if(!selectedId){setDay(null);setTimeline([]);return undefined;}
-    setDetailLoading(true);
+    setDay(null);setTimeline([]);setDetailLoading(true);
     Promise.all([getCoachDay(selectedId,date||undefined),getPersonalTimeline(selectedId)])
-      .then(([d,t])=>{if(!alive)return;setDay(d.data);setTimeline(Array.isArray(t.data)?t.data:[]);})
+      .then(([d,t])=>{if(!alive)return;setDetailKey(selectedId+":"+date);setDay(d.data);setTimeline(Array.isArray(t.data)?t.data:[]);})
       .catch(()=>{if(alive){setError('Não foi possível consultar este aluno. Talvez o vínculo tenha sido revogado.');setDay(null);setTimeline([]);}})
       .finally(()=>{if(alive)setDetailLoading(false);});
     return()=>{alive=false;};
@@ -151,13 +152,15 @@ export default function CoachDashboard(){
                 <button type="button" onClick={()=>{setDate('');refresh();}}>HOJE / ATUALIZAR</button>
               </div>
               {detailLoading&&<p role="status">Consultando registros autorizados…</p>}
-              {day&&!detailLoading&&<>
+              {day&&detailKey===selectedId+":"+date&&!detailLoading&&<>
                 <div className="gg-coach-metrics">
                   <div><FiCoffee aria-hidden="true"/><span>COMIDA DO DIA</span><strong>{n(day.calories)} kcal</strong></div>
                   <div><FiDroplet aria-hidden="true"/><span>ÁGUA</span><strong>{n(day.waterMl)} ml</strong></div>
                   <div><FiActivity aria-hidden="true"/><span>TREINOS / CARDIO</span><strong>{n(day.exercises)}</strong></div>
                 </div>
-                <div className="gg-coach-details-grid">
+                <details className="gg-coach-expand" key={selectedId}>
+                  <summary>Detalhes de {selected.name||selected.username}</summary>
+                  <div className="gg-coach-details-grid">
                   <div className="gg-coach-panel">
                     <h3>DIÁRIO DO DIA</h3>
                     {day.logs?.length?day.logs.map((row,i)=><div className="gg-coach-row" key={i}>
@@ -173,13 +176,14 @@ export default function CoachDashboard(){
                     </div>):<p>Nenhuma meta cadastrada.</p>}
                   </div>
                 </div>
+                </details>
               </>}
               <div className="gg-coach-thread">
                 <h3>CONVERSAS, PLANOS E ANOTAÇÕES</h3>
                 <p>Mensagens e alertas são internos; ainda não são notificações push. Propostas dependem da aprovação do aluno.</p>
                 {timeline.length===0&&<p>Sem mensagens registradas.</p>}
                 <div className="gg-coach-messages">
-                  {timeline.map(row=><article key={row.id} className={'gg-coach-message'+(row.mine?' is-mine':'')}>
+                  {detailKey===selectedId+":"+date&&timeline.map(row=><article key={row.id} className={'gg-coach-message'+(row.mine?' is-mine':'')}>
                     <span>{row.mine?'VOCÊ':'ALUNO'} / {kindLabels[row.kind]||row.kind}</span>
                     <p>{row.content}</p>
                     {row.kind==='PLAN'&&<small>PLANO: {row.status==='PENDING'?'AGUARDANDO APROVAÇÃO':row.status==='APPROVED'?'APROVADO':'RECUSADO'}</small>}

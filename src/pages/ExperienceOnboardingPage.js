@@ -10,7 +10,7 @@ import OnboardingBodyMap from '../components/OnboardingBodyMap';
 
 const features=[{key:'food',Icon:FiCoffee},{key:'workout',Icon:FiActivity},
   {key:'weight',Icon:FiTarget},{key:'coach',Icon:FiUsers}];
-const modes=['simple','normal','complete'];
+const modes=['simple','complete'];
 const languages=[['pt','Português'],['en','English'],['es','Español'],['fr','Français']];
 
 export default function ExperienceOnboardingPage() {
@@ -67,6 +67,15 @@ export default function ExperienceOnboardingPage() {
     }catch{setError(t('experience.error'));if(!local)setLocalOffered(true);}
     finally{setSaving(false);}
   };
+  const startSimple=async()=>{
+    if(saving)return;
+    setSaving(true);setError('');
+    try{
+      await experience.save({...draft,mode:'simple',completed:true});
+      navigate('/',{replace:true});
+    }catch{setError(t('experience.error'));}
+    finally{setSaving(false);}
+  };
   const exit=async()=>{if(saving)return;try{await logoutUser();}catch{}navigate('/login',{replace:true});};
   const select=key=>setDraft(old=>({...old,[key]:!old[key]}));
 
@@ -81,6 +90,8 @@ export default function ExperienceOnboardingPage() {
       <div className="gg-wizard-progress" role="progressbar" aria-label={t('wizard.step',{current:step+1,total})} aria-valuemin={1} aria-valuemax={total} aria-valuenow={step+1}>{Array.from({length:total},(_,i)=><span key={i} className={i<=step?'done':''}/>)}</div>
       {!experience.ready?<p role="status">{t('experience.loading')}</p>:<form className="gg-wizard-form" onSubmit={event=>{event.preventDefault();if(step<total-1)goNext();else save(event);}}>
         <div className="gg-wizard-content" key={step}>
+           {step===0&&!edit&&<button className="gg-skip" type="button" onClick={startSimple} disabled={saving}>
+            {t('experience.fast')} <span aria-hidden="true">→</span></button>}
           <h1>{titles[step]?t('wizard.'+titles[step]):step===5?t('experience.complexity'):t('experience.areas')}</h1>
           {error&&<p role="alert" className="gg-experience-warning">{error}</p>}
           {step===0&&<><p>{t('wizard.sexNote')}</p><div className="gg-wizard-options">{[['male','male'],['female','female'],['unspecified','unspecified']].map(([v,k])=>choice('gender',v,t('wizard.'+k),profile.gender,x=>changeProfile('gender',x)))}</div></>}

@@ -1,3 +1,4 @@
+import Gabo from '../components/Gabo';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {useTranslation} from 'react-i18next';
@@ -107,6 +108,7 @@ export default function TodayDashboard({settings={food:true,workout:true,weight:
           </div>
           <span className="gg-today-hero-watermark" aria-hidden="true">GABGYM / 01</span>
         </header>
+        {!loading&&!error&&user&&locale==='pt-BR'&&<Gabo settings={settings} logs={logs} totals={totals} goal={foodGoal}/>}
         {loading && <div className="gg-today-state" role="status">{t('today.sync')}</div>}
         {error && <div className="gg-today-error" role="alert">
           <p>{t(error)} {t('today.serverStarting')}</p>

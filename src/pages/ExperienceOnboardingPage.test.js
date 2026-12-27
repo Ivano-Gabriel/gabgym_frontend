@@ -32,7 +32,7 @@ test('seven-step onboarding requires mode and preserves explicit module choice',
  expect(mockNavigate).toHaveBeenCalledWith('/',{replace:true});
 });
 test('no modules cannot be saved',()=>{
- render(<ExperienceOnboardingPage/>);reachMode();fireEvent.click(screen.getByRole('radio',{name:/NORMAL/i}));next();
+ render(<ExperienceOnboardingPage/>);reachMode();fireEvent.click(screen.getByRole('radio',{name:/AVANÇADO/i}));next();
  for(const name of [/Alimentação e água/i,/Treinos e cardio/i,/Peso e evolução/i,/Meu Personal/i])fireEvent.click(screen.getByRole('checkbox',{name}));
  expect(screen.getByRole('button',{name:/COMEÇAR COM ESSA EXPERIÊNCIA/i})).toBeDisabled();
 });
@@ -53,8 +53,15 @@ test('optional measurements update only selected profile fields in the authentic
  fireEvent.click(screen.getByRole('radio',{name:'Masculino'}));next();
  fireEvent.click(screen.getByRole('radio',{name:'Ganhar músculos'}));next();next();next();
  fireEvent.change(screen.getByLabelText('Peso (kg)'),{target:{value:'83.5'}});next();
- fireEvent.click(screen.getByRole('radio',{name:/NORMAL/i}));next();
+ fireEvent.click(screen.getByRole('radio',{name:/AVANÇADO/i}));next();
  fireEvent.click(screen.getByRole('button',{name:/COMEÇAR COM ESSA EXPERIÊNCIA/i}));
  await waitFor(()=>expect(mockUpdate).toHaveBeenCalledWith(17,{gender:'male',objective:'gain-muscle',weight:83.5}));
  await waitFor(()=>expect(mockNavigate).toHaveBeenCalledWith('/',{replace:true}));
+});
+
+test('atalho simples evita coletar medidas e mantém módulos',async()=>{
+ render(<ExperienceOnboardingPage/>);
+ fireEvent.click(screen.getByRole('button',{name:/começar no simples/i}));
+ await waitFor(()=>expect(mockSave).toHaveBeenCalledWith(expect.objectContaining({mode:'simple',completed:true,workout:true})));
+ expect(mockUpdate).not.toHaveBeenCalled();
 });

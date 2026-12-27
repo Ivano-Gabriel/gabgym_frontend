@@ -1,3 +1,5 @@
+import BusinessPage from './pages/BusinessPage';
+import './styles/mobileGym.css';
 import React, { useRef, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -193,6 +195,7 @@ function AppContent() {
           <Route path="/exercicios/:group" element={<MuscleGroupPage />} />
           <Route path="/cardio/start" element={<StartCardioPage />} />
           <Route path="/cardio/select" element={<SelectActivityPage />} />
+          <Route path="/business" element={<BusinessPage />} />
           <Route path="/portfolio" element={<PortfolioPage />} />
           <Route path="/about-me" element={<AboutMePage />} />
           <Route path="/routine-generator" element={<RoutineGeneratorPage />} />

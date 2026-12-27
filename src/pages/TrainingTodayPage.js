@@ -1,3 +1,4 @@
+import MuscleAtlas from '../components/MuscleAtlas';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FiActivity, FiArrowRight, FiBookOpen, FiClock, FiCompass, FiMapPin, FiTrendingUp, FiZap, FiTarget } from 'react-icons/fi';
@@ -31,9 +32,9 @@ export default function TrainingTodayPage(){
   const mutationLock=useRef(false);
   const [logs,setLogs]=useState([]);
   const [user,setUser]=useState(null);
-  const [showWorkout,setShowWorkout]=useState(false);
+  const [showWorkout,setShowWorkout]=useState(simple);
   const [showPlanner,setShowPlanner]=useState(false);
-  const [workout,setWorkout]=useState({name:'Costas e bíceps',exercise:'',sets:'',reps:'',minutes:'45',calories:''});
+  const [workout,setWorkout]=useState({name:simple?'Treino de hoje':'Costas e bíceps',exercise:'',sets:'',reps:'',minutes:'45',calories:''});
   const [busy,setBusy]=useState(false);
   const [message,setMessage]=useState('');
   const [burnGoal,setBurnGoal]=useState('');
@@ -120,6 +121,7 @@ export default function TrainingTodayPage(){
           <h1>{simple?t('training.title'):<>{t('training.title')} <em>+</em> CARDIO</>}<span>.</span></h1>
           <p>{t('training.subtitle')}</p>
         </header>
+        {user?.id&&<MuscleAtlas key={user.id} userId={user.id} simple={simple}/>}
         {!simple&&<section className="gg-movement-day" aria-labelledby="gg-movement-today">
           <div className="gg-movement-day-title">
             <div><span>{t('training.progress')}</span><h2 id="gg-movement-today">{t('journal.today')}.</h2></div>
@@ -186,7 +188,8 @@ export default function TrainingTodayPage(){
             {!simple&&<><label>{t('training.exercise')}<input type="text" maxLength="60" value={workout.exercise} placeholder={t('training.exerciseExample')} onChange={e=>setWorkout({...workout,exercise:e.target.value})}/></label>
              <label>{t('training.sets')}<input type="number" min="1" max="30" value={workout.sets} onChange={e=>setWorkout({...workout,sets:e.target.value})}/></label>
              <label>{t('training.reps')}<input type="number" min="1" max="100" value={workout.reps} onChange={e=>setWorkout({...workout,reps:e.target.value})}/></label></>}
-             <label>{t('training.minutes')}
+             {simple&&<div className="gg-durations">{[15,30,45,60].map(m=><button key={m} type="button" aria-pressed={Number(workout.minutes)===m} onClick={()=>setWorkout({...workout,minutes:String(m)})}>{m} min</button>)}</div>}
+            <label>{t('training.minutes')}
               <input type="number" min="1" max="600" value={workout.minutes} onChange={e=>setWorkout({...workout,minutes:e.target.value})} inputMode="numeric"/>
             </label>
             {!simple&&<><label>{t('training.calories')}

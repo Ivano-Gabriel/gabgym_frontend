@@ -1,3 +1,4 @@
+import Gabo from './Gabo';
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {Link} from 'react-router-dom';
@@ -19,6 +20,7 @@ const routes=[
 
 function SimpleToday({settings}){
   const {t,i18n}=useTranslation();
+  const {accountId}=useExperience();
   const locale=({pt:'pt-BR',en:'en-US',es:'es-ES',fr:'fr-FR'})[(i18n.language||'pt').slice(0,2)]||'pt-BR';
   const [person,setPerson]=useState(null);
   const [logs,setLogs]=useState([]);
@@ -33,7 +35,7 @@ function SimpleToday({settings}){
     setLoading(true);setError('');
     (async()=>{
       try{
-        const profile=(await getCurrentUser()).data;
+        const profile=accountId?{id:accountId}:(await getCurrentUser()).data;
         if(!profile?.id)throw new Error('Conta indisponível');
         const day=await getDiaryLogs(profile.id,dayKey());
         if(!alive)return;
@@ -43,7 +45,7 @@ function SimpleToday({settings}){
       finally{if(alive)setLoading(false);}
     })();
     return()=>{alive=false;};
-  },[revision]);
+  },[revision,accountId]);
   const totals=useMemo(()=>summarizeDay(logs),[logs]);
   const water=async()=>{
     if(!person?.id||lock.current)return;
@@ -59,7 +61,7 @@ function SimpleToday({settings}){
     }catch{setMessage(t('today.waterError'));}
     finally{lock.current=false;setBusy(false);}
   };
-  const enabled=routes.filter(r=>settings[r.key]);
+  const enabled=routes.filter(r=>settings[r.key]).sort((a,b)=>Number(b.key==='workout')-Number(a.key==='workout'));
   return <main className="gg-simple-day">
     <div className="gg-simple-day-wrap">
       <header className="gg-simple-day-hero">
@@ -73,18 +75,20 @@ function SimpleToday({settings}){
         <button type="button" onClick={()=>setRevision(x=>x+1)}><FiRefreshCw/> {t('simple.retry')}</button>
       </div>}
       {!loading&&!error&&<>
-        {settings.food&&<section className="gg-simple-day-progress" aria-label="Meu resumo de alimentação">
-          <div><span>{t('simple.foodToday')}</span><strong>{Number(totals.calories||0).toLocaleString(locale)} kcal</strong></div>
-          <div><span>{t('simple.waterToday')}</span><strong>{Number(totals.water||0).toLocaleString(locale)} ml</strong></div>
-          <button type="button" disabled={busy} onClick={water}><FiDroplet aria-hidden="true"/> {busy?t('simple.registering'):t('simple.addWater')}</button>
-        </section>}
-        {message&&<p className="gg-simple-day-notice" role="status">{message}</p>}
+        {locale==='pt-BR'&&<Gabo settings={settings} logs={logs} totals={totals}/>}
         <section className="gg-simple-day-actions" aria-label="O que fazer agora">
           <span>{t('simple.actions')}</span>
           {enabled.map(({key,to,label,hint,Icon})=><Link key={key} to={to}>
             <Icon aria-hidden="true"/><span><strong>{t('simple.'+({food:'registerFood',workout:'startWorkout',weight:'updateWeight',coach:'coach'}[key]),{defaultValue:label})}</strong><small>{t('experience.'+key+'Detail',{defaultValue:hint})}</small></span><FiArrowRight aria-hidden="true"/>
           </Link>)}
         </section>
+        {settings.food&&<section className="gg-simple-day-progress" aria-label="Meu resumo de alimentação">
+          <div><span>{t('simple.foodToday')}</span><strong>{Number(totals.calories||0).toLocaleString(locale)} kcal</strong></div>
+          <div><span>{t('simple.waterToday')}</span><strong>{Number(totals.water||0).toLocaleString(locale)} ml</strong></div>
+          <button type="button" disabled={busy} onClick={water}><FiDroplet aria-hidden="true"/> {busy?t('simple.registering'):t('simple.addWater')}</button>
+        </section>}
+        {message&&<p className="gg-simple-day-notice" role="status">{message}</p>}
+
       </>}
     </div>
   </main>;

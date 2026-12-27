@@ -37,11 +37,13 @@ export function ExperienceProvider({children}) {
           const result=await getExperiencePreferences();
           if(!alive)return;
           const settings=validateExperience(result.data);
+          if(settings.mode==='normal')settings.mode='complete';
           try{writeLocalExperience(userId,settings);}catch{}
           setState({settings,ready:true,accountId:userId,source:'server',error:'',sessionToken:token});
         }catch(error){
           if(!alive)return;
-          const fallback=local||EXPERIENCE_DEFAULTS;
+          const fallback={...(local||EXPERIENCE_DEFAULTS)};
+          if(fallback.mode==='normal')fallback.mode='complete';
           setState({settings:fallback,ready:true,accountId:userId,source:'local',sessionToken:token,
             error:'experience.syncUnavailable'});
         }

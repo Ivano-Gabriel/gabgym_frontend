@@ -76,7 +76,7 @@ test('simple training offers only the essentials and preserves the real save flo
   render(<TrainingTodayPage/>);
   expect(await screen.findByText(/1 treino\(s\) registrado/)).toBeInTheDocument();
   expect(screen.queryByRole('link',{name:/montar rotina/i})).not.toBeInTheDocument();
-  fireEvent.click(screen.getByRole('button',{name:/registrar treino feito/i}));
+  expect(screen.getByRole("button",{name:/registrar treino feito/i})).toHaveAttribute("aria-expanded","true");
   expect(screen.queryByLabelText(/Gasto estimado em kcal/i)).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole('button',{name:/salvar treino/i}));
   await waitFor(()=>expect(addDiaryLog).toHaveBeenCalledWith(expect.objectContaining({type:'exercise',calories:0})));

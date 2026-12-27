@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {useTranslation} from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
-import { loginUser, getCurrentUser, warmUpApi } from '../services/apiService';
+import { loginUser, warmUpApi } from '../services/apiService';
 import AuthShell from './AuthShell';
 import {useApiReady} from '../hooks/useApiReady';
 import ApiWakeNotice from '../components/ApiWakeNotice';
@@ -31,8 +31,7 @@ export default function LoginPage() {
       } else if (login.data.role === 'SUPER_ADMIN') {
         navigate('/admin', { replace: true });
       } else {
-        await getCurrentUser();
-        navigate('/experiencia', { replace: true });
+        navigate('/', { replace: true });
       }
     } catch (err) {
       const status = err.response?.status;
@@ -53,7 +52,7 @@ export default function LoginPage() {
     footer={<> {t("auth.already")} <Link to="/signup">{t("auth.newUser")}</Link> · <Link to="/login-personal">{t("auth.professional")}</Link></>}>
     <form className="gg-auth-form" onSubmit={handleSubmit} aria-busy={isLoading}>
       <label className="gg-auth-field"><span>{t('auth.username')}</span>
-        <input name="username" value={username} onChange={e => { setUsername(e.target.value); setMfaRequired(false); }}
+        <input name="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} value={username} onChange={e => { setUsername(e.target.value); setMfaRequired(false); }}
           autoComplete="username" placeholder="Seu nome de usuário" required maxLength={40} disabled={isLoading} />
       </label>
       <label className="gg-auth-field"><span>{t('auth.password')}</span>

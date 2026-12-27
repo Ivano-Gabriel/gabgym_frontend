@@ -58,6 +58,7 @@ export default function HomePage() {
                 ENTRAR NA CONTA <FiArrowRight aria-hidden="true" />
               </Link>
             </div>
+            <nav className="gg-roles" aria-label="Acesso profissional"><Link to="/login-personal">Sou personal →</Link><Link to="/business">Academia · prévia →</Link></nav>
             <div className="gg-home-hero-bottom">
               <span className="gg-home-hero-index">01 <span aria-hidden="true">/</span> O INÍCIO</span>
               <a className="gg-home-discover" href="#recursos">

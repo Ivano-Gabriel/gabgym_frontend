@@ -1,3 +1,4 @@
+import QuickPlate from '../components/QuickPlate';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {toast} from 'react-toastify';
 import {useTranslation} from 'react-i18next';
@@ -214,6 +215,7 @@ export default function NutritionTodayPage() {
 
         {!loading && user && (
           <>
+            <QuickPlate key={user.id} userId={user.id} simple={simple} busy={busy} onSave={entry=>perform(()=>addDiaryLog(entry),"Prato registrado por porções.","food")} />
             {simple?<section className="gg-simple-module-summary" aria-label="Resumo do dia"><div><span>Calorias de hoje</span><strong>{totals.calories.toLocaleString('pt-BR')} kcal</strong></div><div><span>Água de hoje</span><strong>{totals.water.toLocaleString('pt-BR')} ml</strong></div><button type="button" disabled={busy} onClick={()=>addWater(250)}>+ 250 ML</button></section>:<>
             <section className="gg-consumption" aria-label="Resumo do dia">
               <header className="gg-consumption-header">
