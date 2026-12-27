@@ -1,41 +1,32 @@
-# GABGYM PILOTO — disponibilidade de teste em horarios de uso.
-# UTC-3 (America/Maceio): 07:07 ate 23:55, a cada 12 min.
-# GitHub schedule e best-effort; atrasos podem deixar o Render dormir.
-# Render Free: hiberna apos 15 min idle; 750 horas/mes por workspace.
-# A API antiga da main do backend nao e modificada nem reiniciada.
-name: GABGYM — piloto acordado de dia
-
+name: GabGym — verificar catálogo e banco
 on:
   schedule:
-    # 07:07–20:55 (UTC-3) => 10:07–23:55 UTC
-    - cron: '7-55/12 10-23 * * *'
-    # 21:07–23:55 (UTC-3) => 00:07–02:55 UTC
-    - cron: '7-55/12 0-2 * * *'
+    # 08h17 e 20h17 em Maceió (UTC-3). O GitHub pode atrasar execuções.
+    - cron: '17 11,23 * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/gabgym-pilot-warmup.yml'
 
-permissions:
-  contents: read
-
+permissions: {}
 concurrency:
-  group: gabgym-pilot-warmup
+  group: gabgym-catalog-health
   cancel-in-progress: false
 
 jobs:
-  keep-warm:
+  catalog:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
-      - name: Wake pilot API without credentials
+      - name: Validar leitura do catálogo público pelo Spring
         shell: bash
         run: |
-          local_hour=$(TZ=America/Maceio date +%H)
-          if [ "$local_hour" -lt 7 ] || [ "$local_hour" -gt 23 ]; then
-            echo "Outside GABGYM test hours: no ping."
-            exit 0
-          fi
-          curl --fail --silent --show-error \
-            --connect-timeout 20 \
-            --max-time 115 \
-            --retry 1 \
-            --retry-delay 3 \
-            https://gabgym-api-piloto-us.onrender.com/ping
+          set -euo pipefail
+          file=$(mktemp)
+          trap 'rm -f "$file"' EXIT
+          curl --fail --silent --show-error --connect-timeout 15 --max-time 120 \
+            --retry 1 --retry-delay 6 --header 'Cache-Control: no-cache' \
+            --output "$file" https://gabgym-api-piloto-us.onrender.com/api/workout/groups
+          jq -e 'type=="array" and length>0 and all(.[]; (.id|type)=="number" and (.name|type)=="string" and (.name|length)>0)' "$file" >/dev/null
+          echo "Catálogo acessível. Grupos encontrados: $(jq length "$file")"
