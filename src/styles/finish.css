@@ -1,0 +1,158 @@
+/* Layout shared by the inner screens. Keep accent fills for the next action. */
+:root{
+ --gg-panel:#151d19;--gg-edge:#314038;--gg-quiet:#b9c9bf;
+ --gg-depth:inset 0 1px #ffffff05,0 5px 14px #0002;
+ --toastify-color-error:#ffc566;--toastify-icon-color-error:#ffc566;--toastify-color-progress-error:#ffc566;
+ --toastify-color-success:#59ff73;--toastify-color-progress-success:#59ff73
+}
+body .App{background:var(--gg-void)}
+.App :is(.gg-history,.gg-records,.gg-metas-container,.gg-personal,.gg-help,.gg-coach-portal,.gg-select-container,.gg-startcardio-container,.cardio-page-container,.gg-profile-editor,.biblioteca-page,.gg-tp-container,.gg-rg-container,.gg-exlib-container,.gg-exdetail-container,.food-lib-container,.gg-business,.gg-daily,.gg-movement,.gg-today,.gg-home-hero,.gg-home,.gabgym-admin){
+ background:radial-gradient(ellipse 85% 310px at 100% 0,#15271d,transparent),var(--gg-void)!important;
+ color:var(--gg-text);font-family:var(--gg-font-body);min-width:0;box-sizing:border-box
+}
+.App :is(.gg-history-inner,.gg-records-inner,.gg-personal-inner,.gg-help-inner,.gg-coach-wrap,.gg-profile-editor-wrap,.gg-select-card,.gg-rg-card,.gg-tp-card,.gg-daily-inner,.gg-movement-inner){max-width:1060px;margin-inline:auto}
+.App :is(.gg-history,.gg-records,.gg-metas-container,.gg-personal,.gg-help,.gg-coach-portal,.gg-select-container,.gg-profile-editor,.biblioteca-page,.gg-rg-container,.gg-tp-container,.gg-exlib-container,.food-lib-container,.gg-exdetail-container,.gg-daily,.gg-movement,.gg-business) :is(h1,h2,h3,p,button,label,summary){overflow-wrap:anywhere;word-break:normal;text-shadow:none}
+.App .gg-swipe-surface :is(.gg-records-heading,.gg-profile-editor-header,.gg-history-heading,.gg-metas-top,.gg-personal-intro,.gg-help-header,.gg-select-top,.gg-rg-top,.gg-tp-top,.gg-exlib-top,.gg-exdetail-heading,.food-lib-top,.gg-coach-hero,.gg-daily-title,.gg-movement-hero,.gg-business,.gabgym-admin-heading) h1,
+.App .gg-swipe-surface :is(.biblioteca-main-title,.gg-startcardio-title){
+ font:900 italic clamp(34px,9vw,56px)/1.02 var(--gg-font-display)!important;
+ letter-spacing:-.022em!important;text-transform:uppercase;color:#f7faf8!important;
+ margin:6px 0 9px;max-width:100%;text-wrap:balance
+}
+.App .gg-swipe-surface :is(.gg-history,.gg-records,.gg-metas-container,.gg-personal,.gg-help,.gg-select-container,.gg-coach-portal,.gg-profile-editor,.gg-daily,.gg-movement,.gg-plan,.biblioteca-page,.gg-exlib-container,.gg-exdetail-container,.gg-tp-container,.gg-rg-container,.gg-business,.gabgym-admin) h2{
+ font:800 clamp(18px,4.5vw,25px)/1.2 var(--gg-font-body)!important;letter-spacing:-.035em!important;color:#f0f7f2;margin:4px 0 8px;text-wrap:balance
+}
+.App .gg-swipe-surface :is(.gg-history-heading,.gg-personal-intro,.gg-select-top,.gg-metas-top,.gg-coach-hero,.gg-movement-hero,.gg-daily-title){
+ min-height:158px!important;height:auto;padding:20px!important;border-radius:23px!important;
+ border:1px solid #ffffff25!important;text-align:left;align-items:flex-start;justify-content:flex-end;box-shadow:var(--gg-depth);margin:0 0 18px
+}
+.App .gg-swipe-surface :is(.gg-history-heading,.gg-personal-intro,.gg-select-top,.gg-metas-top,.gg-daily-title,.gg-movement-hero) .gg-premium-photo{opacity:.72;object-fit:cover}
+.App .gg-swipe-surface :is(.gg-history-heading,.gg-personal-intro,.gg-select-top,.gg-metas-top,.gg-coach-hero,.gg-records-heading,.gg-help-header,.gg-profile-editor-header,.gg-rg-top,.gg-tp-top,.gg-exlib-top,.food-lib-top) p{font:550 14px/1.48 var(--gg-font-body)!important;max-width:46ch;margin:0;color:#dae4dd}
+.App :is(.gg-history-eyebrow,.gg-records-eyebrow,.gg-profile-editor-kicker,.gg-personal-kicker,.gg-history-section-title>span,.gg-movement-section-heading>span,.gg-help-title>span,.gg-daily-heading>div>span,.gg-consumption-header>div>span){display:none}
+.App .gg-swipe-surface :is(.gg-profile-editor-header,.gg-help-header,.gg-records-heading,.gg-exlib-top,.gg-rg-top,.gg-tp-top,.food-lib-top){min-height:0;margin:0 0 18px;text-align:left;padding:0 0 12px;border-bottom:1px solid var(--gg-edge)}
+.App :is(.gg-personal-back,.gg-profile-editor-back,.gg-history-back,.gg-records-back,.gg-exlib-back,.gg-rg-back,.gg-select-back,.gg-tp-back){display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0;color:var(--gg-accent);font-size:13px;text-decoration:none}
+.App .gg-swipe-surface :is(.gg-history-week,.gg-history-day,.gg-records-row,.gg-profile-editor-section,.gg-coach-student,.gg-personal-card,.gg-personal-future,.gg-meta-card,.gg-goal-weight,.gg-help-faq details,.gg-select-card-item,.article-card,.gg-consumption,.gg-daily-goal-settings,.gg-daily-water,.gg-daily-history-item,.gg-daily-food,.gg-tp-day-card,.gg-exlib-card,.gg-plan,.gg-plan-template,.gg-plan-rest,.gg-plan-add-exercise,.gg-pocket,.gg-movement-day,.gg-movement-primary,.gg-movement-secondary,.gg-coach-message,.gg-diet-stat-card){
+ background-color:var(--gg-panel)!important;border:1px solid var(--gg-edge)!important;border-radius:18px!important;box-shadow:var(--gg-depth)!important;color:var(--gg-text);box-sizing:border-box;min-width:0
+}
+.App .gg-swipe-surface :is(.gg-help-faq details[open],.gg-history-day.active,.gg-meta-card.expanded,.gg-pocket[open],.gg-daily-food.selected){border-color:#4a9159!important;background-color:#16271d!important}
+.App .gg-swipe-surface :is(.gg-history-back,.gg-records-back,.gg-coach-student-header,.gg-plan,.gg-daily,.gg-personal,.gg-history,.gg-movement,.gg-profile-editor,.gg-business,.gg-metas-container,.gg-select-container,.gg-help,.gg-coach-portal,.gg-records,.gg-exlib-container,.food-lib-container,.gg-startcardio-container,.gabgym-admin) :is(input:not([type=checkbox],[type=radio],[type=range],[type=file]),select,textarea),.App .master-search{
+ box-sizing:border-box;max-width:100%;min-width:0;min-height:48px;border-radius:13px;border:1px solid #435149;color:white;background:#0e1512;font:550 16px/1.35 var(--gg-font-body);padding:11px 13px
+}
+.App :is(input,textarea)::placeholder{color:#a2b3a9}
+.App :is(button,a,input,select,textarea,summary):focus-visible{outline:2px solid var(--gg-accent)!important;outline-offset:2px}
+.App :is(input[type=checkbox],input[type=radio],input[type=range]){accent-color:var(--gg-accent)}
+.App .gg-swipe-surface :is(.master-create,.gg-btn-salvar,.gg-personal-save,.gg-profile-editor-save,.gg-startcardio-btn-primary,.gg-daily-cta,.gg-catalog-trigger,.gg-plan button[type=submit],.gg-business button[type=submit],.gg-coach-student button[type=submit],.gg-coach-portal button[type=submit],.gg-goal-weight button[type=submit],.gg-daily-water-actions button,.gg-pocket .gg-go,.start-button){
+ background:var(--gg-accent)!important;color:var(--gg-ink)!important;border:1px solid transparent!important;border-radius:15px!important;box-shadow:0 6px 20px #59ff7310!important;padding:13px 16px;min-height:48px;cursor:pointer;font:800 14px/1.25 var(--gg-font-body);text-shadow:none!important
+}
+.App .gg-swipe-surface :is(.gg-catalog-trigger,.gg-profile-editor-save,.gg-daily-cta,.gg-personal-save,.gg-startcardio-btn-primary,.gg-pocket .gg-go,.gg-goal-weight button) :is(svg,span,small,strong){color:#0b1d10!important;background:transparent!important}
+.App .gg-swipe-surface :is(.gg-rg-gender-btn,.gg-exlib-tab,.gg-metas-tab,.tab-button,.gg-records-filters button,.gg-daily-categories button,.food-lib-tab){
+ background:#18201c!important;color:#e1eae3!important;border:1px solid #34453c!important;min-height:44px;border-radius:14px!important;padding:10px 12px;font:700 13px/1.3 var(--gg-font-body);box-shadow:none!important
+}
+.App .gg-swipe-surface :is(.gg-rg-gender-btn,.gg-exlib-tab,.gg-metas-tab,.tab-button,.gg-records-filters button,.gg-daily-categories button,.food-lib-tab):is(.active,[aria-pressed=true]){
+ background:#1c3927!important;color:var(--gg-accent)!important;border-color:#59c670!important
+}
+.App .gg-swipe-surface :is(.gg-records-delete,.gg-coach-disconnect,.gg-btn-desistir,.gg-business button[type=button],.gg-records-confirm button:last-child){color:var(--gg-danger)!important;background:#2d2619!important;border:1px solid #6a532d!important}
+.App [role=alert]:not(.Toastify__toast){color:#ffdb96!important;background:#2c2517!important;padding:12px 14px;border:1px solid #745727!important;border-radius:14px;font-size:14px;line-height:1.5}
+.App .gg-swipe-surface :is(.gg-history-stats,.gg-records-summary){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}
+.App .gg-swipe-surface :is(.gg-history-stats,.gg-records-summary)>div{grid-column:auto!important;display:grid;gap:6px;align-content:start;background:#17221b!important;border:1px solid var(--gg-edge);padding:12px 9px;border-radius:16px;min-width:0}
+.App :is(.gg-history-stats,.gg-records-summary) svg{color:var(--gg-accent)}
+.App :is(.gg-history-stats,.gg-records-summary)>div:nth-child(2) svg{color:#80d4ff}
+.App .gg-swipe-surface :is(.gg-history-stats,.gg-records-summary) strong{font:800 clamp(17px,4.45vw,24px)/1.2 var(--gg-font-body);letter-spacing:-.035em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.App :is(.gg-history-stats,.gg-records-summary) small{display:block;color:#bdd0c3;margin-top:3px;letter-spacing:0}
+.App .gg-swipe-surface :is(.gg-history-stats,.gg-records-summary) span{font-size:clamp(9px,2.45vw,12px);letter-spacing:0}
+.App .gg-history-week{padding:14px}
+.App .gg-history-day-toggle{padding:15px 12px}
+.App .gg-records-filters,.App .biblioteca-tabs{gap:6px;display:flex;flex-wrap:wrap;justify-content:start;overflow:visible}
+.App .gg-records-filters button,.App .biblioteca-tabs button{flex:1 0 auto}
+.App .gg-swipe-surface .gg-select-grid{gap:12px}
+.App .gg-swipe-surface .gg-select-card-item{padding:16px;min-height:98px;gap:9px;text-align:left;align-items:flex-start}
+.App .gg-swipe-surface .gg-select-name{font:800 clamp(17px,4vw,22px)/1.15 var(--gg-font-body)}
+.App .gg-swipe-surface .gg-select-mode{font-size:13px;color:#c5d5ca!important}
+.App .gg-select-mode svg,.App .gg-help-faq svg,.App .gg-help-contacts svg{color:var(--gg-accent)!important}
+.App .gg-help-faq summary{padding:16px;text-align:left;font-size:15px;line-height:1.35}
+.App .gg-help-faq details p{padding:0 16px 16px;font-size:14px;line-height:1.6}
+.App .gg-meta-header{width:100%;background:none;color:white;border:0;text-align:left}
+.App .master-create{display:flex;justify-content:center;align-items:center;gap:9px;width:100%;margin:12px 0}
+.App .gg-goal-weight{margin:24px 0 0;padding:18px;gap:14px;text-align:left}
+.App .gg-goal-weight small{line-height:1.45}
+.App .gg-goal-weight input{width:100%}
+.App .gg-metas-tabs{margin:12px 0}
+.App .gg-modal-content{background:#111a15!important;border:1px solid #39503e;border-radius:22px!important;max-height:82dvh;overflow:auto}
+.App:has(.gg-modal-overlay) .gg-daily-navigation{visibility:hidden}
+.App .gg-profile-editor-section{padding:18px}
+.App .gg-profile-editor-field{font-size:12px;gap:7px}
+.App .gg-profile-editor-grid{gap:14px}
+.App .gg-profile-editor-save{width:100%}
+.App .gg-rg-plan-card{display:block;text-decoration:none;text-align:left;border-radius:20px;min-height:190px;overflow:hidden}
+.App .gg-rg-plan-overlay{background:linear-gradient(12deg,#060d09fa,#08150fa6 48%,transparent)!important;text-align:left;align-items:flex-start;justify-content:flex-end;padding:20px}
+.App .gg-rg-plan-overlay h3{font:800 21px/1.15 var(--gg-font-body);margin:0;color:white}
+.App .gg-rg-plan-cta{color:var(--gg-accent);font-size:14px}
+.App .master-search{display:block;width:100%;margin:12px 0}
+.App .gg-tp-day-card.rest{padding:13px;background:#121a16!important}
+.App .gg-tp-day-name{color:var(--gg-accent)}
+.App .gg-business button,.App .gg-coach-portal button,.App .gg-coach-student button{min-height:44px;border-radius:13px}
+.App .gg-coach-student-header h2{overflow-wrap:anywhere}
+.App .gg-consumption{padding:16px!important}
+.App .gg-consumption-header{align-items:center}
+.App .gg-consumption-total strong{font-size:clamp(40px,10vw,62px)!important}
+.App .gg-consumption-config{min-height:44px;border-color:#50795c;color:var(--gg-accent)}
+#gg-goals-title{scroll-margin-top:110px}
+@media(max-width:767px){
+ .App .gg-swipe-surface :is(.gg-history,.gg-records,.gg-metas-container,.gg-personal,.gg-help,.gg-select-container,.gg-startcardio-container,.gg-profile-editor,.biblioteca-page,.gg-rg-container,.gg-tp-container,.gg-exlib-container,.gg-exdetail-container,.food-lib-container,.gg-coach-portal,.gg-daily,.gg-movement){padding:16px 15px calc(125px + env(safe-area-inset-bottom));width:100%}
+ .App .gg-swipe-surface :is(.gg-rg-card,.gg-select-card,.gg-tp-card){padding:0;background:none!important;border:0;box-shadow:none}
+ .App .gg-history-week .gg-history-stats{gap:5px}
+ .App .gg-swipe-surface .gg-history-stats>div{padding:10px 6px}
+ .App .gg-swipe-surface :is(.gg-exlib-tab,.gg-metas-tab,.tab-button,.gg-records-filters button){font-size:12px;padding:9px 8px}
+ .App .gg-swipe-surface .gg-history-stats span{font-size:9px}
+ .App .gg-rg-grid,.App .gg-tp-days{grid-template-columns:1fr}
+ .App .gg-personal-form,.App .gg-plan-metadata,.App .gg-profile-editor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .App .gg-profile-editor-field:last-child{grid-column:1/-1}
+}
+@media(max-width:360px){
+ .App .gg-swipe-surface :is(.gg-history-stats,.gg-records-summary){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .App .gg-swipe-surface :is(.gg-history-stats,.gg-records-summary)>div:last-child{grid-column:1/-1!important;display:flex;align-items:center;gap:8px}
+ .App :is(.gg-history-stats,.gg-records-summary)>div:last-child small{display:inline}
+ .App .gg-profile-editor-grid,.App .gg-personal-form,.App .gg-plan-metadata{grid-template-columns:1fr}
+}
+.master-dialog{border:0;border-radius:23px;padding:0;background:transparent;color:white;width:min(480px,calc(100vw - 24px));max-height:92dvh}
+.master-dialog::backdrop{background:#030805b8;backdrop-filter:blur(6px)}
+body:has(.master-dialog[open]){overflow:hidden}
+.App .master-dialog .gg-modal-content{width:100%;box-sizing:border-box;padding:18px;max-height:88dvh}
+.master-dialog .gg-modal-close{min-width:44px;min-height:44px}
+.App .master-dialog .gg-modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.App .master-dialog .gg-modal-actions button{padding:10px;min-height:46px}
+.App .gg-select-card-item svg,.App .gg-daily-food.selected strong{color:var(--gg-accent)!important}
+.App .gg-records-bottom a:last-child,.App .gg-history-actions a:last-child{background:#183d28!important;color:#afffb8!important;border:1px solid #3f7049!important}
+.App .gg-swipe-surface .gg-help-footer{color:var(--gg-quiet)}
+.App .gg-swipe-surface .gg-history-section-title{margin:18px 0 10px}
+.App .gg-daily .gg27-macros{border-color:#33493d;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.App .gg-daily .gg27-macro>div:first-child{display:flex;flex-direction:column;align-items:start;gap:4px}
+.App .gg-daily .gg27-macro strong{font-size:13px}
+.App .gg-daily .gg27-macro small{font-size:12px;color:#c8d7ce}
+.App .gg-exlib-container .scroll-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));padding:0;gap:12px}
+.App .gg-exlib-container .topic-card-vertical{width:100%;height:165px;min-width:0;max-width:320px;border-radius:19px}
+.App .gg-exlib-container .card-content-vertical h4{font:800 16px/1.2 var(--gg-font-body);text-align:left}
+.App .gg-exlib-container .scroll-section-title{margin:0 0 14px;font-size:20px}
+.App .gg-exlib-container .gg-exlib-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:6px}
+.App .gg-exlib-container .gg-exlib-tab{min-width:0;white-space:normal}
+.App :is(.gg-coach-overview,.gg-coach-metrics)>div{background:var(--gg-panel);border-color:var(--gg-edge);border-radius:16px}
+.App .gg-coach-overview svg{color:var(--gg-accent)}
+.App :is(.master-info,.curiosities-page-container,.diario-page-container,.gg-diet-container){background:var(--gg-void)!important;color:var(--gg-text);padding:24px 16px 130px!important;text-align:left!important;box-sizing:border-box}
+.App :is(.master-info,.curiosities-page-container,.diario-page-container) h2{font:900 italic clamp(32px,7vw,50px)/1 var(--gg-font-display)!important;color:white!important;text-transform:uppercase;letter-spacing:-.02em;margin:16px 0!important;text-align:left!important}
+.App .master-info img{border-radius:21px!important;border:1px solid var(--gg-edge)!important;max-width:100%;max-height:46dvh;object-fit:cover}
+.App .master-info p{font:500 15px/1.65 var(--gg-font-body)!important;color:#d2dfd6!important;text-align:left!important;max-width:63ch}
+.App .master-info{max-width:850px;margin:auto}
+.App .gg-swipe-surface .gg-profile-editor-field:last-child{grid-column:auto}
+.App .gg-profile-editor-grid select{width:100%}
+@media(max-width:600px){
+ .App .gg-coach-overview{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .App .gg-coach-overview>div:last-child{grid-column:1/-1;display:flex;align-items:center;gap:12px;min-height:54px}
+ .App .gg-coach-overview>div:last-child strong{font:700 15px var(--gg-font-body)}
+ .App .gg-records-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .App .biblioteca-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0}
+ .App .gg-swipe-surface .biblioteca-tabs button{padding:6px 3px;min-width:0;white-space:normal;font-size:clamp(10px,2.95vw,13px)}
+ .App .gg-coach-section-heading,.App .gg-coach-student-header{text-align:left}
+ .App .gg-coach-student-header h2{font-size:19px!important}
+ .App .gg-personal-form{grid-template-columns:1fr}
+ .App .gg-daily .gg-daily-goal-editor{grid-template-columns:1fr}
+ .App .gg-records-delete{width:44px;height:44px}
+}

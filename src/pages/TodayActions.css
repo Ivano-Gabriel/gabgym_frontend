@@ -15,12 +15,12 @@
 .gg-today-premium .gg-today-quick-buttons :is(button,a),
 .gg-today-premium .gg-today-retry {
   min-width:0;min-height:51px;padding:10px 14px;display:flex;align-items:center;justify-content:center;gap:9px;
-  border-radius:9px;border:1px solid #b1111b;background:#b1111b;color:#fff;
+  border-radius:9px;border:1px solid #59ff73;background:#197044;color:#fff;
   font:800 11px/1.25 'Archivo',Arial,sans-serif;cursor:pointer;text-decoration:none;
   touch-action:manipulation;transition:background-color .19s,transform .17s,border-color .19s;
 }
 .gg-today-premium .gg-today-quick-buttons :is(button,a):hover:not(:disabled),
-.gg-today-premium .gg-today-retry:hover:not(:disabled) {background:#96111a;border-color:#96111a;}
+.gg-today-premium .gg-today-retry:hover:not(:disabled) {background:#185838;border-color:#44855b;}
 .gg-today-premium .gg-today-quick-buttons :is(button,a):active:not(:disabled),
 .gg-today-premium .gg-today-retry:active:not(:disabled) {transform:scale(.975);}
 .gg-today-premium .gg-today-quick-buttons button:disabled,

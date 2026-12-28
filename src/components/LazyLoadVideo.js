@@ -14,7 +14,7 @@ export default function LazyLoadVideo({src}) {
   return ()=>obs.disconnect();
  },[src]);
  return <div ref={ref} className="gg-local-video" style={{width:'100%',aspectRatio:'16 / 9',background:'#20282b',borderRadius:12,overflow:'hidden',display:'grid',placeItems:'center'}}>
-  {failed?<p role="status" style={{padding:16,color:'#ffd0be',fontSize:12}}>Vídeo não disponível neste dispositivo. Tente outro exercício.</p>:
+  {failed?<p role="status" style={{padding:16,color:'#c5decd',fontSize:12}}>Vídeo não disponível neste dispositivo. Tente outro exercício.</p>:
    visible && src?<video key={src} src={src} controls playsInline preload="metadata" onError={()=>setFailed(true)} style={{width:'100%',height:'100%',display:'block'}} aria-label="Demonstração de exercício"/>:
     <span style={{color:'#d6c5bd',fontSize:12}}>Preparando vídeo…</span>}
  </div>;

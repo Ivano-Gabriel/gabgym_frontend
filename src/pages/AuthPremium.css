@@ -29,7 +29,7 @@
 .gg-auth-submit{border:none;border-radius:17px;background:var(--mm-lime);color:#081909;padding:0 20px;min-height:55px;font:850 15px Manrope,Arial,sans-serif;box-shadow:0 7px 28px #59ff7317;cursor:pointer}
 .gg-auth-submit span:last-child:not(:only-child){font-size:24px}
 .gg-auth-form button:disabled{opacity:.65;cursor:wait}
-.gg-auth-error{color:#ffb5aa;margin:0}
+.gg-auth-error{color:#ffc566;margin:0}
 .gg-auth-bottom,.gg-auth-panel .mm-reset{text-align:center;font-size:13px;margin:16px 0 0;color:#c1c9c4}
 .gg-auth-bottom{padding:16px 0;border-top:1px solid #ffffff18;line-height:2}
 @media(min-width:850px){

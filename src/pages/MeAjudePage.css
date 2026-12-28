@@ -24,16 +24,16 @@
 .gg-help-contacts a>svg:last-child{margin-left:auto;color:#f5f5f3}
 .gg-help-contacts strong{font-size:12px}
 .gg-help-footer{display:flex;align-items:center;gap:9px;margin:25px 0 0;color:#abb9bb;font-size:10px;letter-spacing:.12em;font-weight:850}
-.gg-help :is(a,summary):focus-visible{outline:3px solid #b1111b;outline-offset:3px}
+.gg-help :is(a,summary):focus-visible{outline:3px solid #59ff73;outline-offset:3px}
 @media(max-width:550px){.gg-help-contacts{grid-template-columns:1fr}.gg-help-contacts a{min-height:60px}}
 @media(prefers-reduced-motion:reduce){.gg-help-faq summary svg{transition:none}}
 
 /* 2.7.2 — suporte com cards e contraste quente, sem neon */
 .gg-help{background:#262626}
-.gg-help-header{padding-bottom:17px;border-color:#595052}
+.gg-help-header{padding-bottom:17px;border-color:#34453d}
 .gg-help-header h1{font-size:clamp(45px,8vw,73px);margin:15px 0 11px}
-.gg-help-faq details{border:1px solid #595052;border-radius:19px;background:#262626}
+.gg-help-faq details{border:1px solid #34453d;border-radius:19px;background:#262626}
 .gg-help-faq summary{min-height:62px}
-.gg-help-faq details[open] summary{color:#f5f5f3;border-color:#595052}
-.gg-help-contacts a{border-radius:18px;background:#303030;border-color:#595052;min-height:67px}
+.gg-help-faq details[open] summary{color:#f5f5f3;border-color:#34453d}
+.gg-help-contacts a{border-radius:18px;background:#303030;border-color:#34453d;min-height:67px}
 .gg-help-footer{color:#c7aa95}

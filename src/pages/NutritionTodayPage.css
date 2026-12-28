@@ -9,14 +9,14 @@
 .gg-daily-wrap { width: 100%; max-width: 1060px; margin: 0 auto; }
 .gg-daily .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
 .gg-daily-eyebrow { display: flex; align-items: center; gap: 10px; color: #f5f5f3; letter-spacing: .14em; font-size: 10px; font-weight: 850; }
-.gg-daily-dot { width: 8px; height: 8px; background: #b1111b; display: inline-block; transform: skew(-15deg); }
+.gg-daily-dot { width: 8px; height: 8px; background: #197044; display: inline-block; transform: skew(-15deg); }
 .gg-daily-title { padding: 18px 0 23px; display: flex; align-items: end; justify-content: space-between; gap: 12px; border-bottom: 1px solid #394043; }
 .gg-daily-title h1 { margin: 0 0 9px; font-family: var(--gg-font-display, Impact, sans-serif); font-size: clamp(49px, 9vw, 86px); letter-spacing: .012em; line-height: .9; }
 .gg-daily-title h1 span { color:#f5f5f3; }
 .gg-daily-title p { font-size: 12px; margin: 0; line-height: 1.65; color: #bac2c4; max-width: 450px; }
 .gg-daily-date { flex: 0 0 auto; color: #aeb9bb; font-size: 10px; font-weight: 750; text-transform: uppercase; text-align: right; max-width: 105px; line-height: 1.5; }
 .gg-daily-dashboard { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); margin: 22px 0 42px; border: 1px solid #40474a; border-radius: 9px; overflow: hidden; }
-.gg-daily-primary { min-width: 0; background: #b1111b; color: #ffffff; padding: clamp(20px, 3vw, 35px); }
+.gg-daily-primary { min-width: 0; background: #197044; color: #ffffff; padding: clamp(20px, 3vw, 35px); }
 .gg-daily-primary > span { display: block; font-size: 11px; font-weight: 900; letter-spacing: .14em; }
 .gg-daily-primary strong { font: 800 clamp(58px, 9vw, 96px)/.98 var(--gg-font-display, Impact, sans-serif); display: block; margin: 14px 0 10px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .gg-daily-primary strong small { font: 800 14px var(--gg-font-body, Arial, sans-serif); letter-spacing: .09em; }
@@ -38,19 +38,19 @@
 .gg-daily-search svg { flex: 0 0 auto; color: #f5f5f3; }
 .gg-daily-search input { height: 54px; border: none; outline: none; width: 100%; min-width: 0; background: transparent; color: #f5f5f5; font: 650 15px var(--gg-font-body, Arial, sans-serif); }
 .gg-daily-search input::placeholder { color: #b6bec0; }
-.gg-daily-search:focus-within { outline: 2px solid #b1111b; outline-offset: 2px; }
+.gg-daily-search:focus-within { outline: 2px solid #59ff73; outline-offset: 2px; }
 .gg-daily-categories { display: flex; gap: 9px; overflow-x: auto; overscroll-behavior-inline: contain; padding: 15px 0 17px; scrollbar-width: thin; }
 .gg-daily-categories button { flex: 0 0 auto; min-height: 43px; padding: 0 15px; background: #242b2e; color: #d4dcdd; border: 1px solid #455054; border-radius: 5px; font: 800 10px var(--gg-font-body, Arial, sans-serif); letter-spacing: .045em; cursor: pointer; }
-.gg-daily-categories button.active { background: #b1111b; color: #111; border-color: #b1111b; }
+.gg-daily-categories button.active { background: #197044; color: #111; border-color: #59ff73; }
 .gg-daily-food-list { display: grid; gap: 8px; }
 .gg-daily-food { display: flex; gap: 12px; align-items: center; width: 100%; min-height: 75px; padding: 12px 15px; border: 1px solid #394245; border-radius: 7px; text-align: left; color: #f5f5f5; background: #242424; cursor: pointer; }
-.gg-daily-food:hover,.gg-daily-food.selected { border-color: #b1111b; background: #262a2b; }
+.gg-daily-food:hover,.gg-daily-food.selected { border-color: #59ff73; background: #262a2b; }
 .gg-daily-food > svg { margin-left: auto; flex: 0 0 auto; color: #f5f5f3; }
-.gg-daily-food-icon { width: 33px; height: 33px; border: 1px solid #595052; display: grid; place-items: center; color: #f5f5f3; font-size: 20px; border-radius: 4px; flex: 0 0 auto; }
+.gg-daily-food-icon { width: 33px; height: 33px; border: 1px solid #34453d; display: grid; place-items: center; color: #f5f5f3; font-size: 20px; border-radius: 4px; flex: 0 0 auto; }
 .gg-daily-food-name { display: grid; gap: 5px; min-width: 0; }
 .gg-daily-food-name strong { font-size: 13px; font-weight: 850; overflow-wrap: anywhere; }
 .gg-daily-food-name small { font-size: 11px; color: #b8c0c2; }
-.gg-daily-portion { margin-top: 17px; border: 1px solid #b1111b; border-radius: 9px; padding: 19px; background: #25272a; }
+.gg-daily-portion { margin-top: 17px; border: 1px solid #59ff73; border-radius: 9px; padding: 19px; background: #25272a; }
 .gg-daily-portion-top { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
 .gg-daily-portion-top span { color: #f5f5f3; font-size: 10px; font-weight: 900; letter-spacing: .12em; }
 .gg-daily-portion-top h3 { margin: 8px 0; font-size: 17px; }
@@ -61,7 +61,7 @@
 .gg-daily-portion-actions label { flex: 1; color: #e1e4e4; font-size: 10px; font-weight: 900; letter-spacing: .07em; }
 .gg-daily-portion-actions input { margin-top: 6px; display: block; background: #171717; color: white; border: 1px solid #566267; border-radius: 5px; height: 56px; width: 100%; padding: 10px; text-align: center; font: 850 18px var(--gg-font-body, Arial, sans-serif); }
 .gg-daily-portion-estimate { font-size: 13px; color: #d9e0e0; margin: 17px 0; }
-.gg-daily-cta { display: flex; width: 100%; align-items: center; justify-content: space-between; min-height: 56px; border: none; background: #b1111b; color: #ffffff; border-radius: 5px; padding: 0 18px; cursor: pointer; font: 900 12px var(--gg-font-body, Arial, sans-serif); letter-spacing: .04em; }
+.gg-daily-cta { display: flex; width: 100%; align-items: center; justify-content: space-between; min-height: 56px; border: none; background: #197044; color: #ffffff; border-radius: 5px; padding: 0 18px; cursor: pointer; font: 900 12px var(--gg-font-body, Arial, sans-serif); letter-spacing: .04em; }
 .gg-daily-cta:disabled { opacity: .60; cursor: not-allowed; }
 .gg-daily-disclaimer { font-size: 11px; line-height: 1.6; color: #bfc8ca; margin-top: 15px; }
 .gg-daily-water { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 22px; border: 1px solid #394245; border-radius: 9px; background: #242424; }
@@ -82,9 +82,9 @@
 .gg-daily-next a { display: inline-flex; align-items: center; gap: 8px; justify-content: center; flex: 1; min-height: 50px; border: 1px solid #5b666b; border-radius: 5px; color: #f5f5f5; text-decoration: none; font-size: 11px; font-weight: 800; }
 .gg-daily-state,.gg-daily-empty,.gg-daily-error,.gg-daily-success { padding: 19px; border-radius: 6px; color: #dae1e2; font-size: 13px; line-height: 1.6; }
 .gg-daily-state,.gg-daily-empty { background: #1b2225; border: 1px solid #444d50; }
-.gg-daily-error { background: #3b2426; color: #f5f5f5; border: 1px solid #ba6d6a; margin: 16px 0; }
+.gg-daily-error { background: #322916; color: #f5f5f5; border: 1px solid #ffc566; margin: 16px 0; }
 .gg-daily-success { background: #1b3731; color: #B3C9AC; border: 1px solid #74bca2; margin: 16px 0; }
-.gg-daily :is(a,button,input):focus-visible { outline: 3px solid #b1111b; outline-offset: 3px; }
+.gg-daily :is(a,button,input):focus-visible { outline: 3px solid #59ff73; outline-offset: 3px; }
 .gg-daily :is(button,input) { touch-action: manipulation; }
 @media (max-width: 630px) {
   .gg-daily-title { align-items: start; }
@@ -107,7 +107,7 @@
 .gg-daily-metrics { border-radius: 0; }
 .gg-daily-food { border-radius: 11px; }
 .gg-daily-success {
-  background: #303030; border-color: #b1111b; color: #f5f5f5;
+  background: #303030; border-color: #59ff73; color: #f5f5f5;
 }
 .gg-daily-success::before { content: '✦'; margin-right: 8px; color: #f5f5f3; }
 .gg-daily-progress-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 15px 0 9px; font-size: 10px; font-weight: 900; letter-spacing: .045em; }
@@ -120,7 +120,7 @@
 .gg-daily-goal-heading > div > span { color: #f5f5f3; letter-spacing: .13em; font-size: 10px; font-weight: 900; }
 .gg-daily-goal-heading h2 { font: 800 29px/1.05 var(--gg-font-display, Impact, sans-serif); margin: 10px 0; }
 .gg-daily-goal-heading p { color: #d1d9da; font-size: 11px; line-height: 1.6; margin: 0; }
-.gg-daily-goal-heading button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: 1px solid #595052; color: #f5f5f5; background: #303030; border-radius: 8px; min-width: 94px; min-height: 46px; font: 900 11px var(--gg-font-body,Arial,sans-serif); cursor: pointer; }
+.gg-daily-goal-heading button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: 1px solid #34453d; color: #f5f5f5; background: #303030; border-radius: 8px; min-width: 94px; min-height: 46px; font: 900 11px var(--gg-font-body,Arial,sans-serif); cursor: pointer; }
 .gg-daily-goal-editor { margin-top: 18px; border-top: 1px solid #404b4f; padding-top: 17px; display: grid; gap: 14px; }
 .gg-daily-goal-editor label,.gg-daily-manual label,.gg-daily-gram-input label { display: grid; gap: 8px; color: #eff1ec; font-size: 10px; letter-spacing: .05em; font-weight: 900; min-width: 0; }
 .gg-daily-goal-editor input,.gg-daily-manual input,.gg-daily-gram-input input {
@@ -134,13 +134,13 @@
 .gg-daily-food { min-height: 84px; }
 .gg-daily-unit-modes { display: grid; grid-template-columns: 1fr 1.15fr; gap: 8px; margin: 21px 0 15px; }
 .gg-daily-unit-modes button { display: flex; gap: 6px; align-items: center; justify-content: center; border-radius: 8px; border: 1px solid #536165; color: #e5eaeb; background: #171f22; min-height: 51px; font: 850 11px var(--gg-font-body,Arial,sans-serif); cursor: pointer; }
-.gg-daily-unit-modes button.active { border-color: #b1111b; background: #b1111b; color: #111; }
+.gg-daily-unit-modes button.active { border-color: #59ff73; background: #197044; color: #111; }
 .gg-daily-unit-modes button:disabled { opacity: .48; cursor: not-allowed; }
 .gg-daily-gram-input { display: grid; gap: 9px; }
-.gg-daily-gram-hint { color: #dfc5ba; font-size: 11px; line-height: 1.55; }
-.gg-daily-prediction { font-size: 12px; line-height: 1.55; padding: 11px 14px; margin: 0 0 13px; border-left: 3px solid #b1111b; color: #f5f5f5; background: #303030; }
-.gg-daily-manual-toggle { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; margin-top: 15px; min-height: 52px; color: #f5f5f3; background: #272221; border: 1px solid #595052; border-radius: 10px; font: 850 11px var(--gg-font-body,Arial,sans-serif); cursor: pointer; }
-.gg-daily-manual { padding: 18px; margin-top: 12px; border: 1px solid #595052; border-radius: 12px; background: #242728; display: grid; gap: 15px; }
+.gg-daily-gram-hint { color: #c5decd; font-size: 11px; line-height: 1.55; }
+.gg-daily-prediction { font-size: 12px; line-height: 1.55; padding: 11px 14px; margin: 0 0 13px; border-left: 3px solid #59ff73; color: #f5f5f5; background: #303030; }
+.gg-daily-manual-toggle { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; margin-top: 15px; min-height: 52px; color: #f5f5f3; background: #16211d; border: 1px solid #34453d; border-radius: 10px; font: 850 11px var(--gg-font-body,Arial,sans-serif); cursor: pointer; }
+.gg-daily-manual { padding: 18px; margin-top: 12px; border: 1px solid #34453d; border-radius: 12px; background: #242728; display: grid; gap: 15px; }
 .gg-daily-manual h3 { margin: 0; font: 800 26px var(--gg-font-display, Impact, sans-serif); }
 .gg-daily-manual-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 11px; }
 .gg-daily-three-cols { grid-template-columns: repeat(3,minmax(0,1fr)); margin-top: 12px; }
@@ -185,7 +185,7 @@
 .gg-consumption-config {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   flex: 0 0 auto; padding: 0 12px; min-height: 48px;
-  background: #303030; color: #f5f5f3; border: 1px solid #595052;
+  background: #303030; color: #f5f5f3; border: 1px solid #34453d;
   border-radius: 9px; font: 850 10px var(--gg-font-body,Arial,sans-serif); cursor: pointer;
 }
 .gg-consumption-total { display: flex; align-items: baseline; flex-wrap: wrap; gap: 9px 14px; margin: 19px 0 18px; }
@@ -201,7 +201,7 @@
 }
 .gg-consumption-fill {
   display: block; height: 100%; width: 0; border-radius: 30px;
-  background: #b1111b;
+  background: #197044;
   box-shadow: inset 0 -2px 0 rgba(10,10,10,.13);
   transition: width .34s cubic-bezier(.2,.8,.2,1);
 }
@@ -214,7 +214,7 @@
 .gg-consumption-scale > strong { color: #f5f5f5; font-weight: 900; }
 .gg-consumption-example {
   margin: 18px 0 0; color: #ddd0c7; font-size: 11px;
-  border-left: 3px solid #b1111b; padding-left: 12px; line-height: 1.6;
+  border-left: 3px solid #59ff73; padding-left: 12px; line-height: 1.6;
 }
 .gg-consumption-feedback {
   margin: 18px 0 0; font-size: 12px; font-weight: 700;
@@ -237,11 +237,11 @@
 /* Catálogo visível só depois do toque; nenhuma parede de alimentos ao entrar. */
 .gg-catalog-trigger {
   display: flex; align-items: center; gap: 15px; width: 100%;
-  background: #b1111b; border: 2px solid #b1111b; border-radius: 13px;
+  background: #197044; border: 2px solid #59ff73; border-radius: 13px;
   padding: 12px 17px; min-height: 80px; cursor: pointer; color: #0d1214;
   text-align: left; transition: background .16s ease, transform .16s ease;
 }
-.gg-catalog-trigger:hover { background: #b1111b; }
+.gg-catalog-trigger:hover { background: #197044; }
 .gg-catalog-trigger:active { transform: scale(.995); }
 .gg-catalog-trigger-icon {
   display: grid; place-items: center; border-radius: 10px;
@@ -293,4 +293,4 @@
 .gg27-macros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;border:1px solid #b58255;border-radius:20px;background:#262626;padding:15px;margin:15px 0}
 .gg27-macro{min-width:0;display:grid;gap:9px}.gg27-macro>div:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:5px;flex-wrap:wrap}
 .gg27-macro strong{font-size:11px;color:#f5f5f5}.gg27-macro small{font-size:10px;color:#f5f5f3}
-.gg27-macro-track{height:10px;border-radius:99px;background:#303030;overflow:hidden}.gg27-macro-track span{display:block;height:100%;background:#b1111b;border-radius:99px}
+.gg27-macro-track{height:10px;border-radius:99px;background:#303030;overflow:hidden}.gg27-macro-track span{display:block;height:100%;background:#197044;border-radius:99px}

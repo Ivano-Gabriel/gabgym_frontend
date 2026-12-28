@@ -1,14 +1,16 @@
 // src/pages/TrainingPlanPage.js — visual novo, mesma lógica de sempre
 
 import React from 'react';
-import { useLocation, Link } from 'react-router-dom';
+import { useLocation, useParams, Link } from 'react-router-dom';
+import {trainingPlans} from '../data/trainingPlans';
 import { EXERCISE_LIBRARY } from '../data/workoutDatabase';
 import { FiArrowLeft, FiMoon } from 'react-icons/fi';
 import './TrainingPlanPage.css';
 
 function TrainingPlanPage() {
   const location = useLocation();
-  const { weeklyPlan } = location.state || {};
+  const {days}=useParams();
+  const weeklyPlan=location.state?.weeklyPlan||Object.values(trainingPlans).flat().find(item=>item.id===days);
 
   if (!weeklyPlan || !weeklyPlan.schedule) {
     return (

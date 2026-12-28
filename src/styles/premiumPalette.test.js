@@ -18,3 +18,17 @@ test('paleta GabGym não contém os antigos rosas explícitos em nenhum CSS de s
   });
   expect(violations).toEqual([]);
 });
+
+test('cores de interface não voltam ao vermelho',()=>{
+  const root=resolve(__dirname,'..');
+  const violations=[];
+  for(const file of stylesInside(root)){
+    const css=readFileSync(file,'utf8').replace(/\/\*[\s\S]*?\*\//g,'');
+    for(const [raw] of css.matchAll(/#[\da-f]{3,8}\b|rgba?\(\s*\d+\s*,\s*\d+\s*,\s*\d+[^)]*\)/gi)){
+      const hex=raw.slice(1);
+      const [r,g,b]=raw.startsWith('#')?(hex.length<5?hex.replace(/./g,'$&$&'):hex).match(/../g).map(x=>parseInt(x,16)):raw.match(/\d+/g).map(Number);
+      if(r>g+28&&r>b+20&&g-b<.34*(r-b))violations.push([relative(root,file),raw]);
+    }
+  }
+  expect(violations).toEqual([]);
+});

@@ -210,7 +210,7 @@
   font-weight: 700;
 }
 
-.gg-status-badge.concluida { background: rgba(177,17,27,0.14); color: var(--gg-green); }
+.gg-status-badge.concluida { background: rgba(89,255,115,0.14); color: var(--gg-green); }
 .gg-status-badge.desistida { background: rgba(217,177,138,0.14); color: var(--gg-danger); }
 
 /* ---------- FAB — Nova Meta ---------- */
@@ -358,13 +358,13 @@
 .gg-metas-title { font:850 clamp(46px,9vw,67px)/1 var(--gg-font-display,Impact,sans-serif); }
 .gg-metas-subtitle { font-size:12px; line-height:1.6; margin-top:11px; }
 .gg-metas-tabs { background:#1d2427; border-color:#465055; }
-.gg-metas-tab.active { background:#b1111b; color:#f5f5f5; }
+.gg-metas-tab.active { background:#197044; color:#f5f5f5; }
 .gg-meta-card { background:#1e272a; border-color:#495255; border-radius:12px; }
 .gg-meta-icon,.gg-meta-icon.done { color:#f5f5f3; }
-.gg-btn-concluir,.gg-btn-salvar,.gg-fab-nova-meta { background:#b1111b; color:#ffffff; }
-.gg-meta-card.history-card.concluida { border-left-color:#b1111b; }
+.gg-btn-concluir,.gg-btn-salvar,.gg-fab-nova-meta { background:#197044; color:#ffffff; }
+.gg-meta-card.history-card.concluida { border-left-color:#59ff73; }
 .gg-status-badge.concluida { color:#f5f5f5; background:#303030; }
-.gg-metas-container :is(button,a,input,textarea):focus-visible { outline:3px solid #b1111b; outline-offset:2px; }
+.gg-metas-container :is(button,a,input,textarea):focus-visible { outline:3px solid #59ff73; outline-offset:2px; }
 @media(max-width:767px){ .gg-fab-nova-meta { bottom:calc(81px + env(safe-area-inset-bottom,0px)); } }
 @media(prefers-reduced-motion:reduce){ .fade-in-metas { animation:none; } }
 
@@ -376,7 +376,7 @@
  .gg-modal-overlay { z-index:1550; }
  .gg-modal-content { padding-bottom:calc(32px + env(safe-area-inset-bottom,0px)); max-height:90dvh; }
 }
-.gg-fab-nova-meta,.gg-btn-salvar {background:#b1111b;box-shadow:0 5px 15px rgba(0,0,0,.19);}
+.gg-fab-nova-meta,.gg-btn-salvar {background:#197044;box-shadow:0 5px 15px rgba(0,0,0,.19);}
 
 /* Meta de peso — destaque saudável sem disputa visual com metas habituais */
 .gg-goal-weight{display:grid;gap:13px;max-width:920px;margin:20px auto 26px;padding:22px 18px;border-radius:14px;background:#262626;border:1px solid #af7957;box-shadow:inset 0 1px 2px #ffffff33,0 10px 24px #0000003b;color:#f5f5f5;}
@@ -385,6 +385,6 @@
 .gg-goal-weight p{font-size:12px;line-height:1.6;color:#f5f5f5;margin:8px 0;}
 .gg-goal-weight label{display:grid;gap:7px;font-size:11px;font-weight:850;color:#f5f5f5;}
 .gg-goal-weight input{width:100%;min-width:0;height:53px;padding:0 13px;border-radius:10px;background:#20282c;border:1px solid #a38b7d;color:#fff;font-size:15px;font-weight:800;}
-.gg-goal-weight button{min-height:53px;border-radius:10px;border:0;background:#b1111b;color:#f5f5f5;font-weight:950;font-size:12px;box-shadow:0 5px 15px rgba(0,0,0,.19);cursor:pointer;}
+.gg-goal-weight button{min-height:53px;border-radius:10px;border:0;background:#197044;color:#f5f5f5;font-weight:950;font-size:12px;box-shadow:0 5px 15px rgba(0,0,0,.19);cursor:pointer;}
 .gg-goal-weight button:disabled{opacity:.6;cursor:not-allowed;}
-.gg-goal-weight small{color:#d4bbb0;font-size:10px;line-height:1.6;}
+.gg-goal-weight small{color:#c5decd;font-size:10px;line-height:1.6;}

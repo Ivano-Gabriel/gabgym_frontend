@@ -1,6 +1,6 @@
 import React from 'react';
 export default function OnboardingBodyMap({selected=[],back=false}){
- const tone=key=>selected.includes('whole')||selected.includes(key)?'#e34853':'#3e4248';
+ const tone=key=>selected.includes('whole')||selected.includes(key)?'#59ff73':'#3e4248';
  const shape=(key,d)=><path d={d} fill={tone(key)} stroke="#121316" strokeWidth="2" strokeLinejoin="round"/>;
  return <svg viewBox="0 0 140 265" className="gg-wizard-body-map" aria-hidden="true">
  <ellipse cx="70" cy="20" rx="13" ry="17" fill="#62666a"/>

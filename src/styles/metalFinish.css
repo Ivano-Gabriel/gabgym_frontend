@@ -6,17 +6,17 @@
 .gg-exlib-card,.gg-today-no-goal{background:#303030!important;border-color:#505050!important;box-shadow:0 4px 12px rgba(0,0,0,.15)!important;}
 .gg-daily-cta,.gg-catalog-trigger,.gg-profile-editor-save,
 .gg-startcardio-btn-primary,.gg-movement-primary{
- background:#b1111b!important;
+ background:#197044!important;
  color:#ffffff!important;
  text-shadow:none!important;
  box-shadow:0 4px 12px rgba(0,0,0,.18)!important;
- border:1px solid #b1111b!important;
+ border:1px solid #59ff73!important;
  border-radius:16px;
  transition:background-color .18s ease,transform .18s ease!important;
 }
 .gg-daily-cta:hover,.gg-catalog-trigger:hover,
 .gg-profile-editor-save:hover,.gg-startcardio-btn-primary:hover,.gg-movement-primary:hover{
- background:#951018!important;
+ background:#185838!important;
  box-shadow:0 4px 12px rgba(0,0,0,.18)!important;
  filter:none!important;
 }

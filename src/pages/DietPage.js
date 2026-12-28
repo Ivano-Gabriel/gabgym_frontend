@@ -90,7 +90,7 @@ if (!weightNum || !heightNum || !ageNum) {
         objective: objective,
       });
 
-      setUserName(storedUserData.name);
+      setUserName(storedUserData.name||storedUserData.username||'');
       setWaterGoal(Math.round(weightNum * 35));
         }
         setIsLoading(false);
@@ -126,7 +126,8 @@ if (!weightNum || !heightNum || !ageNum) {
 
         <div className="gg-diet-top">
           <h1 className="gg-diet-title">{t('metas.titulo')}</h1>
-          <p className="gg-diet-subtitle" dangerouslySetInnerHTML={{ __html: t('metas.saudacao', { name: `<strong>${userName}</strong>`, objective: t(`metas.objetivos.${userGoals.objective}`) }) }} />
+          {userName&&userGoals.objective&&<p className="gg-diet-subtitle">{t('metas.saudacao',{name:userName,objective:t('metas.objetivos.'+userGoals.objective,{defaultValue:userGoals.objective})})}</p>}
+
         </div>
 
         <div className="gg-diet-grid">

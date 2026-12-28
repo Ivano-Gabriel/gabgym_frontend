@@ -1,20 +1,20 @@
-/* GABGYM 3.0 — Red Edition | semantic design tokens, no neon. */
+/* GABGYM 3.0 — Volt | semantic design tokens. */
 :root {
   color-scheme: dark;
-  --gg-void:#171717;
-  --gg-surface:#1f1f1f;
-  --gg-surface-raised:#303030;
+  --gg-void:#0c100f;
+  --gg-surface:#151d19;
+  --gg-surface-raised:#212d26;
   --gg-ink:#171717;
   --gg-line:rgba(245,245,245,.14);
   --gg-line-strong:rgba(245,245,245,.28);
   --gg-text:#f5f5f5;
   --gg-muted:#c9c9c9;
   --gg-subtle:#b0b0b0;
-  --gg-accent:#b1111b;
-  --gg-accent-hover:#d32f3b;
+  --gg-accent:#59ff73;
+  --gg-accent-hover:#89ff9b;
   --gg-cream:#f5f5f5;
   --gg-warning:#e0ae55;
-  --gg-danger:#ed7780;
+  --gg-danger:#ffc566;
   --gg-water:#7db6d4;
   --gg-success:#79bd91;
   --gg-font-display:'Barlow Condensed',Impact,'Arial Narrow',sans-serif;

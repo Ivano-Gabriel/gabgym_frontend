@@ -5,8 +5,8 @@ import './MeAjudePage.css';
 
 const questions=[
   {question:'Onde ficam meus registros?',answer:'Alimentos, água, treinos e atividades registrados no diário ficam associados à sua conta no servidor. Referências pessoais de calorias e água, medidas extras e foto de perfil ainda ficam somente neste navegador durante o piloto.'},
-  {question:'Por que o login demora às vezes?',answer:'O servidor do piloto pode entrar em repouso quando fica sem acessos. Quando isso acontece, a primeira tentativa pode demorar mais para carregar.'},
-  {question:'Como acompanhar minha evolução?',answer:'Abra Hoje para o resumo diário, Histórico para os últimos sete dias e Registros para conferir e corrigir lançamentos do dia.'},
+  {question:'Como mudar o modo do aplicativo?',answer:'Abra a engrenagem, escolha Simples ou Avançado e toque em Salvar preferências. Seus registros continuam na conta.'},
+  {question:'Como acompanhar minha evolução?',answer:'Em Perfil, abra Histórico para ver os últimos sete dias. No Hub, abra Registros para revisar o diário de hoje.'},
   {question:'Posso usar o GABGYM gratuitamente?',answer:'O GABGYM está em fase piloto. As funcionalidades disponíveis atualmente podem ser testadas sem cobrança.'},
 ];
 const contacts=[

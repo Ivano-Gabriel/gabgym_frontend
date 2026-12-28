@@ -1,18 +1,14 @@
 // src/pages/RoutineGeneratorPage.js — visual novo, mesma lógica de sempre
 
 import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { trainingPlans } from '../data/trainingPlans';
 import { FiArrowLeft } from 'react-icons/fi';
 import './RoutineGeneratorPage.css';
 
 function RoutineGeneratorPage() {
-  const navigate = useNavigate();
-  const [gender, setGender] = useState('male');
 
-  const handleSelectPlan = (plan) => {
-    navigate(`/plano-de-treino/${plan.id}`, { state: { weeklyPlan: plan } });
-  };
+  const [gender, setGender] = useState('male');
 
   const filteredPlans = trainingPlans[gender];
 
@@ -36,18 +32,18 @@ function RoutineGeneratorPage() {
 
         <div className="gg-rg-grid">
           {filteredPlans.map(plan => (
-            <div key={plan.id} className="gg-rg-plan-card" onClick={() => handleSelectPlan(plan)}>
-              <img src={plan.image} alt={plan.title} className="gg-rg-plan-image" />
+            <Link key={plan.id} className="gg-rg-plan-card" to={'/plano-de-treino/'+plan.id} state={{weeklyPlan:plan}}>
+              <img src={plan.image} alt="" decoding="async" className="gg-rg-plan-image" />
               <div className="gg-rg-plan-overlay">
                 <h3>{plan.title}</h3>
                 <p>{plan.shortDesc}</p>
                 <span className="gg-rg-plan-cta">Ver Plano Completo →</span>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
 
-        <Link to="/training-models" className="gg-rg-back"><FiArrowLeft /> Voltar</Link>
+        <Link to="/treino" className="gg-rg-back"><FiArrowLeft /> Voltar</Link>
       </div>
     </div>
   );

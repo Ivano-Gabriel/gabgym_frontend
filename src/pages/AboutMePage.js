@@ -11,7 +11,7 @@ const socialLinks = [
 
 function AboutMePage() {
   return (
-    <div style={styles.pageContainer}>
+    <div className="master-info" style={styles.pageContainer}>
       <h2 style={styles.title}> Sobre o Programador</h2>
       <img src="/images/krawk-profile.jpg" alt="Foto do Programador" style={styles.photo} />
       <p style={styles.description}>

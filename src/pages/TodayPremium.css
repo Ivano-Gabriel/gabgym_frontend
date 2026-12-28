@@ -53,7 +53,7 @@
   margin:0 0 23px;background:#202123;border:1px solid #444649;border-radius:11px;box-shadow:none;
 }
 .gg-today-premium .gg27-streak-button {min-height:78px;padding:13px 15px;}
-.gg-today-premium .gg27-flame {background:#37171a;color:#fff;border:1px solid #5e272d;border-radius:8px;}
+.gg-today-premium .gg27-flame {background:#1c3628;color:#fff;border:1px solid #34453d;border-radius:8px;}
 .gg-today-premium .gg27-calendar>strong {color:#fff;}
 .gg-today-premium .gg-today-section-heading {margin:10px 0 15px;gap:20px;}
 .gg-today-premium .gg-today-section-heading span {
@@ -98,7 +98,7 @@
   color:#c4c6c8;font:700 12px var(--premium-label);
 }
 .gg-today-premium .gg-today-progress-card>small {color:#c5c6c9;font-size:11px;}
-.gg-today-premium .gg-today-progress-card--food {--gg-today-metric:#d01925;}
+.gg-today-premium .gg-today-progress-card--food {--gg-today-metric:#59ff73;}
 .gg-today-premium .gg-today-progress-card--water {--gg-today-metric:#65b3d5;}
 .gg-today-premium .gg-today-track {
   height:10px;background:#46484b;border-radius:5px;overflow:hidden;
@@ -147,7 +147,7 @@
   padding:16px;margin:0 0 20px;background:#242527;border:1px solid #57595c;
   border-radius:9px;color:#fff;
 }
-.gg-today-premium .gg-today-error {background:#32171b;border-color:#ac545b;}
+.gg-today-premium .gg-today-error {background:#322916;border-color:#ffc566;}
 @media(min-width:540px){
   .gg-today-premium .gg-today-progress-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
   .gg-today-premium .gg-today-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));}

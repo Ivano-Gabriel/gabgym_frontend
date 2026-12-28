@@ -9,8 +9,8 @@
 .gg-history-heading h1 span{color:#f5f5f3}
 .gg-history-heading p{margin:0;font-size:12px;color:#bcc8ca;line-height:1.6}
 .gg-history-loading,.gg-history-error{padding:18px;margin-top:20px;border-radius:11px;background:#202a2d;border:1px solid #4b585c;font-size:12px;line-height:1.5;color:#f5f5f5}
-.gg-history-error{border-color:#b27067;background:#303030;color:#f5f5f5}
-.gg-history-error button{display:flex;align-items:center;gap:8px;border:1px solid #bd7667;background:#303030;color:#f5f5f5;min-height:45px;border-radius:8px;margin-top:13px;padding:0 13px;cursor:pointer;font-weight:900;font-size:11px}
+.gg-history-error{border-color:#ffc566;background:#303030;color:#f5f5f5}
+.gg-history-error button{display:flex;align-items:center;gap:8px;border:1px solid #ffc566;background:#303030;color:#f5f5f5;min-height:45px;border-radius:8px;margin-top:13px;padding:0 13px;cursor:pointer;font-weight:900;font-size:11px}
 .gg-history-week{margin:23px 0 31px;padding:20px;background:#262626;border:1px solid #465256;border-radius:15px}
 .gg-history-week-head{display:flex;align-items:center;justify-content:space-between;gap:9px;font-size:10px;letter-spacing:.12em;font-weight:900;color:#f5f5f3}
 .gg-history-week-head small{font-size:10px;color:#f5f5f5;letter-spacing:0}
@@ -26,7 +26,7 @@
 .gg-history-section-title h2{font:850 clamp(28px,6vw,40px)/1 var(--gg-font-display,Impact,sans-serif);margin:7px 0}
 .gg-history-days{display:grid;gap:10px}
 .gg-history-day{border-radius:12px;background:#1d2528;border:1px solid #455054;overflow:hidden}
-.gg-history-day.active{border-color:#b1111b}
+.gg-history-day.active{border-color:#59ff73}
 .gg-history-day-toggle{width:100%;min-height:76px;display:flex;align-items:center;gap:14px;padding:14px;color:#f5f5f5;text-align:left;background:transparent;border:0;cursor:pointer}
 .gg-history-date{display:grid;gap:6px;min-width:76px}
 .gg-history-date strong{font-size:13px}
@@ -44,20 +44,20 @@
 .gg-history-loglist li:last-child{border-bottom:0}
 .gg-history-loglist small{color:#f5f5f3;font-weight:850;white-space:nowrap}
 .gg-history-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:24px 0}
-.gg-history-actions a{display:grid;place-items:center;min-height:54px;border-radius:10px;background:#b1111b;color:#151719;text-decoration:none;font-weight:900;font-size:11px;text-align:center;padding:10px}
+.gg-history-actions a{display:grid;place-items:center;min-height:54px;border-radius:10px;background:#197044;color:#151719;text-decoration:none;font-weight:900;font-size:11px;text-align:center;padding:10px}
 .gg-history-actions a:last-child{background:#293034;border:1px solid #596266;color:#f5f5f3}
-.gg-history :is(a,button):focus-visible{outline:3px solid #b1111b;outline-offset:3px}
+.gg-history :is(a,button):focus-visible{outline:3px solid #59ff73;outline-offset:3px}
 @media(max-width:540px){.gg-history-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.gg-history-stats>div:first-child{grid-column:1/-1}.gg-history-day-metrics{grid-template-columns:1fr 1fr}.gg-history-day-metrics>div:last-child{grid-column:1/-1}.gg-history-day-toggle{gap:8px}.gg-history-date{min-width:70px}}
 @media(prefers-reduced-motion:reduce){.gg-history-day-toggle>svg{transition:none}}
 
 /* 2.7.2 — histórico mais tátil e compacto */
 .gg-history{background:#262626}
-.gg-history-heading{border-color:#595052;padding-bottom:16px}
+.gg-history-heading{border-color:#34453d;padding-bottom:16px}
 .gg-history-heading h1{font-size:clamp(49px,9vw,78px);margin:14px 0 7px}
-.gg-history-week{border-radius:22px;background:#262626;border-color:#595052;padding:17px}
-.gg-history-stats>div{background:#303030;border:1px solid #595052;border-radius:16px}
-.gg-history-day{border-radius:18px;background:#302b2b;border-color:#595052}
-.gg-history-day.active{border-color:#b1111b}
+.gg-history-week{border-radius:22px;background:#262626;border-color:#34453d;padding:17px}
+.gg-history-stats>div{background:#303030;border:1px solid #34453d;border-radius:16px}
+.gg-history-day{border-radius:18px;background:#1c3628;border-color:#34453d}
+.gg-history-day.active{border-color:#59ff73}
 .gg-history-day-metrics>div{border-radius:12px;background:#303030}
-.gg-history-actions a{border-radius:17px;background:#b1111b;color:#ffffff}
-.gg-history-actions a:last-child{background:#303030;color:#f5f5f3;border-color:#595052}
+.gg-history-actions a{border-radius:17px;background:#197044;color:#ffffff}
+.gg-history-actions a:last-child{background:#303030;color:#f5f5f3;border-color:#34453d}

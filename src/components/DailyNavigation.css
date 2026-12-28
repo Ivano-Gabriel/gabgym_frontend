@@ -21,22 +21,22 @@
     transition:color .18s ease,background-color .18s ease;
   }
   .gg-daily-navitem svg{font-size:23px}
-  .gg-daily-navitem.active{color:#fff;background:#3d2226}
+  .gg-daily-navitem.active{color:#fff;background:#1c3628}
   .gg-daily-navitem:hover{color:#fff}
   .gg-hub-trigger{color:#f5f5f3}
   .gg-hub-glyph{
     display:grid;place-items:center;width:55px;height:52px;flex:0 0 auto;
     margin-top:-22px;padding:3px;
-    background:#171717;border:2px solid #a92e37;border-radius:18px;
+    background:#171717;border:2px solid #44855b;border-radius:18px;
     box-shadow:0 5px 13px rgba(0,0,0,.22);
     transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
   }
   .gg-hub-glyph img{display:block;width:100%;height:100%;object-fit:contain;border-radius:12px}
   .gg-hub-trigger:is(:hover,.active) .gg-hub-glyph{
-    border-color:#d32f3b;box-shadow:0 0 16px rgba(177,17,27,.25);
+    border-color:#59ff73;box-shadow:0 0 16px rgba(89,255,115,.25);
   }
   .gg-hub-trigger:active .gg-hub-glyph{transform:scale(.95)}
-  .gg-daily-navigation :is(a,button):focus-visible{outline:3px solid #b1111b;outline-offset:-2px}
+  .gg-daily-navigation :is(a,button):focus-visible{outline:3px solid #59ff73;outline-offset:-2px}
   .gg-hub-overlay{
     display:block;position:fixed;inset:0;z-index:1190;
     background:rgba(0,0,0,.72);border:0;
@@ -86,7 +86,7 @@
     background:#303030;color:#fff;border:1px solid #575757;
     cursor:pointer;transition:background-color .18s ease,transform .18s ease;
   }
-  .gg-hub-sheet-head button:hover{background:#40272b}
+  .gg-hub-sheet-head button:hover{background:#1c3628}
   .gg-hub-sheet-head button:active{transform:scale(.94)}
   .gg-hub-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .gg-hub-link{
@@ -97,7 +97,7 @@
     color:#f5f5f5;text-decoration:none;touch-action:manipulation;
     transition:background-color .18s ease,border-color .18s ease,transform .18s ease;
   }
-  .gg-hub-link:hover{background:#382529;border-color:#b1111b}
+  .gg-hub-link:hover{background:#1c3628;border-color:#59ff73}
   .gg-hub-link:active{transform:scale(.975)}
   .gg-hub-link>svg:first-child{width:24px;height:24px;color:#f5f5f3}
   .gg-hub-link>span{display:grid;gap:5px;min-width:0}
@@ -108,7 +108,7 @@
     margin:22px 0 0;color:#bdbdbd;
     font:800 10px var(--gg-font-body,Manrope,sans-serif);letter-spacing:.13em;
   }
-  .gg-hub-sheet :is(a,button):focus-visible{outline:3px solid #b1111b;outline-offset:2px}
+  .gg-hub-sheet :is(a,button):focus-visible{outline:3px solid #59ff73;outline-offset:2px}
   .App:has(.gg-daily-navigation) .gg-header{padding:10px 15px;min-height:64px}
   .App:has(.gg-daily-navigation) .gg-header .gg-hamburger{min-width:44px;min-height:44px}
   .App:has(.gg-daily-navigation) .gg-header .gg-header-cta,
@@ -125,10 +125,10 @@
 
 /* Portal do Personal destacado na primeira posição do Hub GG. */
 .gg-hub-link.gg-hub-link--personal {
-  background:linear-gradient(105deg,rgba(66,20,25,.96),rgba(36,37,39,.97))!important;
-  border:1px solid #b1111b!important;box-shadow:inset 3px 0 0 #c31320!important;
+  background:linear-gradient(105deg,rgba(16,33,24,.96),rgba(36,37,39,.97))!important;
+  border:1px solid #59ff73!important;box-shadow:inset 3px 0 0 #59ff73!important;
 }
 .gg-hub-link.gg-hub-link--personal :is(strong,svg){color:#fff!important;}
 .gg-hub-link.gg-hub-link--personal small{color:#dadbdc!important;}
-.gg-hub-link.gg-hub-link--personal:hover{background:#412025!important;}
+.gg-hub-link.gg-hub-link--personal:hover{background:#1c3628!important;}
 .gg-hub-link.gg-hub-link--personal:focus-visible{outline:3px solid #fff!important;outline-offset:3px;}

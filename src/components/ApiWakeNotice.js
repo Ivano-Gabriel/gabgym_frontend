@@ -11,7 +11,7 @@ export default function ApiWakeNotice({connection}) {
      : <><span>O servidor ainda não respondeu. Seus dados não foram reenviados.</span>
        <button type="button" onClick={connection.retry} style={{
          display:'block',marginTop:10,padding:'10px 12px',minHeight:44,
-         background:'#b1111b',border:'1px solid #b1111b',borderRadius:8,color:'#fff',fontWeight:800
+         background:'#197044',border:'1px solid #197044',borderRadius:8,color:'#fff',fontWeight:800
        }}>TENTAR CONECTAR NOVAMENTE</button></>}
  </div>;
 }

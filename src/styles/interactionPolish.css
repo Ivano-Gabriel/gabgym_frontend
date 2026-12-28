@@ -11,13 +11,13 @@
   transition:background-color .18s ease,border-color .18s ease,transform .18s ease;
 }
 .gg-today .gg-today-shortcuts a:first-child {
-  background:#b1111b!important;
-  border-color:#b1111b!important;
+  background:#197044!important;
+  border-color:#59ff73!important;
   color:#fff!important;
 }
 .gg-today .gg-today-shortcuts a:first-child:hover {
-  background:#951018!important;
-  border-color:#951018!important;
+  background:#185838!important;
+  border-color:#44855b!important;
 }
 .gg-today .gg-today-shortcuts a:last-child {
   background:#303030!important;
@@ -33,7 +33,7 @@
   stroke:currentColor!important;
 }
 .gg-today .gg-today-shortcuts a:active {transform:scale(.985)}
-.gg-today .gg-today-shortcuts a:focus-visible {outline:3px solid #b1111b;outline-offset:3px}
+.gg-today .gg-today-shortcuts a:focus-visible {outline:3px solid #59ff73;outline-offset:3px}
 @media(max-width:440px){
   .gg-today .gg-today-shortcuts a{
     padding:12px 10px;min-height:62px;
@@ -46,8 +46,8 @@
 .gg-toast-container .gg-toast .Toastify__toast-icon{width:27px;margin-inline-end:12px;color:#f5f5f3}
 .gg-toast-container .gg-toast .Toastify__toast-icon svg{width:25px;height:25px}
 .gg-toast-container .gg-toast .Toastify__close-button{color:#f5f5f3;opacity:.85;align-self:start}
-.gg-toast-container .gg-toast .Toastify__progress-bar{height:3px;background:#b1111b}
-.gg-toast-container .gg-toast.gg-toast-error{background:#303030;border-color:#af766f}
+.gg-toast-container .gg-toast .Toastify__progress-bar{height:3px;background:#197044}
+.gg-toast-container .gg-toast.gg-toast-error{background:#303030;border-color:#ffc566}
 .gg-toast-copy{display:grid;gap:5px}.gg-toast-copy strong{font-size:11px;font-weight:950;letter-spacing:.08em;color:#f5f5f3}.gg-toast-copy span{font-size:12px;line-height:1.45;font-weight:650;color:#f5f5f5}
 @media(max-width:767px){.Toastify__toast-container.gg-toast-container.Toastify__toast-container--top-right{top:calc(75px + env(safe-area-inset-top,0px));left:15px;right:15px;width:calc(100vw - 30px);max-width:390px;margin-inline:auto;transform:none;padding:0}.gg-toast-container .Toastify__toast.gg-toast{margin-bottom:9px}}
 @media(prefers-reduced-motion:reduce){.gg-today .gg-today-shortcuts a{transition:none!important;transform:none!important}.Toastify__toast{animation:none!important}}

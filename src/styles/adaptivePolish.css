@@ -1,4 +1,4 @@
-:root{--gg-prime-red:#b1111b;--gg-prime-strong:#c31320;--gg-prime-ink:#101113;--gg-prime-surface:#222427;--gg-prime-border:#505358;--gg-prime-text:#f8f8f8}
+:root{--gg-prime-red:#59ff73;--gg-prime-strong:#59ff73;--gg-prime-ink:#101113;--gg-prime-surface:#222427;--gg-prime-border:#505358;--gg-prime-text:#f8f8f8}
 .gg-language-switcher{display:flex;align-items:center;gap:7px;flex:0 0 auto;min-width:0;position:relative;color:#fff}
 .gg-language-switcher>svg{flex:0 0 17px;font-size:16px}
 .gg-language-switcher select{background:#252628!important;border:1px solid #616468!important;border-radius:7px!important;color:#fff!important;font:700 11px/1.3 Archivo,Arial,sans-serif!important;min-height:38px;max-width:145px;min-width:0;width:100%;padding:7px 9px!important;cursor:pointer}
@@ -22,7 +22,7 @@
 .App[data-gg-mode="simple"] .gg-daily-navigation .gg-daily-navitem{min-width:0}
 .App[data-gg-mode="simple"] .gg-hub-links .gg-hub-link{min-height:68px}
 .App[data-gg-mode="complete"] .gg-hub-links{max-height:58dvh;overflow-y:auto;overscroll-behavior:contain}
-.gg-profile-links>a[href="/configuracoes"]{border-color:#a12a35!important;background:linear-gradient(100deg,#361f24,#252629)!important;color:#fff!important}
+.gg-profile-links>a[href="/configuracoes"]{border-color:#44855b!important;background:linear-gradient(100deg,#1c3628,#252629)!important;color:#fff!important}
 .gg-profile-links>a[href="/configuracoes"] svg{color:#fff!important}
 .gg-experience .gg-experience-language{display:grid;gap:9px;max-width:350px;margin-top:4px;color:#fff;font:800 11px Archivo,Arial,sans-serif}
 .gg-experience-language select{min-height:50px;border:1px solid #65676b;background:#292b2e;color:#fff;border-radius:8px;padding:12px;font:600 15px Manrope,Arial,sans-serif}
@@ -38,7 +38,7 @@
 .App :is(.gg-records-summary>div,.gg-movement-stats>div,.gg-today-measures>div){background:#222;border-color:#484848;border-radius:12px;font-variant-numeric:tabular-nums}
 .App :is(.gg-daily-title p,.gg-movement-hero p,.gg-history-heading p,.gg-records-heading p,.gg-experience-hero p){font-size:14px;line-height:1.65}
 .App :is(.gg-experience-feature,.gg-experience-mode){min-height:88px;padding:16px;border-radius:12px;background:#242424}
-.App :is(.gg-experience-feature,.gg-experience-mode):has(input:checked){background:#302124;border-color:#e15a64}
+.App :is(.gg-experience-feature,.gg-experience-mode):has(input:checked){background:#1c3628;border-color:#59ff73}
 .App :is(.gg-experience-feature,.gg-experience-mode) strong{font:800 14px/1.3 var(--gg-font-body,Manrope,Arial,sans-serif)}
 .App :is(.gg-experience-feature,.gg-experience-mode) small{font-size:12px}
 .App .gg-experience-footer button{font:800 12px/1.4 var(--gg-font-body,Manrope,Arial,sans-serif);min-height:54px}
@@ -57,7 +57,7 @@
 
 .gg-header-settings{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:9px 13px;border:1px solid #555;border-radius:9px;color:#fff;background:#242424;text-decoration:none;font:800 12px/1.2 var(--gg-font-body,Manrope,Arial,sans-serif);white-space:nowrap}
 .gg-header-settings svg{font-size:19px;flex:none}
-.gg-header-settings:hover{background:#343434;border-color:#b1111b}
+.gg-header-settings:hover{background:#343434;border-color:#59ff73}
 .gg-required-experience{min-height:100dvh;background:#101113;padding:0!important;margin:0!important}
 .gg-required-experience .gg-experience{padding-bottom:36px}
 .gg-experience-wait{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;padding:24px;text-align:center;color:#fff}
@@ -74,14 +74,14 @@
 .gg-simple-module-summary>div{display:grid;gap:5px;min-width:105px}
 .gg-simple-module-summary span{font-size:12px;color:#dedede}
 .gg-simple-module-summary strong{font-size:24px;font-variant-numeric:tabular-nums}
-.gg-simple-module-summary button{min-height:48px;padding:12px 16px;color:#fff;background:#b1111b;border:0;border-radius:8px;font-weight:800;cursor:pointer}
+.gg-simple-module-summary button{min-height:48px;padding:12px 16px;color:#fff;background:#197044;border:0;border-radius:8px;font-weight:800;cursor:pointer}
 .App[data-gg-mode="simple"] :is(.gg-daily-title,.gg-movement-hero){min-height:150px;padding-block:18px}
 .App[data-gg-mode="simple"] :is(.gg-movement-primary,.gg-catalog-trigger){min-height:76px}
 .App[data-gg-mode="simple"] .gg-daily-categories{display:none}
 .App[data-gg-mode="simple"] .gg-daily-prediction{display:none}
 
 .gg-today-coach-entry{display:flex;align-items:center;gap:12px;min-height:58px;margin:16px 0;padding:16px;background:#262626;color:#fff;border:1px solid #505050;border-radius:10px;text-decoration:none;font-weight:800}
-.gg-today-coach-entry:hover{border-color:#d32f3b}
+.gg-today-coach-entry:hover{border-color:#59ff73}
 .App[data-gg-mode="simple"] .gg-profile-editor-section{padding:18px;border-radius:12px}
 .App[data-gg-mode="simple"] .gg-profile-editor-header h1{font-size:clamp(40px,8vw,66px)}
 
@@ -89,7 +89,7 @@
 .gg-daily-confirm strong{flex:1 1 100%;font-size:14px;color:#fff}
 .gg-daily-history-item:has(.gg-daily-confirm){flex-wrap:wrap}
 .gg-daily-confirm button{min-height:44px;min-width:100px;width:auto;padding:8px 13px;color:#fff;background:#333;border:1px solid #777;border-radius:8px;font-weight:700}
-.gg-daily-confirm button:last-child{background:#b1111b;border-color:#e05a65}
+.gg-daily-confirm button:last-child{background:#197044;border-color:#59ff73}
 .gg-required-experience .gg-experience-hero{min-height:180px}
 .gg-required-experience .gg-experience-footer{position:sticky;bottom:0;z-index:3;background:#101113;padding:14px 0 max(14px,env(safe-area-inset-bottom));border-top:1px solid #414141}
 .App[data-gg-mode="simple"] .gg-simple-day-hero{min-height:146px;padding:20px;background-color:#222}

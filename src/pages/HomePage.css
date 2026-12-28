@@ -66,7 +66,7 @@
 .gg-home-hero-index,.gg-home-discover {
   font:700 10px 'Archivo',Arial,sans-serif;letter-spacing:.1em;color:#a9adb2;
 }
-.gg-home-hero-index span {color:#ae343c;margin:0 8px;}
+.gg-home-hero-index span {color:#59ff73;margin:0 8px;}
 .gg-home-discover {display:flex;gap:12px;align-items:center;color:#d8d8d8;}
 .gg-home-discover svg {font-size:19px;color:var(--mm-lime);transition:transform .22s;}
 .gg-home-discover:hover svg {transform:translateY(4px);}

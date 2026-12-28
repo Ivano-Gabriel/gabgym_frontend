@@ -4,7 +4,7 @@
 .gg-personal-kicker{display:flex;gap:8px;align-items:center;font-size:11px;color:#f5f5f3;font-weight:900;letter-spacing:.1em}
 .gg-personal-intro h1{font:900 clamp(48px,10vw,80px)/.93 var(--gg-font-display,Impact,sans-serif);margin:15px 0 9px}
 .gg-personal-intro h1 span{color:#f5f5f3}.gg-personal-intro p{font-size:13px;line-height:1.6;color:#f5f5f3;margin:0 0 22px}
-.gg-personal-card{background:#262626;border:1px solid #595052;border-radius:23px;padding:clamp(16px,4vw,26px);box-shadow:inset 0 1px #fff2,0 8px 22px #0003}
+.gg-personal-card{background:#262626;border:1px solid #34453d;border-radius:23px;padding:clamp(16px,4vw,26px);box-shadow:inset 0 1px #fff2,0 8px 22px #0003}
 .gg-personal-card-head{display:flex;gap:12px;align-items:start;margin-bottom:22px}
 .gg-personal-card-head>svg{color:#f5f5f3;font-size:22px;flex:none}
 .gg-personal-card-head h2{font:900 29px/.95 var(--gg-font-display,Impact,sans-serif);margin:0 0 7px}
@@ -12,15 +12,15 @@
 .gg-personal-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .gg-personal-form label{display:grid;gap:8px;font-size:11px;color:#f5f5f5;font-weight:900}
 .gg-personal-form label:nth-child(4){grid-column:1/-1}
-.gg-personal-form select,.gg-personal-form textarea{background:#252224;color:#f5f5f5;border:1px solid #595052;border-radius:15px;width:100%;min-height:50px;padding:12px;font-size:14px;font-family:inherit}
+.gg-personal-form select,.gg-personal-form textarea{background:#16211d;color:#f5f5f5;border:1px solid #34453d;border-radius:15px;width:100%;min-height:50px;padding:12px;font-size:14px;font-family:inherit}
 .gg-personal-form textarea{resize:vertical}
-.gg-personal-save{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;min-height:55px;padding:0 16px;background:#b1111b;border:1px solid #b1111b;border-radius:17px;color:#303030;font-size:12px;font-weight:900;cursor:pointer}
+.gg-personal-save{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;min-height:55px;padding:0 16px;background:#197044;border:1px solid #59ff73;border-radius:17px;color:#303030;font-size:12px;font-weight:900;cursor:pointer}
 .gg-personal-ok,.gg-personal-error{grid-column:1/-1;font-size:12px;margin:0}
 .gg-personal-ok{color:#f5f5f3;display:flex;gap:8px;align-items:center}.gg-personal-error{color:#f5f5f5}
-.gg-personal-future{display:flex;gap:14px;background:#303030;border:1px solid #595052;border-radius:19px;padding:18px;margin-top:17px}
+.gg-personal-future{display:flex;gap:14px;background:#303030;border:1px solid #34453d;border-radius:19px;padding:18px;margin-top:17px}
 .gg-personal-future>svg{flex:none;color:#f5f5f3;font-size:22px}
 .gg-personal-future strong{font-size:12px;color:#f5f5f5}.gg-personal-future p{font-size:12px;color:#d1b49e;line-height:1.6;margin:7px 0 0}
-.gg-personal :is(a,button,input,textarea,select):focus-visible{outline:3px solid #b1111b;outline-offset:3px}
+.gg-personal :is(a,button,input,textarea,select):focus-visible{outline:3px solid #59ff73;outline-offset:3px}
 @media(max-width:560px){.gg-personal-form{grid-template-columns:1fr}.gg-personal-form label:nth-child(4),.gg-personal-save,.gg-personal-ok,.gg-personal-error{grid-column:auto}}
 
 /* Meu Personal / hero Premium que combina com as telas Hoje, Treino e Alimentação. */
@@ -46,7 +46,7 @@
   font:700 clamp(62px,12vw,115px)/.81 'Teko',Impact,sans-serif!important;
   margin:13px 0 8px!important;letter-spacing:-.01em;
 }
-.gg-personal-premium-hero h1 span{color:#c31320!important;}
+.gg-personal-premium-hero h1 span{color:#59ff73!important;}
 .gg-personal-premium-hero p{max-width:480px;color:#e3e4e5;font-size:13px;line-height:1.6;margin:0!important;}
 .gg-personal .gg-personal-card,.gg-personal .gg-personal-future{
   background:#202123!important;border:1px solid #4c4e51!important;

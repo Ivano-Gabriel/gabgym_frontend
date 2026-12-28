@@ -211,6 +211,7 @@ function AppContent() {
           <Route path="/login-personal" element={<ProfessionalAuthPage mode="login" />} />
           <Route path="/cadastro-personal" element={<ProfessionalAuthPage mode="signup" />} />
           <Route path="/signup" element={<SignupPage />} />
+          <Route path="*" element={<Navigate to={isLoggedIn()?'/perfil':'/'} replace/>}/>
         </Routes>
       </main>
       

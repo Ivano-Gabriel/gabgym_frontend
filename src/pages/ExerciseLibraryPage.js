@@ -12,6 +12,7 @@ function ExerciseLibraryPage() {
   const [muscleGroupsData, setMuscleGroupsData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [search,setSearch]=useState('');
   const [activeTab, setActiveTab] = useState('superior');
 
   useEffect(() => {
@@ -21,6 +22,7 @@ function ExerciseLibraryPage() {
 
         const gruposMap = new Map();
         exercises.forEach(ex => {
+          if(!ex.muscleGroup?.id) return;
           const groupId = ex.muscleGroup.id;
           if (!gruposMap.has(groupId)) {
             gruposMap.set(groupId, {
@@ -37,15 +39,16 @@ function ExerciseLibraryPage() {
       })
       .catch(err => {
         console.error("Erro ao buscar dados:", err);
-        setError(err.message);
+        setError('Não foi possível carregar os exercícios. Tente novamente.');
         setLoading(false);
       });
   }, []);
 
-  const getVisibleGroups = () => {
-    const visibleGroupNames = BODY_PART_MAP[activeTab];
-    return muscleGroupsData.filter(group => visibleGroupNames.includes(group.name));
-  };
+  const plain=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+  const term=plain(search);
+  const visible=muscleGroupsData.filter(group=>term||BODY_PART_MAP[activeTab].some(key=>plain(key)===plain(group.name)))
+    .map(group=>({...group,exercises:group.exercises.filter(ex=>!term||plain(ex.name).includes(term)||plain(group.name).includes(term))}))
+    .filter(group=>group.exercises.length);
 
   if (loading) {
     return (
@@ -57,7 +60,7 @@ function ExerciseLibraryPage() {
   if (error) {
     return (
       <div className="gg-exlib-container">
-        <p className="gg-exlib-status error">Erro ao carregar: {error}</p>
+        <p className="gg-exlib-status error">{error}</p><Link to="/treino">Voltar ao treino</Link>
       </div>
     );
   }
@@ -69,13 +72,15 @@ function ExerciseLibraryPage() {
         <p className="gg-exlib-subtitle">Navegue, aprenda a execução e monte seu próprio treino.</p>
       </div>
 
-      <div className="gg-exlib-tabs">
+      <input className="master-search" type="search" placeholder="Buscar exercício ou músculo" aria-label="Buscar exercício ou músculo" value={search} onChange={e=>setSearch(e.target.value)}/>
+      {!term&&<div className="gg-exlib-tabs">
         <button className={`gg-exlib-tab ${activeTab === 'superior' ? 'active' : ''}`} onClick={() => setActiveTab('superior')}>Membros Superiores</button>
         <button className={`gg-exlib-tab ${activeTab === 'inferior' ? 'active' : ''}`} onClick={() => setActiveTab('inferior')}>Membros Inferiores</button>
-      </div>
+      </div>}
 
       <div className="gg-exlib-carousels">
-        {getVisibleGroups().map(group => (
+        {!visible.length&&<p role="status">Nenhum exercício encontrado. {term&&<button onClick={()=>setSearch('')}>Limpar busca</button>}</p>}
+        {visible.map(group => (
           <Carousel
             key={group.id}
             title={group.name}

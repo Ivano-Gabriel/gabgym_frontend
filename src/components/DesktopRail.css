@@ -9,7 +9,7 @@
 .gg-desktop-rail-links,.gg-desktop-rail.is-expanded .gg-desktop-rail-links{display:flex;flex-direction:column;gap:4px;overflow-y:auto;min-height:0;visibility:visible;pointer-events:auto;opacity:1}
 .gg-desktop-rail-link{display:flex;align-items:center;min-height:49px;gap:13px;padding:11px 12px;color:#d6d8da;text-decoration:none;font:700 14px/1.4 Manrope,Arial,sans-serif;border-radius:9px;border:1px solid transparent}
 .gg-desktop-rail-link svg{font-size:20px;flex:none}.gg-desktop-rail-link span{overflow-wrap:anywhere;min-width:0}
-.gg-desktop-rail-link:hover{background:#252627;color:white}.gg-desktop-rail-link.is-active{color:white;background:#33191d;border-color:#96343e}
+.gg-desktop-rail-link:hover{background:#252627;color:white}.gg-desktop-rail-link.is-active{color:white;background:#1c3628;border-color:#44855b}
 .gg-desktop-rail-foot{margin:auto 8px 0;color:#b3b5b7;font:600 11px/1.5 Manrope,Arial,sans-serif}
 .gg-desktop-rail a:focus-visible{outline:2px solid #fff;outline-offset:-2px}
 }

@@ -13,12 +13,12 @@
 .gg27-streak-button:active .gg27-flame {transform:scale(1.09) rotate(-5deg);}
 .gg27-flame {
   display:grid;place-items:center;width:57px;height:57px;flex:0 0 57px;
-  border-radius:12px;background:#411216;border:1px solid #84252e;
-  color:#eb1f30;
+  border-radius:12px;background:#1c3628;border:1px solid #44855b;
+  color:#59ff73;
   transition:transform .24s cubic-bezier(.2,.8,.2,1),border-color .2s;
 }
-.gg27-flame-icon {font-size:40px;filter:drop-shadow(0 2px 7px rgba(208,18,35,.38));}
-.gg27-streak.is-expanded .gg27-flame {animation:gg-streak-open .48s cubic-bezier(.22,1,.36,1) both;border-color:#bb1725;}
+.gg27-flame-icon {font-size:40px;filter:drop-shadow(0 2px 7px rgba(89,255,115,.38));}
+.gg27-streak.is-expanded .gg27-flame {animation:gg-streak-open .48s cubic-bezier(.22,1,.36,1) both;border-color:#59ff73;}
 .gg27-streak-copy {display:grid;gap:6px;flex:1;min-width:0;}
 .gg27-streak-copy strong {
   color:#fff;font:700 clamp(29px,5.2vw,39px)/.85 'Teko',Impact,sans-serif;
@@ -39,8 +39,8 @@
   display:grid;place-items:center;width:28px;height:28px;
   border-radius:50%;color:#fff;font-size:12px;
 }
-.gg27-calendar-day.marked {border-color:#a51c28;}
-.gg27-calendar-day.marked b {background:#b1111b;color:#fff;}
+.gg27-calendar-day.marked {border-color:#44855b;}
+.gg27-calendar-day.marked b {background:#197044;color:#fff;}
 .gg27-calendar-day.unmarked {opacity:.66;}
 .gg27-calendar-day.unknown {border-style:dashed;}
 .gg27-calendar p {margin:0;color:#c8c9cb;font-size:11px;line-height:1.6;}
@@ -68,8 +68,8 @@
   .gg27-streak.is-expanded .gg27-flame {transform:none!important;}
 }
 
-.gg27-streak .gg27-flame{background:#2b2023;border-color:#603138;border-radius:14px}
-.gg27-streak .gg27-flame-icon{width:34px;height:40px;filter:drop-shadow(0 3px 9px #e5223d66);transform-origin:center 83%;animation:gg-ember-breathe 2.8s ease-in-out infinite}
+.gg27-streak .gg27-flame{background:#16211d;border-color:#44855b;border-radius:14px}
+.gg27-streak .gg27-flame-icon{width:34px;height:40px;filter:drop-shadow(0 3px 9px #59ff7366);transform-origin:center 83%;animation:gg-ember-breathe 2.8s ease-in-out infinite}
 .gg27-streak-copy strong{font:800 clamp(21px,4vw,28px)/1.2 Manrope,Arial,sans-serif;letter-spacing:-.02em}
 .gg27-streak.compact .gg27-streak-copy strong{font-size:20px}
 .gg27-streak.compact .gg27-flame-icon{width:27px;height:34px}

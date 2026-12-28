@@ -10,16 +10,24 @@ const photos = Object.freeze({
   water: 'photo-1518837695005-2083093ee35b',
   goals: 'photo-1517836357463-d25dfeac3438'
 });
-const widths = [480, 720, 960, 1440, 1920, 2560, 3840];
+const localPhotos={strength:'/barra.webp',gym:'/gym.webp',food:'/food.webp',cardio:'/goals.webp',water:'/water.webp',goals:'/goals.webp'};
+const widths = [720, 960, 1440, 1920, 2560, 3840];
 export default function PremiumPhoto({ scene = 'gym', alt = '', decorative = false, className = '', priority = false }) {
   const id = photos[scene];
   if (!id) return null;
-  const src = width => `https://images.unsplash.com/${id}?auto=format&fit=crop&q=82&w=${width}`;
+  const fallback=event=>{
+    const el=event.currentTarget;
+    if(!el.srcset)return;
+    el.removeAttribute('srcset');
+    el.src=localPhotos[scene];
+  };
+  const src = width => width<=720 ? localPhotos[scene] : `https://images.unsplash.com/${id}?auto=format&fit=crop&q=82&w=${width}`;
   return <img
     className={['gg-premium-photo',className].filter(Boolean).join(' ')}
     src={src(960)}
     srcSet={widths.map(width => `${src(width)} ${width}w`).join(', ')}
     sizes="(max-width: 600px) 100vw, (max-width: 1100px) 90vw, 1350px"
+    onError={fallback}
     alt={decorative ? '' : alt}
     aria-hidden={decorative ? 'true' : undefined}
     loading={priority ? 'eager' : 'lazy'}

@@ -236,7 +236,7 @@ function CardioPage() {
           <Marker position={position}>
             <Popup>Você está aqui!</Popup>
           </Marker>
-          <Polyline pathOptions={{ color: '#ff7847', weight: 5, opacity: 0.85 }} positions={path} />
+          <Polyline pathOptions={{ color: '#59ff73', weight: 5, opacity: 0.85 }} positions={path} />
         </MapContainer>
       </div>
 

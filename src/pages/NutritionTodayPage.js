@@ -204,7 +204,7 @@ export default function NutritionTodayPage() {
         <div className="gg-daily-eyebrow"><span className="gg-daily-dot" /> CONSTÂNCIA / TODOS OS DIAS</div>
         <header className="gg-daily-title gg-photo-hero">
           <img className="gg-premium-photo" src="/food.webp" alt=""/>
-          <div><h1>ALIMENTAÇÃO<span>.</span></h1><p>Continue de onde parou. O que conta é aparecer todos os dias.</p></div>
+          <div><h1>ALIMENTAÇÃO<span>.</span></h1><p>Registre seu prato, água e porções.</p></div>
           <span className="gg-daily-date">{todayLabel()}</span>
         </header>
 
@@ -220,7 +220,7 @@ export default function NutritionTodayPage() {
               <header className="gg-consumption-header">
                 <div><span>SEU DIA / ALIMENTAÇÃO</span><h2>CALORIAS DE HOJE</h2></div>
                 <button type="button" className="gg-consumption-config"
-                  onClick={() => setEditGoals(true)} aria-label="DEFINIR META CALÓRICA">
+                  onClick={() => {setEditGoals(true);requestAnimationFrame(()=>document.getElementById('gg-goals-title')?.scrollIntoView?.({block:'start'}));}} aria-label="DEFINIR META CALÓRICA">
                   <FiEdit3 aria-hidden="true" /> {target ? 'AJUSTAR META' : 'DEFINIR META'}
                 </button>
               </header>
@@ -244,12 +244,6 @@ export default function NutritionTodayPage() {
                   : 'Um registro de cada vez. ' + displayProgress.remaining.toLocaleString('pt-BR') + ' kcal até sua referência.'}
               </p>}
               <div className="gg-consumption-divider" />
-              <div className="gg-consumption-macros" aria-label="Totais nutricionais de hoje">
-                <div><span>PROTEÍNAS</span><strong>{formatGram(totals.protein)} <small>g</small></strong></div>
-                <div><span>CARBOIDRATOS</span><strong>{formatGram(totals.carbs)} <small>g</small></strong></div>
-                <div><span>GORDURAS</span><strong>{formatGram(totals.fat)} <small>g</small></strong></div>
-                <div><span>ÁGUA</span><strong>{totals.water.toLocaleString('pt-BR')} <small>ml</small></strong></div>
-              </div>
               <div className="gg27-macros" aria-label="Barras nutricionais">
                 {[[ 'protein','Proteína','g'],['carbs','Carboidratos','g'],['fat','Gorduras','g']].map(([key,label,unit])=><div className="gg27-macro" key={key}>
                   <div><strong>{label}</strong><small>{formatGram(totals[key])} / {macroTargets[key]?formatGram(macroTargets[key]):'—'} {unit}</small></div>
@@ -259,7 +253,7 @@ export default function NutritionTodayPage() {
               </div>
               <footer className="gg-consumption-foot">
                 <span>{totals.meals} alimento{totals.meals !== 1 ? 's' : ''} registrado{totals.meals !== 1 ? 's' : ''} hoje</span>
-                <span>Treino e cardio separados do consumo</span>
+
               </footer>
             </section>
             {logs.some(item => item.type === 'food' && item.name?.includes('manual') &&
@@ -271,8 +265,8 @@ export default function NutritionTodayPage() {
             </>}
             <section className="gg-daily-section" ref={foodSectionRef} aria-labelledby="gg-foods-heading">
               <div className="gg-daily-heading">
-                <div><span>01 / DIÁRIO ALIMENTAR</span><h2 id="gg-foods-heading">REGISTRE O QUE COMEU.</h2></div>
-                <span className="gg-daily-hint">Sem culpa. Com consciência.</span>
+                <div><span>01 / DIÁRIO ALIMENTAR</span><h2 id="gg-foods-heading">REGISTRAR REFEIÇÃO</h2></div>
+
               </div>
 
               <button type="button" className="gg-catalog-trigger"
@@ -383,7 +377,7 @@ export default function NutritionTodayPage() {
 
             {!simple&&<section className="gg-daily-section" aria-labelledby="gg-water-heading">
               <div className="gg-daily-heading">
-                <div><span>02 / HIDRATAÇÃO</span><h2 id="gg-water-heading">ÁGUA, TODO DIA.</h2></div>
+                <div><span>02 / HIDRATAÇÃO</span><h2 id="gg-water-heading">ÁGUA</h2></div>
               </div>
               <div className="gg-daily-water gg-photo-surface">
                 <img className="gg-premium-photo" src="/water.webp" alt=""/>
@@ -406,7 +400,7 @@ export default function NutritionTodayPage() {
               <div className="gg-daily-goal-heading">
                 <div>
                   <span>REFERÊNCIAS DO DIA</span>
-                  <h2 id="gg-goals-title">SEU RITMO, SUA META.</h2>
+                  <h2 id="gg-goals-title">METAS DO DIA</h2>
                   <p>Seu basal estimado: <strong>{restingEnergy ? restingEnergy.toLocaleString('pt-BR') + ' kcal/dia' : 'preencha seu perfil'}</strong>.
                     Basal é gasto em repouso, <strong>não é uma meta alimentar</strong>.</p>
                 </div>
@@ -432,7 +426,7 @@ export default function NutritionTodayPage() {
             </section>}
             <section className="gg-daily-section gg-daily-history" aria-labelledby="gg-history-heading">
               <div className="gg-daily-heading">
-                <div><span>03 / SEUS REGISTROS</span><h2 id="gg-history-heading">O QUE VOCÊ FEZ HOJE.</h2></div>
+                <div><span>03 / SEUS REGISTROS</span><h2 id="gg-history-heading">REGISTROS DE HOJE</h2></div>
               </div>
               {foodLogs.length + water.length === 0 && <p className="gg-daily-empty">Seu diário está vazio. Comece com um alimento ou um copo d’água.</p>}
               {[...logs].filter(item => item.type === 'food' || item.type === 'water').reverse().map(item =>

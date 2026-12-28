@@ -10,7 +10,7 @@ const projectLinks = [
 
 function PortfolioPage() {
   return (
-    <div style={styles.pageContainer}>
+    <div className="master-info" style={styles.pageContainer}>
       <h2 style={styles.title}> Projeto GabGym</h2>
       <div style={styles.imageGallery}>
         <img src="/images/sobre300.jpg" alt="Foto 3" style={styles.photo} />
