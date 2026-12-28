@@ -49,8 +49,8 @@ export default function LoginPage() {
 
   return <AuthShell type="login" title={mfaRequired ? 'VALIDE SEU ACESSO.' : t('auth.loginTitle')}
     subtitle={mfaRequired ? 'Seus seis dígitos garantem que só você entre.' : t('auth.loginSubtitle')}
-    footer={<> {t("auth.already")} <Link to="/signup">{t("auth.newUser")}</Link> · <Link to="/login-personal">{t("auth.professional")}</Link></>}>
-    <p className="mm-reset">Usava a versão antiga? O GabGym recomeçou. <Link to="/signup">Crie uma nova conta</Link>.</p>
+    footer={<> <Link to="/signup">{t("auth.newUser")}</Link> · <Link to="/login-personal">{t("auth.professional")}</Link></>}>
+
     <form className="gg-auth-form" onSubmit={handleSubmit} aria-busy={isLoading}>
       <label className="gg-auth-field"><span>{t('auth.username')}</span>
         <input name="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} value={username} onChange={e => { setUsername(e.target.value); setMfaRequired(false); }}
@@ -77,5 +77,6 @@ export default function LoginPage() {
         <span aria-hidden="true">→</span>
       </button>
     </form>
+    <p className="mm-reset">Usava a versão antiga? <Link to="/signup">Crie uma nova conta</Link>.</p>
   </AuthShell>;
 }

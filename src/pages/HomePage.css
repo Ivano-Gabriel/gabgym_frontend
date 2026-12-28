@@ -6,7 +6,7 @@
 .gg-home-premium {
   --landing-bg:#0f1011; --landing-panel:#1c1d1f;
   --landing-white:#f5f5f3; --landing-muted:#b4b7bb;
-  --landing-red:#b1111b; --landing-red-bright:#c31320;
+  --landing-red:var(--mm-lime); --landing-red-bright:var(--mm-lime);
   --landing-line:#424447;
   background:var(--landing-bg); color:var(--landing-white);
   min-height:100dvh; padding:0; overflow:clip;
@@ -57,7 +57,7 @@
   box-shadow:none;
 }
 .gg-home-premium .gg-home-main-action:hover {
-  background:#8b111a!important;border-color:#8b111a!important; transform:translateY(-2px);
+  background:#155832!important;border-color:#155832!important; transform:translateY(-2px);
 }
 .gg-home-secondary-action {color:#f5f5f5;background:#252628;border:1px solid #525458;}
 .gg-home-secondary-action:hover {background:#333537;border-color:#bbb;transform:translateY(-2px);}
@@ -68,7 +68,7 @@
 }
 .gg-home-hero-index span {color:#ae343c;margin:0 8px;}
 .gg-home-discover {display:flex;gap:12px;align-items:center;color:#d8d8d8;}
-.gg-home-discover svg {font-size:19px;color:#b1111b;transition:transform .22s;}
+.gg-home-discover svg {font-size:19px;color:var(--mm-lime);transition:transform .22s;}
 .gg-home-discover:hover svg {transform:translateY(4px);}
 .gg-home-stage {width:100%;max-width:730px;height:clamp(520px,67svh,750px);position:relative;justify-self:end;animation:gg-landing-enter .9s both;}
 .gg-home-photo-frame {position:relative;width:100%;height:100%;overflow:hidden;border:1px solid #3b3d3e;background:#202123;border-radius:13px;box-shadow:0 25px 75px #0007;}
@@ -85,7 +85,7 @@
   box-shadow:0 15px 40px #0009;backdrop-filter:blur(12px);border-radius:9px;
   animation:gg-landing-float 8s ease-in-out infinite;
 }
-.gg-home-float-icon {display:grid;place-items:center;width:43px;height:43px;flex:none;background:#39161a;color:#f5f5f5;border-left:3px solid #b1111b;font-size:21px;}
+.gg-home-float-icon {display:grid;place-items:center;width:43px;height:43px;flex:none;background:#193320;color:#f5f5f5;border-left:3px solid var(--mm-lime);font-size:21px;}
 .gg-home-float-card>span:nth-child(2) {display:grid;gap:5px;}
 .gg-home-float-card small {color:#b7b8bb;font:700 9px 'Archivo',Arial,sans-serif;}
 .gg-home-float-card strong {color:#fff;font:800 11px 'Archivo',Arial,sans-serif;}
@@ -123,11 +123,11 @@
 .gg-home-photo-origin a {color:#f1f1f1;}
 .gg-home-editorial-list {display:grid;border-top:1px solid #454649;}
 .gg-home-editorial-row {position:relative;min-height:245px;padding:30px 2px 34px;border-bottom:1px solid #454649;display:grid;align-content:center;gap:16px;transition:padding-left .3s,background-color .3s;}
-.gg-home-editorial-row::before {content:'';position:absolute;top:-1px;left:0;width:0;height:2px;background:#b1111b;transition:width .3s;}
+.gg-home-editorial-row::before {content:'';position:absolute;top:-1px;left:0;width:0;height:2px;background:var(--mm-lime);transition:width .3s;}
 .gg-home-editorial-row:hover {padding-left:14px;}
 .gg-home-editorial-row:hover::before {width:82px;}
 .gg-home-editorial-row-top {display:flex;align-items:center;gap:17px;font:800 10px 'Archivo',Arial,sans-serif;letter-spacing:.1em;color:#b5b8ba;}
-.gg-home-editorial-row-top>span {color:#fff;font-size:14px;border-left:3px solid #b1111b;padding-left:12px;}
+.gg-home-editorial-row-top>span {color:#fff;font-size:14px;border-left:3px solid var(--mm-lime);padding-left:12px;}
 .gg-home-editorial-row h3 {max-width:550px;margin:0;color:#f7f7f7;font:800 clamp(27px,3.2vw,50px)/1.05 'Archivo',Arial,sans-serif;letter-spacing:-.055em;}
 .gg-home-editorial-row p {max-width:420px;margin:0;font-size:13px;line-height:1.75;color:#bfc0c3;}
 
@@ -138,7 +138,7 @@
 .gg-home-athlete-photo figcaption {position:absolute;bottom:13px;left:15px;background:#111c;padding:6px 9px;font-size:9px;}
 .gg-home-athlete-photo figcaption a {color:#eee;}
 .gg-home-athlete-copy {display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(30px,5vw,78px);}
-.gg-home-athlete-index {color:#b4b6ba;font:700 10px 'Archivo',Arial,sans-serif;letter-spacing:.17em;border-bottom:2px solid #b1111b;padding-bottom:12px;}
+.gg-home-athlete-index {color:#b4b6ba;font:700 10px 'Archivo',Arial,sans-serif;letter-spacing:.17em;border-bottom:2px solid var(--mm-lime);padding-bottom:12px;}
 .gg-home-athlete-copy p {margin:35px 0;max-width:930px;color:#fff;font:700 clamp(50px,7vw,106px)/.8 'Teko',Impact,sans-serif;}
 .gg-home-athlete-copy p strong {color:var(--landing-red-bright);font-weight:700;}
 .gg-home-athlete-aside {font-size:12px;color:#c1c3c6;line-height:1.7;}
@@ -149,13 +149,13 @@
 .gg-home-closing h2 {margin:25px 0 0;color:#fff;font:700 clamp(58px,6.9vw,110px)/.82 'Teko',Impact,sans-serif;}
 .gg-home-closing h2 em {font-style:normal;color:var(--landing-red-bright);}
 .gg-home-closing-cta {min-width:225px;color:#fff;background:var(--landing-red);border:1px solid var(--landing-red);}
-.gg-home-closing-cta:hover {background:#8b111a;border-color:#8b111a;transform:translateY(-2px);}
+.gg-home-closing-cta:hover {background:#155832;border-color:#155832;transform:translateY(-2px);}
 
 /* Home-only header treatment (avoid repainting every authenticated screen). */
 .App:has(.gg-home-premium) .gg-header {background:#101112!important;border-bottom-color:#36383b!important;}
-.App:has(.gg-home-premium) .gg-header-monogram {border-color:#b1111b!important;box-shadow:none!important;}
-.App:has(.gg-home-premium) .gg-header-cta {background:#b1111b!important;border-color:#b1111b!important;color:#fff!important;}
-.App:has(.gg-home-premium) .gg-header-cta:hover {background:#8b111a!important;}
+.App:has(.gg-home-premium) .gg-header-monogram {border-color:var(--mm-lime)!important;box-shadow:none!important;}
+.App:has(.gg-home-premium) .gg-header-cta {background:var(--mm-lime)!important;border-color:var(--mm-lime)!important;color:#fff!important;}
+.App:has(.gg-home-premium) .gg-header-cta:hover {background:#155832!important;}
 .App:has(.gg-home-premium) .gg-header-route,.App:has(.gg-home-premium) .gg-logo-dropdown-trigger:hover {color:#f5f5f5;}
 
 /* Motion is subtle, and entirely optional for reduced-motion users. */

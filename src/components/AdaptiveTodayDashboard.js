@@ -78,8 +78,9 @@ function SimpleToday({settings}){
         {locale==='pt-BR'&&<Mamaco settings={settings} logs={logs} totals={totals}/>}
         <section className="gg-simple-day-actions" aria-label="O que fazer agora">
           <span>{t('simple.actions')}</span>
-          {enabled.map(({key,to,label,hint,Icon})=><Link key={key} to={to}>
-            <Icon aria-hidden="true"/><span><strong>{t('simple.'+({food:'registerFood',workout:'startWorkout',weight:'updateWeight',coach:'coach'}[key]),{defaultValue:label})}</strong><small>{t('experience.'+key+'Detail',{defaultValue:hint})}</small></span><FiArrowRight aria-hidden="true"/>
+          {enabled.map(({key,to,label,hint})=><Link key={key} to={to}>
+            <img alt="" src={{food:"/food.webp",workout:"/goals.webp",weight:"/gym.webp",coach:"/barra.webp"}[key]}/>
+            <span><strong>{t('simple.'+({food:'registerFood',workout:'startWorkout',weight:'updateWeight',coach:'coach'}[key]),{defaultValue:label})}</strong><small>{t('experience.'+key+'Detail',{defaultValue:hint})}</small></span><FiArrowRight aria-hidden="true"/>
           </Link>)}
         </section>
         {settings.food&&<section className="gg-simple-day-progress" aria-label="Meu resumo de alimentação">

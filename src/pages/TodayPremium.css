@@ -30,7 +30,7 @@
   font:700 clamp(82px,16vw,128px)/.78 var(--premium-display);
   letter-spacing:-.012em;
 }
-.gg-today-premium .gg-today-hero h1 span {color:#c31320;}
+.gg-today-premium .gg-today-hero h1 span {color:var(--mm-lime);}
 .gg-today-premium .gg-today-hero p {
   margin:16px 0 21px;color:#e4e4e4;font-size:14px;font-weight:600;line-height:1.5;
 }
@@ -38,11 +38,11 @@
   display:inline-flex;align-items:center;justify-content:space-between;
   gap:20px;min-height:49px;min-width:193px;padding:0 15px;
   text-decoration:none;border-radius:9px;
-  color:#fff;background:#b1111b;border:1px solid #b1111b;
+  color:#fff;background:var(--mm-lime);border:1px solid var(--mm-lime);
   font:800 11px var(--premium-label);
   transition:background-color .2s,transform .18s,border-color .2s;
 }
-.gg-today-premium .gg-today-hero-action:hover {background:#951019;border-color:#951019;}
+.gg-today-premium .gg-today-hero-action:hover {background:#155832;border-color:#155832;}
 .gg-today-premium .gg-today-hero-watermark {
   display:none;position:absolute;bottom:23px;right:25px;color:#d2d2d2;
   font:800 10px var(--premium-label);letter-spacing:.18em;
@@ -133,12 +133,12 @@
 .gg-today-premium .gg-today-shortcuts a {
   display:flex;align-items:center;justify-content:space-between;gap:13px;
   min-height:58px;padding:13px 17px;
-  border:1px solid #b1111b;border-radius:9px;
-  color:#fff!important;background:#b1111b!important;
+  border:1px solid var(--mm-lime);border-radius:9px;
+  color:#09100a!important;background:var(--mm-lime)!important;
   font:800 11px/1.35 var(--premium-label);
   transition:background-color .2s,border-color .2s,transform .18s;
 }
-.gg-today-premium .gg-today-shortcuts a:first-child:hover {background:#951019!important;border-color:#951019!important;}
+.gg-today-premium .gg-today-shortcuts a:first-child:hover {background:#7aff91!important;border-color:#7aff91!important;}
 .gg-today-premium .gg-today-shortcuts a:last-child {
   color:#fff!important;background:#2a2b2d!important;border:1px solid #595b5e!important;
 }

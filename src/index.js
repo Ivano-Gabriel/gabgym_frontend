@@ -1,3 +1,4 @@
+import {enableFeedback} from './components/Sound';
 import {restoreSession,logoutUser} from './services/apiService';
 
 import React from 'react';
@@ -16,6 +17,7 @@ const start=()=>root.render(
   </React.StrictMode>
 );
 
+enableFeedback();
 reportWebVitals();
 async function boot(){
   try{

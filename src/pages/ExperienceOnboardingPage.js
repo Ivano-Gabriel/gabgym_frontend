@@ -1,3 +1,5 @@
+import Sound from '../components/Sound';
+import Mamaco from '../components/Mamaco';
 import React,{useEffect,useState} from 'react';
 import {useLocation,useNavigate} from 'react-router-dom';
 import {useTranslation} from 'react-i18next';
@@ -31,7 +33,6 @@ export default function ExperienceOnboardingPage() {
   const [profileSaved,setProfileSaved]=useState(false);
   const [localTrainingWarning,setLocalTrainingWarning]=useState(false);
   const total=7;
-  const athletePhoto=profile.gender==='male'?'photo-1770616756218-f0abe20da404':profile.gender==='female'?'photo-1546817372-628669db4655':'photo-1689877020200-403d8542d95d';
   const changeProfile=(key,value)=>{setProfile(old=>({...old,[key]:value}));setProfileSaved(false);};
   const goNext=()=>{if(saving||(step===5&&!selectedMode))return;if(step===4){try{onboardingProfilePayload(profile);}catch{setError(t('wizard.invalid'));return;}}setError('');setStep(n=>Math.min(total-1,n+1));};
   const toggleFocus=key=>setTraining(old=>({...old,focus:key==='whole'?(old.focus.includes(key)?[]:[key]):old.focus.includes(key)?old.focus.filter(x=>x!==key):[...old.focus.filter(x=>x!=='whole'),key]}));
@@ -86,17 +87,17 @@ export default function ExperienceOnboardingPage() {
   </label>;
   const titles=['sexTitle','goalTitle','experienceTitle','focusTitle','bodyTitle',null,null];
   if(!custom)return <main className="mm-start">
-    <section>
-      <header><img src="/gg-mark.svg" alt="GabGym" width="42"/><button disabled={saving} onClick={exit}>{t('profilePage.logout')}</button></header>
-      <div className="mm-cover"><img src="/mamaco-real.webp" alt="Mamaco"/><small>GABGYM / 01</small>
+    <Mamaco entry/><section>
+      <header><img src="/gg-mark.svg" alt="GabGym" width="42"/><Sound/><button disabled={saving} onClick={exit}>{t('profilePage.logout')}</button></header>
+      <div className="mm-cover"><small>GABGYM  /  BOAS-VINDAS</small>
         <h1>Qual é o<br/>seu <em>ritmo?</em></h1>
       </div>
-      <p>Escolha como quer ver o app. Dá pra trocar quando quiser.</p>
+      <p>Escolha seu modo. Você pode mudar depois.</p>
       <button className="mm-level" disabled={saving||!experience.ready} onClick={()=>start('simple')}>
-        <span>Simples<small>Treinar, montar o prato e acompanhar o dia.</small></span><FiArrowRight/>
+        <img src="/food.webp" alt=""/><span>Simples<small>Treinar, montar o prato e acompanhar o dia.</small></span><FiArrowRight/>
       </button>
       <button className="mm-level mm-pro" disabled={saving||!experience.ready} onClick={()=>start('complete')}>
-        <span>Avançado<small>Fichas, cargas, metas e evolução semanal.</small></span><FiArrowRight/>
+        <img src="/goals.webp" alt=""/><span>Avançado<small>Fichas, cargas, metas e evolução semanal.</small></span><FiArrowRight/>
       </button>
       {error&&<p role="alert">{error}</p>}
       <button className="mm-extra" disabled={saving} onClick={()=>setCustom(true)}>Personalizar passo a passo</button>
@@ -104,14 +105,15 @@ export default function ExperienceOnboardingPage() {
   </main>;
   return <main className="gg-experience gg-wizard">
     <div className="gg-wizard-wrap">
-      <header className="gg-wizard-top"><img src="/gg-mark.svg" alt="GABGYM"/><span>{t('wizard.step',{current:step+1,total})}</span><button type="button" disabled={saving||step===0} onClick={()=>{setError('');setStep(n=>n-1);}}>{t('wizard.backStep')}</button></header>
+      <header className="gg-wizard-top"><img src="/gg-mark.svg" alt="GABGYM"/><span>{t('wizard.step',{current:step+1,total})}</span><Sound/><button type="button" disabled={saving||(edit&&step===0)} onClick={()=>{setError('');if(step===0)setCustom(false);else setStep(n=>n-1);}}>{t('wizard.backStep')}</button></header>
       <div className="gg-wizard-progress" role="progressbar" aria-label={t('wizard.step',{current:step+1,total})} aria-valuemin={1} aria-valuemax={total} aria-valuenow={step+1}>{Array.from({length:total},(_,i)=><span key={i} className={i<=step?'done':''}/>)}</div>
       {!experience.ready?<p role="status">{t('experience.loading')}</p>:<form className="gg-wizard-form" onSubmit={event=>{event.preventDefault();if(step<total-1)goNext();else save(event);}}>
         <div className="gg-wizard-content" key={step}>
+          {[0,2,4,5,6].includes(step)&&<img className="mm-banner" src={["/gym.webp",null,"/goals.webp",null,"/water.webp","/barra.webp","/food.webp"][step]} alt=""/>}
           <h1>{titles[step]?t('wizard.'+titles[step]):step===5?t('experience.complexity'):t('experience.areas')}</h1>
           {error&&<p role="alert" className="gg-experience-warning">{error}</p>}
           {step===0&&<><p>{t('wizard.sexNote')}</p><div className="gg-wizard-options">{[['male','male'],['female','female'],['unspecified','unspecified']].map(([v,k])=>choice('gender',v,t('wizard.'+k),profile.gender,x=>changeProfile('gender',x)))}</div></>}
-          {step===1&&<div className="gg-wizard-options gg-wizard-goals">{[['lose-fat','lose'],['gain-muscle','gain'],['maintain-weight','maintain']].map(([v,k])=>choice('objective',v,t('wizard.'+k),profile.objective,x=>changeProfile('objective',x),null,'https://images.unsplash.com/'+athletePhoto+'?auto=format&fit=crop&w=320&q=80'))}</div>}
+          {step===1&&<div className="gg-wizard-options gg-wizard-goals">{[['lose-fat','lose'],['gain-muscle','gain'],['maintain-weight','maintain']].map(([v,k])=>choice('objective',v,t('wizard.'+k),profile.objective,x=>changeProfile('objective',x),null,['/food.webp','/goals.webp','/gym.webp'][['lose-fat','gain-muscle','maintain-weight'].indexOf(v)]))}</div>}
           {step===2&&<><div className="gg-wizard-options">{['beginner','intermediate','advanced'].map(v=>choice('level',v,t('wizard.'+v),training.level,x=>setTraining(old=>({...old,level:x}))))}</div><h2>{t('wizard.duration')}</h2><div className="gg-wizard-options">{['new','underYear','oneThree','overThree'].map(v=>choice('duration',v,t('wizard.'+v),training.duration,x=>setTraining(old=>({...old,duration:x}))))}</div></>}
           {step===3&&<><div className="gg-wizard-focus"><div className="gg-wizard-options">{['whole','shoulders','arms','chest','core','back','glutes','legs'].map(key=><label key={key} className={'gg-wizard-option'+(training.focus.includes(key)?' selected':'')}><input type="checkbox" checked={training.focus.includes(key)} onChange={()=>toggleFocus(key)}/><span>{t('wizard.'+key)}</span></label>)}</div><div className="gg-wizard-maps"><img className="mm-anatomy" alt="Grupos musculares de frente e de costas" src="/atlas.webp"/></div></div><p>{t('wizard.localTraining')}</p></>}
           {step===4&&<><p>{t('wizard.bodyNote')}</p><div className="gg-wizard-measures">{[['age',13,120,1],['weight',20,600,.1],['height',100,250,.1]].map(([key,min,max,increment])=><label key={key}>{t('wizard.'+key)}<input type="number" inputMode={key==='age'?'numeric':'decimal'} min={min} max={max} step={increment} value={profile[key]} onChange={event=>changeProfile(key,event.target.value)}/></label>)}</div></>}
