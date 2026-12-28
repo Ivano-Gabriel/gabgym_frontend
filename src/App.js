@@ -170,6 +170,7 @@ function AppContent() {
       {isLoggedIn() && !isAuthPage && !isPersonal() && <DesktopRail />}
 
       {isOverlayActive && ( <div className={`site-blur-overlay active`} onClick={() => { closeAllMenus(); setShowTutorialModal(false); }}></div> )}
+      {student&&['/configuracoes','/profile-form','/historico','/cardio/select','/exercise-library','/routine-generator','/registros'].includes(location.pathname)&&<button className="pulse-back" data-cue="back" onClick={()=>window.history.state?.idx>0?navigate(-1):navigate('/',{replace:true})}>‹ Voltar</button>}
       <ToastContainer position="top-right" className="gg-toast-container" newestOnTop limit={3} autoClose={3200} hideProgressBar={false} theme="dark" closeOnClick={false} draggable={false}/>
 
       <main ref={swipeSurface} className={isAuthPage ? 'gg-auth-main' : 'gg-swipe-surface'} onTouchStart={onTabTouchStart} onTouchMove={onTabTouchMove} onTouchEnd={onTabTouchEnd} onTouchCancel={()=>{swipeStart.current=null;resetSwipe();}}>

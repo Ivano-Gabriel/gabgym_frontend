@@ -1,3 +1,4 @@
+import {SettingsPulse} from '../components/Pulse';
 import Sound from '../components/Sound';
 import React,{useEffect,useState} from 'react';
 import {Link} from 'react-router-dom';
@@ -35,7 +36,7 @@ export default function ExperienceSettingsPage() {
       <header className="gg-experience-hero">
         <h1>{t('settings.headerButton')}</h1>
         <p>{t('settings.description')}</p>
-      </header>
+      </header><SettingsPulse/>
       {!state.ready?<p role="status">{t('experience.loading')}</p>:<form onChange={()=>{setChanged(true);setMessage('');setError('');}} onSubmit={save} className="gg-experience-form">
         {state.error&&<p className="gg-experience-warning" role="status">{t(state.error)}</p>}
 

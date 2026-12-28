@@ -1,3 +1,4 @@
+import {DayPulse} from '../components/Pulse';
 import Mamaco from '../components/Mamaco';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
@@ -91,6 +92,7 @@ export default function TodayDashboard({settings={food:true,workout:true,weight:
     (settings.workout&&['exercise','cardio','workout'].includes(type))||
     (settings.weight&&type==='weight'));
   if(settings.mode==='complete')return <main className="volt-day">
+    {!loading&&!error&&user&&locale==='pt-BR'&&<DayPulse user={user} logs={logs} settings={settings}/>}
     <header className="volt-cover">
       <img src={settings.workout?'/goals.webp':settings.food?'/food.webp':'/gym.webp'} alt=""/>
       <span>{dateLabel}</span>

@@ -1,3 +1,4 @@
+import {sessionEnergy} from '../utils/sessionEnergy';
 import React, {useEffect,useRef,useState} from 'react';
 import {FiActivity,FiCheck,FiClock,FiPlus,FiSave,FiTrash2,FiTrendingUp,FiBookOpen} from 'react-icons/fi';
 import {addDiaryLog} from '../services/apiService';
@@ -13,7 +14,7 @@ const nOrZero = value => Number(value||0).toLocaleString('pt-BR',{maximumFractio
 const newSet = (prev={})=>({id:idGen('set'),reps:prev.reps||'10',
   weightKg:prev.weightKg??'0',done:false});
 
-export default function WorkoutPlanner({userId,onSaved}) {
+export default function WorkoutPlanner({userId,onSaved,weight}) {
   const [routineName,setRoutineName]=useState('Treino do dia');
   const [minutes,setMinutes]=useState('45');
   const [restSeconds,setRestSeconds]=useState('90');
@@ -96,6 +97,11 @@ export default function WorkoutPlanner({userId,onSaved}) {
     catch(error){setFeedback(error.message);return;}
     submitLock.current=true;setBusy(true);setFeedback('');
     try {
+      if(weight>0){
+        entry.durationSeconds=Number(minutes)*60;
+        entry.calories=sessionEnergy(weight,entry.durationSeconds);
+        entry.calorieSource='estimate';
+      }
       await addDiaryLog(entry);
       setSubmitted(true);
       let detailSaved=true;
@@ -134,6 +140,7 @@ export default function WorkoutPlanner({userId,onSaved}) {
 
     <div className="gg-plan-metadata">
       <label>Nome da ficha<input value={routineName} maxLength="60" onChange={e=>{setRoutineName(e.target.value);setSubmitted(false);}} placeholder="Ex.: Peito e tríceps"/></label>
+      {weight>0&&<small>Gasto estimado · {sessionEnergy(weight,minutes*60)} kcal</small>}
       <label>Minutos treinados<input type="number" min="1" max="600" inputMode="numeric" value={minutes} onChange={e=>{setMinutes(e.target.value);setSubmitted(false);}}/></label>
       <label>Descanso entre séries (s)<input type="number" min="0" max="600" inputMode="numeric" value={restSeconds} onChange={e=>setRestSeconds(e.target.value)}/></label>
     </div>

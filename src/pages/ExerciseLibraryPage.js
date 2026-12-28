@@ -67,9 +67,9 @@ function ExerciseLibraryPage() {
 
   return (
     <div className="gg-exlib-container">
-      <div className="gg-exlib-top">
+      <div className="pulse-energy"><img alt="" src="/barra.webp"/>
         <h1 className="gg-exlib-title">Biblioteca de Exercícios</h1>
-        <p className="gg-exlib-subtitle">Navegue, aprenda a execução e monte seu próprio treino.</p>
+        <p className="gg-exlib-subtitle">{visible.reduce((n,g)=>n+g.exercises.length,0)} movimentos · Toque para ver a execução.</p>
       </div>
 
       <input className="master-search" type="search" placeholder="Buscar exercício ou músculo" aria-label="Buscar exercício ou músculo" value={search} onChange={e=>setSearch(e.target.value)}/>

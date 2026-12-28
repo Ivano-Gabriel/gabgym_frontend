@@ -22,7 +22,8 @@ export default function ProfileForm(){
   const navigate = useNavigate();
   const {settings}=useExperience();
   const {t}=useTranslation();
-  const simple=settings.mode==='simple';
+  const [more,expand]=useState(false);
+  const simple=settings.mode==='simple'&&!more;
   const mutationLock=useRef(false);
   const [user,setUser] = useState(null);
   const [form,setForm] = useState(initial);
@@ -38,7 +39,7 @@ export default function ProfileForm(){
       setUser(data);
       try{setWeightTarget(localStorage.getItem('gabgym:weight-goal:'+data.id)||'');}catch{}
       setForm({
-        name:data.name || '', age:data.age ?? '', weight:data.weight ?? '',
+        name:data.name || data.username || '', age:data.age ?? '', weight:data.weight ?? '',
         height:data.height ?? '', gender:data.gender || '', objective:data.objective || 'maintain-weight',
         activityLevel:data.activityLevel || 'light'
       });
@@ -72,6 +73,12 @@ export default function ProfileForm(){
       const converted=Object.fromEntries(Object.entries(extras)
         .filter(([,value])=>value!=='')
         .map(([key,value])=>[key,Number(value)]));
+      if(!simple&&Object.keys(converted).length){
+        const key='pulse:measures:'+user.id;
+        const history=JSON.parse(localStorage.getItem(key)||'{}');
+        history[dayKey()]=converted;
+        localStorage.setItem(key,JSON.stringify(history));
+      }
       if(!simple)localStorage.setItem('gabgym:body-measures:'+user.id,JSON.stringify(converted));
       if(form.weight!==''&&Number(form.weight)>0) persistWeightMeasurement(user.id,Number(form.weight),dayKey());
       if(!simple){
@@ -120,6 +127,7 @@ export default function ProfileForm(){
               </label>
             </div>
           </section>
+          {simple&&<button type="button" className="volt-expand" onClick={()=>expand(true)}>+ Medidas e meta de peso</button>}
           {!simple&&<><section className="gg-profile-editor-section">
             <div><span>{t('profileEditor.optionalSection')}</span><h2>{t('profilePage.measures')}</h2></div>
             <p>{t('profileEditor.measuresNote')}</p>

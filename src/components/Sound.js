@@ -9,7 +9,14 @@ export function playCue(kind){
   try{
     context=context||new Audio();
     if(context.state==='suspended')context.resume().catch(()=>{});
-    const notes={tap:[490],open:[460,690],send:[620,830],select:[720],back:[410]}[kind]||[490];
+    if(kind==='fire'||kind==='spark'){
+      const buffer=context.createBuffer(1,Math.floor(context.sampleRate*.55),context.sampleRate);
+      const data=buffer.getChannelData(0);let low=0;
+      for(let i=0;i<data.length;i++){low=.94*low+.06*(Math.random()-.5);data[i]=(low+(Math.random()<.001?.12:0))*Math.sin(Math.PI*i/data.length)*.55;}
+      const source=context.createBufferSource();source.buffer=buffer;source.connect(context.destination);source.start();
+      if(kind==='fire')return;
+    }
+    const notes={spark:[540,810,1080],hub:[320,640,960],tap:[490],open:[460,690],send:[620,830],select:[720],back:[410]}[kind]||[490];
     notes.forEach((pitch,i)=>{
       const start=context.currentTime+i*.062;
       const osc=context.createOscillator(),volume=context.createGain();

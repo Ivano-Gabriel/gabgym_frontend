@@ -15,6 +15,7 @@ const zones=[
 export default function MuscleAtlas({userId,simple}){
   const [group,setGroup]=useState('peito');
   const [video,setVideo]=useState(null);
+  const back=zones.find(z=>z[0]===group)[2]>50;
   const [stats,setStats]=useState(null);
   const choose=id=>{setGroup(id);setVideo(null);};
   return <details className="gg-pocket gg-atlas" onToggle={e=>{
@@ -25,16 +26,19 @@ export default function MuscleAtlas({userId,simple}){
     else setVideo(null);
   }}>
     <summary>Mapa muscular e vídeos</summary>
-    <p>Toque em um ponto ou escolha o grupo abaixo.</p>
-    <div className="gg-figure">
+    <div className="pulse-row pulse-side"><button aria-pressed={!back} onClick={()=>choose('peito')}>Frente</button><button aria-pressed={back} onClick={()=>choose('costas')}>Costas</button></div>
+    <div className="pulse-anatomy">
+    <div className="pulse-parts">{zones.filter(z=>(z[2]>50)===back).map(([id,label])=><button key={id} onClick={()=>choose(id)} aria-pressed={group===id}>{label}</button>)}</div>
+    <div className={back?"gg-figure rear":"gg-figure"}>
       <img src="/atlas.webp" width="1024" height="1024" loading="lazy" alt="Modelo muscular de frente e de costas"/>
-      {zones.map(([id,label,x,y])=><button type="button" key={id} aria-label={label} aria-pressed={group===id}
-        style={{left:x+'%',top:y+'%'}} onClick={()=>choose(id)}/>)}
+      {zones.filter(z=>(z[2]>50)===back).map(([id,label,x,y])=><button type="button" key={id} aria-label={label} aria-pressed={group===id}
+        style={{left:(x-(back?50:0))*2+'%',top:y+'%'}} onClick={()=>choose(id)}/>)}
     </div>
-    <select aria-label="Grupo muscular" value={group} onChange={e=>choose(e.target.value)}>
+    </div><select aria-label="Grupo muscular" value={group} onChange={e=>choose(e.target.value)}>
       {zones.map(([id,label])=><option key={id} value={id}>{label}</option>)}
     </select>
-    {!simple&&stats&&<div className="gg-week">
+    {stats&&<div className="gg-week">
+      <div className="pulse-track"><i style={{width:(stats.total?100*(stats.counts[group]||0)/stats.total:0)+'%'}}/></div>
       <strong>{stats.total?Math.round(100*(stats.counts[group]||0)/stats.total)+'% das séries classificadas':'Sem séries classificadas'}</strong>
       <p>Desde segunda • {stats.counts[group]||0} de {stats.total} séries concluídas nas fichas deste navegador. {stats.unknown} sem grupo identificado.</p>
       <small>Conta apenas o grupo principal do catálogo. Não mede ativação muscular. Registros rápidos ficam de fora.</small>

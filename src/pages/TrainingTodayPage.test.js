@@ -52,7 +52,7 @@ test('registrar musculação envia exercise ao backend, sem contar alimentação
   expect(addDiaryLog.mock.calls[0][0]).toEqual(expect.objectContaining({type:'exercise',calories:180,name:expect.stringContaining('Costas e bíceps')}));
 });
 
-test('adiciona supino com séries sem inventar calorias',async()=>{
+test('adiciona supino com séries com estimativa por peso e duração',async()=>{
  const {fireEvent,waitFor}=require('@testing-library/react');
  render(<TrainingTodayPage/>);
  const register=await screen.findByRole('button',{name:/registrar treino feito/i});
@@ -66,7 +66,8 @@ test('adiciona supino com séries sem inventar calorias',async()=>{
  const entry=addDiaryLog.mock.calls[0][0];
  expect(entry.name).toContain('Supino unilateral');
  expect(entry.name).toContain('3x10');
- expect(entry.calories).toBe(0);
+ expect(entry.calories).toBe(210);
+ expect(entry.calorieSource).toBe('estimate');
 });
 
 test('simple training offers only the essentials and preserves the real save flow',async()=>{
@@ -76,10 +77,11 @@ test('simple training offers only the essentials and preserves the real save flo
   render(<TrainingTodayPage/>);
   expect(await screen.findByText(/1 treino\(s\) registrado/)).toBeInTheDocument();
   expect(screen.queryByRole('link',{name:/montar rotina/i})).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button',{name:/musculação/i}));
   expect(screen.getByRole("button",{name:/registrar treino feito/i})).toHaveAttribute("aria-expanded","true");
   expect(screen.queryByLabelText(/Gasto estimado em kcal/i)).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole('button',{name:/salvar treino/i}));
-  await waitFor(()=>expect(addDiaryLog).toHaveBeenCalledWith(expect.objectContaining({type:'exercise',calories:0})));
+  await waitFor(()=>expect(addDiaryLog).toHaveBeenCalledWith(expect.objectContaining({type:'exercise',calories:210,calorieSource:'estimate'})));
  }finally{mockMode='normal';}
 });
 

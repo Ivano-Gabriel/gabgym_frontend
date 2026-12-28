@@ -115,7 +115,7 @@
 .gg-daily-progress > div { height: 100%; background: #ffffff; border-radius: inherit; transition: width .32s ease; }
 .gg-daily-guidance { margin: 12px 0 18px !important; font-size: 12px !important; line-height: 1.6; font-weight: 700 !important; }
 .gg-daily-unset { margin-top: 16px !important; padding: 11px 0; border-top: 1px solid rgba(16,20,22,.25); }
-.gg-daily-goal-settings { padding: 18px; background: #242424; border: 1px solid #414d50; margin: -13px 0 30px; }
+.gg-daily-goal-settings { padding: 18px; background: #242424; border: 1px solid #414d50; margin: 25px 0 30px; }
 .gg-daily-goal-heading { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
 .gg-daily-goal-heading > div > span { color: #f5f5f3; letter-spacing: .13em; font-size: 10px; font-weight: 900; }
 .gg-daily-goal-heading h2 { font: 800 29px/1.05 var(--gg-font-display, Impact, sans-serif); margin: 10px 0; }

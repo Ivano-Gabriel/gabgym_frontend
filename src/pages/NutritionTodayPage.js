@@ -1,3 +1,4 @@
+import {Energy} from '../components/Pulse';
 import QuickPlate from '../components/QuickPlate';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {toast} from 'react-toastify';
@@ -83,7 +84,7 @@ export default function NutritionTodayPage() {
     : null;
   const profileEstimate=suggestDailyGoals(user);
   const target=goalOrEstimate(dailyGoal,profileEstimate?.calories,1200,7000);
-  const displayTarget=target;
+
   const displayProgress=target?calorieProgress(totals.calories,target):null;
   const hydrationTarget=goalOrEstimate(waterGoal,profileEstimate?.water,250,10000);
   const hydrationProgress=hydrationTarget?calorieProgress(totals.water,hydrationTarget):null;
@@ -201,13 +202,10 @@ export default function NutritionTodayPage() {
   return (
     <main className="gg-daily">
       <div className="gg-daily-wrap">
-        <div className="gg-daily-eyebrow"><span className="gg-daily-dot" /> CONSTÂNCIA / TODOS OS DIAS</div>
-        <header className="gg-daily-title gg-photo-hero">
-          <img className="gg-premium-photo" src="/food.webp" alt=""/>
-          <div><h1>ALIMENTAÇÃO<span>.</span></h1><p>Registre seu prato, água e porções.</p></div>
-          <span className="gg-daily-date">{todayLabel()}</span>
-        </header>
-
+        {!loading&&user&&<Energy value={totals.calories} goal={target}>
+          <small>{todayLabel()} · {profileEstimate&&!dailyGoal?'Meta pelo perfil':dailyGoal?'Meta manual':'Sem meta'}</small>
+          {profileEstimate&&<p>Repouso ≈ {profileEstimate.resting} · Manutenção ≈ {profileEstimate.maintenance} kcal. O cálculo já considera sua rotina de atividade.</p>}
+        </Energy>}
         {loading && <div className="gg-daily-state" role="status">Carregando seu diário de hoje…</div>}
         {error && <div className="gg-daily-error" role="alert">{error}</div>}
         {message && <div className="gg-daily-success" role="status">{message}</div>}
@@ -218,21 +216,13 @@ export default function NutritionTodayPage() {
             {simple?<section className="gg-simple-module-summary" aria-label="Resumo do dia"><div><span>Calorias de hoje</span><strong>{totals.calories.toLocaleString('pt-BR')} kcal</strong></div><div><span>Água de hoje</span><strong>{totals.water.toLocaleString('pt-BR')} ml</strong></div><button type="button" disabled={busy} onClick={()=>addWater(250)}>+ 250 ML</button></section>:<>
             <section className="gg-consumption" aria-label="Resumo do dia">
               <header className="gg-consumption-header">
-                <div><span>SEU DIA / ALIMENTAÇÃO</span><h2>CALORIAS DE HOJE</h2></div>
+                <div><span>DETALHES</span><h2>NUTRIENTES</h2></div>
                 <button type="button" className="gg-consumption-config"
                   onClick={() => {setEditGoals(true);requestAnimationFrame(()=>document.getElementById('gg-goals-title')?.scrollIntoView?.({block:'start'}));}} aria-label="DEFINIR META CALÓRICA">
                   <FiEdit3 aria-hidden="true" /> {target ? 'AJUSTAR META' : 'DEFINIR META'}
                 </button>
               </header>
-              <div className="gg-consumption-total">
-                <strong>{totals.calories.toLocaleString('pt-BR')}</strong>
-                <span>KCAL CONSUMIDAS <b>/ {displayTarget?displayTarget.toLocaleString('pt-BR'):'—'} KCAL</b></span>
-              </div>
-              {displayProgress?<><div className="gg-consumption-track" role="progressbar" aria-label="Calorias consumidas"
-                  aria-valuenow={Math.min(totals.calories,displayTarget)} aria-valuemin="0" aria-valuemax={displayTarget}>
-                  <span className="gg-consumption-fill" style={{width:displayProgress.percent+'%'}}/>
-                </div><div className="gg-consumption-scale"><span>0 KCAL</span><span>{displayProgress.percent}% PREENCHIDO</span><strong>{displayTarget.toLocaleString('pt-BR')} KCAL</strong></div></>:
-                <p className="gg-consumption-example">Configure seu perfil ou defina sua meta. Nada de 2.300 kcal iguais para todos.</p>}
+              {!target&&<p className="gg-consumption-example">Configure seu perfil ou defina sua meta. Nada de 2.300 kcal iguais para todos.</p>}
               {profileEstimate&&!dailyGoal&&<p className="gg-consumption-example">ESTIMATIVA PELO PERFIL · AJUSTÁVEL, NÃO É PRESCRIÇÃO NUTRICIONAL.</p>}
               {target && <p className={'gg-consumption-feedback ' + (displayProgress.stage === 'over' ? 'is-over' : '')} aria-live="polite">
                 {displayProgress.stage === 'over'
@@ -246,7 +236,7 @@ export default function NutritionTodayPage() {
               <div className="gg-consumption-divider" />
               <div className="gg27-macros" aria-label="Barras nutricionais">
                 {[[ 'protein','Proteína','g'],['carbs','Carboidratos','g'],['fat','Gorduras','g']].map(([key,label,unit])=><div className="gg27-macro" key={key}>
-                  <div><strong>{label}</strong><small>{formatGram(totals[key])} / {macroTargets[key]?formatGram(macroTargets[key]):'—'} {unit}</small></div>
+                  <div><strong>{label}</strong><small>{formatGram(totals[key])} / {macroTargets[key]?formatGram(macroTargets[key]):'—'} {unit}{macroTargets[key]?' · '+Math.floor(totals[key]*100/macroTargets[key])+'%':''}</small></div>
                   {macroTargets[key]&&<div className="gg27-macro-track" role="progressbar" aria-label={label} aria-valuenow={Math.min(totals[key],macroTargets[key])} aria-valuemin={0} aria-valuemax={macroTargets[key]}><span style={{width:Math.min(100,100*totals[key]/macroTargets[key])+'%'}}/></div>}
                 </div>)}
                 <div className="gg27-macro"><div><strong>Água</strong><small>{totals.water} / {hydrationTarget||'—'} ml</small></div>{hydrationProgress&&<div className="gg27-macro-track" role="progressbar" aria-label="Água diária" aria-valuenow={Math.min(totals.water,hydrationTarget)} aria-valuemin={0} aria-valuemax={hydrationTarget}><span style={{width:hydrationProgress.percent+'%'}}/></div>}</div>
@@ -405,7 +395,7 @@ export default function NutritionTodayPage() {
                     Basal é gasto em repouso, <strong>não é uma meta alimentar</strong>.</p>
                 </div>
                 <button type="button" onClick={() => setEditGoals(!editGoals)} aria-expanded={editGoals} aria-controls="gg-daily-goal-editor">
-                  <FiEdit3 aria-hidden="true" /> AJUSTAR
+                  <FiEdit3 aria-hidden="true" /> AJUSTE MANUAL
                 </button>
               </div>
               {editGoals && <div className="gg-daily-goal-editor" id="gg-daily-goal-editor">

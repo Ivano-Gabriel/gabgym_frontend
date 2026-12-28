@@ -10,6 +10,7 @@ import './i18n.js';
 import './styles/mamaco.css';
 import './styles/volt.css';
 import './styles/finish.css';
+import './styles/pulse.css';
 
 
 const root = ReactDOM.createRoot(document.getElementById('root'));

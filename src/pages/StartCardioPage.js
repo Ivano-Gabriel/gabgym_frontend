@@ -73,7 +73,7 @@ function StartCardioPage() {
       });
       toast.success(`${activity.name} registrada! ${caloriesBurned} kcal queimadas.`);
       reset();
-      navigate('/registros');
+      sessionStorage.setItem('pulse:cardio:'+userId,String(caloriesBurned));navigate('/treino');
     } catch (err) {
       console.error('Erro ao salvar cardio:', err);
       toast.error('Não foi possível salvar essa atividade. Tenta de novo.');

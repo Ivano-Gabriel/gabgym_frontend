@@ -47,7 +47,6 @@ export default function DailyNavigation() {
     {key:'workout',label:'Treino',to:'/treino'},{key:'profile',label:'Admin',to:'/admin'}
   ]:model.primary;
   const menu=admin?model.menu:[
-    ...(settings.workout?[{key:'cardio',to:'/cardio/select'}]:[]),
     ...(settings.weight?[{key:'measure',title:t('profilePage.editMeasures'),summary:t('profilePage.editDetail'),to:'/profile-form'}]:[]),
     ...model.menu.filter(x=>['coach','records','library'].includes(x.key)&&!primary.some(item=>item.to===x.to)),
     ...(settings.mode==='normal'?[{key:'goals',to:'/minhas-metas'},{key:'records',to:'/registros'}]:[]),
@@ -62,7 +61,7 @@ export default function DailyNavigation() {
           <Icon aria-hidden="true"/><span>{t('nav.'+(admin&&key==='profile'?'admin':key),{defaultValue:label})}</span>
         </NavLink>;
       })}
-      <button ref={triggerRef} type="button" className={'gg-hub-trigger'+(open?' active':'')}
+      <button data-cue="hub" ref={triggerRef} type="button" className={'gg-hub-trigger'+(open?' active':'')}
         aria-label={open?t('nav.collapseHub'):t('nav.openHub')} aria-expanded={open} aria-controls="gg-hub-sheet"
         onClick={()=>setOpen(value=>!value)}>
         <span className="gg-hub-glyph" aria-hidden="true"><img src="/volt.svg" alt=""/></span><span>{t('nav.hub')}</span>

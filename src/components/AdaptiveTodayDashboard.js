@@ -1,3 +1,4 @@
+import {DayPulse} from '../components/Pulse';
 import Mamaco from './Mamaco';
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import {useTranslation} from 'react-i18next';
@@ -35,7 +36,7 @@ function SimpleToday({settings}){
     setLoading(true);setError('');
     (async()=>{
       try{
-        const profile=accountId?{id:accountId}:(await getCurrentUser()).data;
+        const profile=(await getCurrentUser()).data;
         if(!profile?.id)throw new Error('Conta indisponível');
         const day=await getDiaryLogs(profile.id,dayKey());
         if(!alive)return;
@@ -64,6 +65,7 @@ function SimpleToday({settings}){
   const enabled=routes.filter(r=>settings[r.key]).sort((a,b)=>Number(b.key==='workout')-Number(a.key==='workout'));
   return <main className="gg-simple-day">
     <div className="gg-simple-day-wrap">
+      {!loading&&!error&&person&&locale==='pt-BR'&&<DayPulse user={person} logs={logs} settings={settings}/>}
       <header className="gg-simple-day-hero">
         <span>GABGYM / {t('simple.kicker')}</span>
         <h1>{t('simple.title')}<br/><em>{t('simple.accent')}</em></h1>

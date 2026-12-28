@@ -1,0 +1,14 @@
+# GabGym • relato de uso no celular, 28/12/2026
+
+Registro dos pedidos de homologação. É uma lista de critérios para conferir no aparelho, inclusive trabalho futuro.
+
+- Conferir região e latência real do login e das ações no Brasil. Separar rede, banco, servidor e aparelho.
+- Quem chega quer responder poucas perguntas animadas sobre peso, altura, rotina e objetivo. Usar os dados adicionais necessários para estimar repouso, manutenção e referência alimentar para manter, perder ou ganhar. Explicar a participação do cardio e da musculação. Evitar exigir macros ou pesagem por alimento e evitar contar atividade duas vezes.
+- Comer precisa de uma capa fotográfica grande com kcal e percentual. Ao registrar, animar preenchimento, proximidade e chegada com sons suaves e avisos. Água encosta e sobrepõe o ajuste manual, que deve ficar secundário. Oferecer referências automáticas. Celebrar constância alimentar sem tratar restrição como mérito.
+- Hoje deve dar bom dia, boa tarde ou boa noite, resumir o realizado e mostrar relógio pequeno e barra colorida de dia transcorrido também em Configurações. Voltar facilmente, com alvo grande flutuante. Configurações fáceis de tocar.
+- Fogo grande e vivo, com efeito de chama, som de fogo ao tocar, calendário, percentual, reação a dia ganho, sequência de 2, 3, 4 dias e recomeço. Hub pulsa, cresce e emite luz e som ao abrir. Retirar Cardio do Hub. Mamaco flutuante pode sobrepor conteúdo, precisa piscar, andar ocasionalmente pelas bordas e mudar de posição sem atrapalhar.
+- Prioridade máxima para Treino. A lista de dezenas de recursos dificulta encontrar o essencial. Capa Treino + Cardio com foto em movimento, total, barra, desafio leve, médio ou alto (250, 500, 750 kcal), estímulo e comemoração com som ao atingir o escolhido. Usar percentuais em todo progresso com denominador real.
+- Apenas três portas fotográficas grandes. Musculação reúne sugestão do dia, variações conforme aparelhos disponíveis, vídeos na montagem, fichas, anotação ao vivo, séries e carga. Cardio reúne GPS real, mapa, distância, ritmo e tempo, com experiência comparável a um rastreador de corrida. Casa guia flexões, abdominais e alternativas sem aparelhos.
+- Refazer o corpo ilustrado, facilitar exploração por músculo, semana e exercícios. Modernizar a Biblioteca herdada de 2024. Rever Registros, com acesso pela página inicial ou perfil.
+- Perfil precisa valorizar nome e foto grande, corrigir foto vazando da moldura. Dar prioridade a registrar e comparar pesos, metas, medidas, fotos de evolução e corridas (600 m para 700 m). Lembrar de atualizar e recompensar os registros.
+- Conferir em tela estreita, nos dois modos, com fotos, sem vermelho, profundidade e contraste, animação com opção de redução e áudio silenciável. Verificar permissões e interrupções do GPS na rua.

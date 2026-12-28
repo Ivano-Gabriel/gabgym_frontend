@@ -1,3 +1,4 @@
+import Evolution,{compressPhoto} from '../components/Evolution';
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { FiUser, FiEdit3, FiTarget, FiClock, FiLogOut, FiArrowRight, FiShield, FiCamera } from 'react-icons/fi';
@@ -7,7 +8,7 @@ import PremiumPhoto from '../components/PremiumPhoto';
 import './ProfilePage.css';
 import {loadWeightHistory,weightTrend,safeWeightProjection,weightGoalProgress} from '../utils/weightProgress';
 import {readProfileAvatar,saveProfileAvatar,isSupportedProfileImage} from '../utils/profileAvatar';
-import StreakCalendar from '../components/StreakCalendar';
+
 import {useTranslation} from 'react-i18next';
 import {useExperience} from '../context/ExperienceContext';
 
@@ -46,12 +47,17 @@ export default function ProfilePage() {
     try{ await logoutUser(); }catch{}
     navigate('/login',{replace:true});
   };
-  const imagePicked=event=>{
+  const imagePicked=async event=>{
     const file=event.target.files?.[0];
     if(!file)return;
     if(!user?.id)return;
     if(!isSupportedProfileImage(file)){
-      setError('profilePage.imageType');return;
+      try{
+        const photo=await compressPhoto(file,640);
+        if(!saveProfileAvatar(user.id,photo))throw Error();
+        setAvatar(photo);setError('');
+      }catch{setError('profilePage.imageType');}
+      return;
     }
     const reader=new FileReader();
     reader.onload=()=>{
@@ -102,13 +108,14 @@ export default function ProfilePage() {
         {user&&<>
 
           {settings.weight&&<>
+          <Evolution key={user.id} id={user.id} weights={weightHistory} workout={settings.workout}/>
           <div className="gg-profile-section-name"><span>{t('profilePage.tracking')}</span><h2>{t('profilePage.measures')}</h2></div>
           <div className="gg-profile-stat-grid">
             {(!expanded?stats.slice(0,2):stats).map(([name,value,unit])=><Link to="/profile-form" key={name} aria-label={t('profilePage.update',{name:name.toLocaleLowerCase(locale)})}><span>{name}</span><strong>{value!=null&&value!==''?Number(value).toLocaleString(locale,{maximumFractionDigits:1})+' '+unit:'—'}</strong><FiEdit3 aria-hidden="true"/></Link>)}
           </div>
           {!simple&&<button type="button" className="volt-expand" aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}>{expanded?'−':'+'} {t('profilePage.extraMeasures',{defaultValue:'Cintura, peito, coxa e bíceps'})}</button>}
           <Link className="gg-profile-data-link"  to="/profile-form">{t('profilePage.recordMeasures')} <FiArrowRight aria-hidden="true"/></Link>
-          {!simple&&settings.weight&&<details className="volt-details"><summary>{t('profilePage.weightProgress')}</summary><section className="gg-profile-weight-progress gg-photo-surface" aria-label={t('profilePage.weightProgress')}>
+          {settings.weight&&<details open className="volt-details"><summary>{t('profilePage.weightProgress')}</summary><section className="gg-profile-weight-progress gg-photo-surface" aria-label={t('profilePage.weightProgress')}>
             <PremiumPhoto scene="goals" decorative />
             <header><span>{t('profilePage.weightGoal')}</span><Link to="/profile-form" className="gg27-weight-link"><strong>{weightGoal?weightGoal.toLocaleString(locale)+' kg':t('profilePage.setGoal')}</strong><FiEdit3 aria-hidden="true"/></Link></header>
             {weightGoal&&currentWeight ? <>
@@ -124,8 +131,9 @@ export default function ProfilePage() {
             <small>{t('profilePage.localOnly')}</small>
           </section></details>}
           </>}
-          {!simple&&<details className="volt-details"><summary>{t('today.consistency')}</summary><StreakCalendar compact userId={user.id}/></details>}
+
           <div className="gg-profile-links">
+            <Link to="/registros"><FiClock/><span><strong>Registros</strong><small>Rever o diário de hoje</small></span><FiArrowRight/></Link>
             {(simple?[]:links.slice(1)).map(({to,label,Icon,description})=><Link to={to} key={to}><Icon aria-hidden="true"/><span><strong>{label}</strong><small>{description}</small></span><FiArrowRight aria-hidden="true"/></Link>)}
             {isSuperAdmin()&&<Link to="/admin"><FiShield aria-hidden="true"/><span><strong>{t('profilePage.admin')}</strong><small>{t('profilePage.adminDetail')}</small></span><FiArrowRight aria-hidden="true"/></Link>}
           </div>

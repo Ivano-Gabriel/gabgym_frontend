@@ -41,14 +41,13 @@ const formatTime = (totalSeconds) => {
 
 const calculatePace = (timeInSeconds, distanceInKm) => {
     if (distanceInKm === 0) return '00:00';
-    const paceInMinutes = (timeInSeconds / 60) / distanceInKm;
-    const minutes = Math.floor(paceInMinutes);
-    const seconds = Math.round((paceInMinutes - minutes) * 60);
-    return `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    const pace=Math.round(timeInSeconds/distanceInKm);
+    return String(Math.floor(pace/60)).padStart(2,'0')+':'+String(pace%60).padStart(2,'0');
 };
 
 // Fórmula de calorias baseada na distância (aproximação: 1 kcal por kg de peso por km percorrido)
-const calculateCalories = (distanceInKm, weightKg) => {
+const calculateCalories = (distanceInKm, weightKg, activity, seconds) => {
+    if(activity.id&&activity.id!=='corrida')return distanceInKm>0?Math.round(activity.metValue*weightKg*seconds/3600):0;
     return Math.round(distanceInKm * weightKg);
 };
 
@@ -56,10 +55,11 @@ const calculateCalories = (distanceInKm, weightKg) => {
 // COMPONENTE PRINCIPAL DA PÁGINA
 // =================================================================
 
+const defaultRun={name:'Corrida',id:'corrida'};
 function CardioPage() {
   const location = useLocation();
   const navigate = useNavigate();
-  const activity = location.state?.activity || { name: 'Corrida' };
+  const activity = location.state?.activity || defaultRun;
 
   const [isActive, setIsActive] = useState(false);
   const [isPaused, setIsPaused] = useState(true);
@@ -89,17 +89,33 @@ function CardioPage() {
       .catch(err => console.error('Erro ao buscar peso do usuário:', err));
   }, []);
 
-  // Vigia do cronômetro
-  useEffect(() => {
-    if (isActive && !isPaused) {
-      intervalRef.current = setInterval(() => {
-        setTime((prevTime) => prevTime + 1);
-      }, 1000);
-    } else {
-      clearInterval(intervalRef.current);
+  const elapsed=useRef(0);
+  const since=useRef(null);
+  const [waiting,setWaiting]=useState(false);
+  useEffect(()=>{
+    if(!isActive||isPaused)return;
+    since.current=Date.now();
+    const update=()=>setTime(Math.floor((elapsed.current+Date.now()-since.current)/1000));
+    intervalRef.current=setInterval(update,400);
+    let lock,closed=false;
+    async function wake(){
+      if(document.visibilityState!=='visible'||!navigator.wakeLock)return;
+      try{
+        const next=await navigator.wakeLock.request('screen');
+        if(closed)await next.release();else lock=next;
+      }catch{/* GPS funciona sem bloqueio de tela. */}
     }
-    return () => clearInterval(intervalRef.current);
-  }, [isActive, isPaused]);
+    wake();
+    document.addEventListener('visibilitychange',wake);
+    return ()=>{
+      closed=true;
+      clearInterval(intervalRef.current);
+      document.removeEventListener('visibilitychange',wake);
+      lock?.release().catch(()=>{});
+      elapsed.current+=Date.now()-since.current;
+      since.current=null;
+    };
+  },[isActive,isPaused]);
 
   // Vigia do GPS
   useEffect(() => {
@@ -108,11 +124,14 @@ function CardioPage() {
         (pos) => {
           // GPS parado oscila. Não somar pontos fora da precisão/velocidade plausível.
           const prev = lastGoodFixRef.current;
-          if (!prev) {
+          if (!prev || pos.timestamp-prev.timestamp>90000) {
             if (Number(pos.coords.accuracy) <= 35) {
               lastGoodFixRef.current = pos;
               setGpsStatus('GPS conectado. Aguardando deslocamento');
-              setPosition([pos.coords.latitude, pos.coords.longitude]);
+              const point=[pos.coords.latitude,pos.coords.longitude];
+              setPosition(point);
+              setPath(lines=>[...lines,[point]]);
+              mapRef.current?.setView(point,16);
             } else setGpsStatus('GPS impreciso: buscando sinal melhor');
             return;
           }
@@ -123,13 +142,13 @@ function CardioPage() {
           }
           const newPosition = [pos.coords.latitude, pos.coords.longitude];
           lastGoodFixRef.current = pos;
-          setGpsStatus('Deslocamento confirmado');
+          setGpsStatus('GPS conectado · precisão de '+Math.round(pos.coords.accuracy)+' m');
           setPosition(newPosition);
-          setPath(points => [...points,newPosition]);
+          setPath(lines=>[...lines.slice(0,-1),[...(lines[lines.length-1]||[]),newPosition]]);
           setDistance(distanceKm => distanceKm + segmentKm);
           if (mapRef.current) mapRef.current.flyTo(newPosition, 16);
         },
-        (error) => { console.error('Erro ao obter GPS:', error); setGpsStatus('GPS indisponível: verifique as permissões'); },
+        (error) => { lastGoodFixRef.current=null;setGpsStatus(error.code===1?'Permita a localização e retome.':'Sinal perdido. Reconectando…');if(error.code===1)setIsPaused(true); },
         { enableHighAccuracy: true, timeout: 5000, maximumAge: 0 }
       );
       return () => navigator.geolocation.clearWatch(watchId);
@@ -138,12 +157,12 @@ function CardioPage() {
 
   // Vigia para atualizar calorias e pace SOMENTE quando os dados mudam
   useEffect(() => {
-      setCalories(calculateCalories(distance, userWeight));
+      setCalories(calculateCalories(distance, userWeight, activity, time));
       setPace(calculatePace(time, distance));
-  }, [time, distance, userWeight]);
+  }, [time, distance, userWeight, activity]);
 
   const handleStart = () => {
-    setTime(0);
+    elapsed.current=0;setTime(0);
     setDistance(0);
     setCalories(0);
     setPace('00:00');
@@ -152,13 +171,16 @@ function CardioPage() {
     setGpsStatus('Buscando GPS...');
     if (!navigator.geolocation) {setGpsStatus('GPS indisponível neste dispositivo');return;}
 
+    setWaiting(true);
     navigator.geolocation.getCurrentPosition((pos) => {
         const { latitude, longitude } = pos.coords;
         const startPosition = [latitude, longitude];
         setPosition(startPosition);
-        setPath([startPosition]);
-        lastGoodFixRef.current = pos;
-        setGpsStatus('GPS conectado. Aguardando deslocamento');
+        setWaiting(false);
+        const precise=pos.coords.accuracy<=35;
+        setPath(precise?[[startPosition]]:[]);
+        lastGoodFixRef.current=precise?pos:null;
+        setGpsStatus(precise?'GPS conectado. Aguardando deslocamento':'Aguardando sinal melhor');
         if (mapRef.current) {
             mapRef.current.flyTo(startPosition, 16);
         }
@@ -167,8 +189,8 @@ function CardioPage() {
     }, 
     (error) => {
         console.error("Não foi possível obter a localização inicial:", error);
-        setGpsStatus('Permita o acesso à localização para iniciar.');
-    });
+        setWaiting(false);setGpsStatus(error.code===1?'Permita o acesso à localização para iniciar.':'Sem sinal. Tente ao ar livre.');
+    },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
   };
 
   const handlePauseResume = () => {
@@ -179,7 +201,8 @@ function CardioPage() {
   };
   
   const handleFinish = async () => {
-    setIsActive(false);
+    if(isSaving)return;
+    lastGoodFixRef.current=null;
     setIsPaused(true);
 
     const userId = localStorage.getItem('userId');
@@ -201,7 +224,7 @@ function CardioPage() {
         timestamp: Date.now(),
       });
       toast.success(`${activity.name} registrada! ${calories} kcal queimadas.`);
-      navigate('/registros');
+      sessionStorage.setItem('pulse:cardio:'+userId,String(calories));navigate('/treino');
     } catch (err) {
       console.error('Erro ao salvar cardio:', err);
       toast.error('Não foi possível salvar essa atividade. Tenta de novo.');
@@ -215,6 +238,7 @@ function CardioPage() {
       <Link to="/cardio/select" className="gg-cardio-back"><FiArrowLeft /> Trocar Atividade</Link>
       <h2 className="gg-cardio-activity-name">{activity.name}</h2>
       <p className="gg-cardio-gps-status" role="status">{gpsStatus}</p>
+      <small>Mantenha a tela aberta. Trechos sem sinal ou em pausa não entram na distância. Calorias estimadas.</small>
       <div className="metrics-panel">
         <div className="main-metric">
           <span id="duration">{formatTime(time)}</span>
@@ -242,10 +266,10 @@ function CardioPage() {
 
       <div className="controls-panel">
         {!isActive ? (
-          <button className="start-button" onClick={handleStart}>INICIAR</button>
+          <button className="start-button" disabled={waiting} onClick={handleStart}>{waiting?'BUSCANDO GPS…':'INICIAR'}</button>
         ) : (
           <div className="running-controls">
-            <button className="pause-button" onClick={handlePauseResume}>{isPaused ? 'RETOMAR' : 'PAUSA'}</button>
+            <button className="pause-button" disabled={isSaving} onClick={handlePauseResume}>{isPaused ? 'RETOMAR' : 'PAUSA'}</button>
             <button className="finish-button" onClick={handleFinish} disabled={isSaving}>
               {isSaving ? 'SALVANDO...' : 'CONCLUIR'}
             </button>
