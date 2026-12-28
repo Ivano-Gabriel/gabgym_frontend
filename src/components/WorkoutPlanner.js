@@ -1,3 +1,4 @@
+import {playCue} from './Sound';
 import {sessionEnergy} from '../utils/sessionEnergy';
 import React, {useEffect,useRef,useState} from 'react';
 import {FiActivity,FiCheck,FiClock,FiPlus,FiSave,FiTrash2,FiTrendingUp,FiBookOpen} from 'react-icons/fi';
@@ -14,7 +15,7 @@ const nOrZero = value => Number(value||0).toLocaleString('pt-BR',{maximumFractio
 const newSet = (prev={})=>({id:idGen('set'),reps:prev.reps||'10',
   weightKg:prev.weightKg??'0',done:false});
 
-export default function WorkoutPlanner({userId,onSaved,weight}) {
+export default function WorkoutPlanner({userId,onSaved,weight,studio}) {
   const [routineName,setRoutineName]=useState('Treino do dia');
   const [minutes,setMinutes]=useState('45');
   const [restSeconds,setRestSeconds]=useState('90');
@@ -37,7 +38,12 @@ export default function WorkoutPlanner({userId,onSaved,weight}) {
 
   useEffect(()=>{
     if(restRemaining<=0)return undefined;
-    const timer=setTimeout(()=>setRestRemaining(current=>Math.max(0,current-1)),1000);
+    const end=Date.now()+restRemaining*1000;
+    const timer=setTimeout(()=>{
+      const next=Math.max(0,Math.ceil((end-Date.now())/1000));
+      if(!next)playCue('spark');
+      setRestRemaining(next);
+    },1000);
     return()=>clearTimeout(timer);
   },[restRemaining]);
 
@@ -70,7 +76,7 @@ export default function WorkoutPlanner({userId,onSaved,weight}) {
 
   let stats;
   try {stats=summarizeWorkout(exercises);} catch {stats={exerciseCount:0,totalSets:0,completedSets:0,volumeKg:0};}
-  const progress=stats.totalSets?Math.round(stats.completedSets/stats.totalSets*100):0;
+  const progress=stats.totalSets?Math.floor(stats.completedSets*100/stats.totalSets):0;
 
   const savePlan=()=>{
     try {
@@ -97,8 +103,8 @@ export default function WorkoutPlanner({userId,onSaved,weight}) {
     catch(error){setFeedback(error.message);return;}
     submitLock.current=true;setBusy(true);setFeedback('');
     try {
+      entry.durationSeconds=Number(minutes)*60;
       if(weight>0){
-        entry.durationSeconds=Number(minutes)*60;
         entry.calories=sessionEnergy(weight,entry.durationSeconds);
         entry.calorieSource='estimate';
       }
@@ -122,13 +128,8 @@ export default function WorkoutPlanner({userId,onSaved,weight}) {
     } finally {submitLock.current=false;setBusy(false);}
   };
 
-  return <section className="gg-plan" aria-label="Fichas de musculação">
-    <div className="gg-plan-heading">
-      <span>GABGYM / TREINO DE FORÇA</span>
-      <h3>SÉRIES. CARGA. EVOLUÇÃO.</h3>
-      <p>Monte uma ficha, marque cada série e acompanhe o volume real de treino. Calorias não são estimadas automaticamente.</p>
-    </div>
-
+  return <section data-active-session={stats.completedSets>0&&!submitted} data-saving-session={busy} className="gg-plan" aria-label="Fichas de musculação">
+    <p className="gym-help">Adicione os exercícios e marque as séries que fizer. Salve a ficha para repetir em outro dia.</p>
     {plans.length>0&&<div className="gg-plan-templates" aria-label="Fichas salvas">
       <strong>MINHAS FICHAS NESTE NAVEGADOR</strong>
       <div>{plans.map(plan=><article key={plan.name} className="gg-plan-template">
@@ -140,8 +141,13 @@ export default function WorkoutPlanner({userId,onSaved,weight}) {
 
     <div className="gg-plan-metadata">
       <label>Nome da ficha<input value={routineName} maxLength="60" onChange={e=>{setRoutineName(e.target.value);setSubmitted(false);}} placeholder="Ex.: Peito e tríceps"/></label>
-      {weight>0&&<small>Gasto estimado · {sessionEnergy(weight,minutes*60)} kcal</small>}
+
       <label>Minutos treinados<input type="number" min="1" max="600" inputMode="numeric" value={minutes} onChange={e=>{setMinutes(e.target.value);setSubmitted(false);}}/></label>
+    </div>
+    {weight>0&&<small>Gasto estimado · {sessionEnergy(weight,minutes*60)} kcal</small>}
+    <details className="gym-extra" open={!studio||restRemaining>0||undefined}>
+      <summary>Descanso entre séries{restRemaining>0?' · '+restRemaining+' s':''}</summary>
+      <div className="gg-plan-metadata">
       <label>Descanso entre séries (s)<input type="number" min="0" max="600" inputMode="numeric" value={restSeconds} onChange={e=>setRestSeconds(e.target.value)}/></label>
     </div>
     <div className="gg-plan-rest">
@@ -151,6 +157,8 @@ export default function WorkoutPlanner({userId,onSaved,weight}) {
       <button type="button" onClick={()=>setRestRemaining(Number(restSeconds)||0)} disabled={Number(restSeconds)<1||Number(restSeconds)>600}>INICIAR DESCANSO</button>
       {restRemaining>0&&<button type="button" onClick={()=>setRestRemaining(0)}>PARAR</button>}
     </div>
+    </details>
+    {(!studio||stats.totalSets>0)&&<>
     <div className="gg-plan-stats">
       <div><span>SÉRIES FEITAS</span><strong>{stats.completedSets} / {stats.totalSets}</strong></div>
       <div><span>VOLUME REAL</span><strong>{stats.volumeKg.toLocaleString('pt-BR')} kg</strong></div>
@@ -159,7 +167,8 @@ export default function WorkoutPlanner({userId,onSaved,weight}) {
     <div className="gg-plan-track" role="progressbar" aria-label="Séries concluídas da ficha" aria-valuemin="0" aria-valuemax="100" aria-valuenow={progress}><span style={{width:progress+'%'}}/></div>
 
 
-    <div className="gg-plan-library-header"><FiBookOpen aria-hidden="true"/><span>BIBLIOTECA DE EXERCÍCIOS DO GABGYM</span></div>
+    </>}
+    {!studio&&<div className="gg-plan-library-header"><FiBookOpen aria-hidden="true"/><span>BIBLIOTECA DE EXERCÍCIOS DO GABGYM</span></div>}
     <form className="gg-plan-add-exercise" onSubmit={addExercise}>
       <label>Adicionar exercício<input value={exerciseName} maxLength="60" onChange={e=>setExerciseName(e.target.value)} placeholder="Busque ou digite um exercício" /></label>
       <label className="gg-plan-group">Grupo muscular
@@ -170,14 +179,14 @@ export default function WorkoutPlanner({userId,onSaved,weight}) {
       </label>
       <button type="submit" disabled={busy||exercises.length>=20}><FiPlus aria-hidden="true"/> ADICIONAR</button>
     </form>
-    {suggestions.length>0&&<div className="gg-plan-exercise-quick" aria-label="Sugestões da biblioteca">
+    {(!studio||exerciseName.trim()||exerciseGroup)&&suggestions.length>0&&<div className="gg-plan-exercise-quick" aria-label="Sugestões da biblioteca">
       {suggestions.map(suggestion=><button key={suggestion.id} type="button" disabled={busy||exercises.length>=20}
         onClick={()=>addNamedExercise(suggestion.name)} title={suggestion.group}>
         <FiPlus aria-hidden="true"/> {suggestion.name}
       </button>)}
     </div>}
 
-    {exercises.length===0 && <p className="gg-plan-empty">Sua ficha começa aqui. Adicione um exercício e depois configure repetições e cargas.</p>}
+    {!studio&&exercises.length===0 && <p className="gg-plan-empty">Sua ficha começa aqui. Adicione um exercício e depois configure repetições e cargas.</p>}
     <div className="gg-plan-exercises">
       {exercises.map((ex,i)=><article className="gg-plan-exercise" key={ex.id}>
         <header><div><span>{String(i+1).padStart(2,'0')} / EXERCÍCIO</span><h4>{ex.name}</h4>
@@ -206,7 +215,7 @@ export default function WorkoutPlanner({userId,onSaved,weight}) {
         <button type="button" className="gg-plan-add-set" disabled={busy||ex.sets.length>=15} onClick={()=>addSet(ex.id)}><FiPlus aria-hidden="true"/> NOVA SÉRIE</button>
       </article>)}
     </div>
-    <div className="gg-plan-footer">
+    {(!studio||exercises.length>0)&&<div className="gg-plan-footer">
       <button type="button" className="gg-plan-save-template" disabled={busy||!exercises.length}
         onClick={savePlan}><FiSave aria-hidden="true"/> SALVAR FICHA</button>
       <form onSubmit={finish}>
@@ -214,9 +223,9 @@ export default function WorkoutPlanner({userId,onSaved,weight}) {
           <FiActivity aria-hidden="true"/> {busy?'SALVANDO…':submitted?'TREINO REGISTRADO':'FINALIZAR TREINO'}
         </button>
       </form>
-    </div>
+    </div>}
     {feedback&&<p className="gg-plan-feedback" role="status">{feedback}</p>}
-    <p className="gg-plan-disclaimer">O servidor recebe apenas o resumo do treino (0 kcal estimadas). Fichas, séries e cargas ficam <strong>somente neste navegador</strong> e ainda não sincronizam entre dispositivos.</p>
+    <p className="gg-plan-disclaimer">O diário recebe um resumo da sessão. Fichas, séries e cargas ficam <strong>somente neste navegador</strong> e ainda não sincronizam entre dispositivos.</p>
     {history.length>0&&<div className="gg-plan-history"><strong><FiTrendingUp aria-hidden="true"/> HISTÓRICO LOCAL</strong>
       {history.slice(0,3).map((entry,index)=><details key={entry.recordedAt+'-'+index}>
         <summary>{entry.name} · {entry.minutes} min</summary>

@@ -1,3 +1,4 @@
+import {beginRequest} from '../components/NetworkStatus';
 import {createClient} from '@supabase/supabase-js';
 import {clearAuthSession} from '../utils/auth';
 import {url,publishableKey} from './project';
@@ -10,9 +11,12 @@ function failure(status){
   return Object.assign(new Error('Falha na operação do GabGym'),{response:{status}});
 }
 async function rpc(fn,params){
+  const end=beginRequest();
+  try{
   const {data,error,status}=await client.rpc(fn,params);
   if(error)throw failure(status||503);
   return {data};
+  }finally{end();}
 }
 const act=(op,p={})=>rpc('gym_action',{op,p});
 const catalog=section=>rpc('gym_catalog',{section});

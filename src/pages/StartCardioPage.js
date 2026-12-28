@@ -1,3 +1,4 @@
+import {feedback} from '../components/feedback';
 // src/pages/StartCardioPage.js — cronômetro simples pra atividades sem GPS (natação, pular corda, etc)
 
 import React, { useState, useEffect } from 'react';
@@ -71,7 +72,7 @@ function StartCardioPage() {
         logDate: new Date().toLocaleDateString('en-CA'),
         timestamp: Date.now(),
       });
-      toast.success(`${activity.name} registrada! ${caloriesBurned} kcal queimadas.`);
+      feedback(`${activity.name} registrada! ${caloriesBurned} kcal queimadas.`);
       reset();
       sessionStorage.setItem('pulse:cardio:'+userId,String(caloriesBurned));navigate('/treino');
     } catch (err) {

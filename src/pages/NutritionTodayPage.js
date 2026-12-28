@@ -1,3 +1,5 @@
+import {feedback} from '../components/feedback';
+import {playCue} from '../components/Sound';
 import {Energy} from '../components/Pulse';
 import QuickPlate from '../components/QuickPlate';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
@@ -132,18 +134,19 @@ export default function NutritionTodayPage() {
     setBusy(true);
     try {
       await action();
+      if(kind==='water')playCue('water');else if(kind==='food')playCue('send');
       try {
         const response = await getDiaryLogs(user.id, dayKey());
         setLogs(Array.isArray(response.data) ? response.data : []);
         const title=kind==='food'?'REFEIÇÃO REGISTRADA':kind==='water'?'HIDRATAÇÃO FEITA':'DIÁRIO ATUALIZADO';
-        toast.success(<div className="gg-toast-copy"><strong>{title}</strong><span>{success}</span></div>,{className:'gg-toast gg-toast-success',icon:<FiCheckCircle aria-hidden="true"/>,autoClose:2800});
+        feedback(<div className="gg-toast-copy"><strong>{title}</strong><span>{success}</span></div>,'success',{className:'gg-toast gg-toast-success',icon:<FiCheckCircle aria-hidden="true"/>,autoClose:2800});
       } catch {
         setMessage('Registro salvo no servidor. Atualize a página para conferir o total; não precisa registrar novamente.');
       }
       return true;
     } catch {
       setError('Não conseguimos salvar essa alteração. Confira sua conexão antes de tentar novamente.');
-      toast.error('Não foi possível salvar. Confira sua conexão.',{className:'gg-toast gg-toast-error',autoClose:4200});
+      playCue('alert');toast.error('Não foi possível salvar. Confira sua conexão.',{className:'gg-toast gg-toast-error',autoClose:4200});
       return false;
     } finally {
       mutationLock.current=false;

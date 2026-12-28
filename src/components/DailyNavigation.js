@@ -61,7 +61,7 @@ export default function DailyNavigation() {
           <Icon aria-hidden="true"/><span>{t('nav.'+(admin&&key==='profile'?'admin':key),{defaultValue:label})}</span>
         </NavLink>;
       })}
-      <button data-cue="hub" ref={triggerRef} type="button" className={'gg-hub-trigger'+(open?' active':'')}
+      <button data-cue={open?'back':'hub'} ref={triggerRef} type="button" className={'gg-hub-trigger'+(open?' active':'')}
         aria-label={open?t('nav.collapseHub'):t('nav.openHub')} aria-expanded={open} aria-controls="gg-hub-sheet"
         onClick={()=>setOpen(value=>!value)}>
         <span className="gg-hub-glyph" aria-hidden="true"><img src="/volt.svg" alt=""/></span><span>{t('nav.hub')}</span>

@@ -1,3 +1,4 @@
+import {feedback} from '../components/feedback';
 // src/pages/CardioPage.js (Versão Final com GPS e Cálculos Corrigidos)
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -223,7 +224,7 @@ function CardioPage() {
         logDate: dayKey(),
         timestamp: Date.now(),
       });
-      toast.success(`${activity.name} registrada! ${calories} kcal queimadas.`);
+      feedback(`${activity.name} registrada! ${calories} kcal queimadas.`);
       sessionStorage.setItem('pulse:cardio:'+userId,String(calories));navigate('/treino');
     } catch (err) {
       console.error('Erro ao salvar cardio:', err);

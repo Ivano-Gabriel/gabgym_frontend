@@ -25,12 +25,6 @@
 .pulse-week b{display:block;margin-top:5px;width:clamp(24px,7vw,35px);line-height:30px;border-radius:12px;background:#ffffff09}
 .pulse-week .done b{background:#ffcf70;color:#342509}
 .pulse-today>.pulse-track i{background:linear-gradient(90deg,#d98d20,#fff2a8)}
-.pulse-fire{display:block;position:relative;width:clamp(83px,24vw,115px);height:110px;filter:drop-shadow(0 0 18px #fab63752)}
-.pulse-fire svg{height:100%;width:100%;overflow:visible}
-.pulse-fire path{transform-origin:50% 92%}
-.pulse-fire path:nth-of-type(2){animation-delay:-.3s}
-.pulse-fire path:nth-of-type(3){animation-delay:-.54s}
-.pulse-fire:after{content:'';position:absolute;top:20%;right:20%;width:5px;height:8px;background:#ffd662;border-radius:100% 0;box-shadow:-60px 5px 0 #ffe79e,-45px -10px 4px #fff4ab}
 .App .pulse-energy,.App .pulse-doors>:is(button,a){isolation:isolate;position:relative;overflow:hidden;background:#09100d;align-content:end}
 .App .pulse-energy{min-height:295px;padding-top:55px;gap:10px}
 .App .pulse-energy>img,.App .pulse-doors img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.74}
@@ -66,24 +60,15 @@
 @media(min-width:850px){.App .pulse-back{bottom:22px}.App .pulse-doors{grid-template-columns:repeat(3,minmax(0,1fr))}.App .pulse-doors>:is(button,a){min-height:185px}}
 @media(prefers-reduced-motion:no-preference){
 .pulse-enter,.pulse-number{animation:pulse-enter .42s ease-out}
-.pulse-fire path{animation:pulse-burn .52s ease-in-out infinite alternate}
-.pulse-fire:after{animation:pulse-rise 1.65s infinite}
-.pulse-streak:active .pulse-fire{scale:1.14}
 .pulse-near .pulse-track i{animation:pulse-light 1.7s infinite alternate}
 .pulse-energy img,.pulse-doors img{animation:pulse-photo 16s ease-in-out infinite alternate}
 .mm-float>button:not([hidden]){animation:pulse-walk 49s ease-in-out infinite}
 .mm-float>button img{animation:pulse-nod 7s infinite!important}
-.App .gg-hub-trigger .gg-hub-glyph{animation:pulse-hub 6s infinite}
-.App .gg-hub-trigger.active .gg-hub-glyph{animation:pulse-pop .54s both}
 }
 @media(prefers-reduced-motion:reduce){.pulse-track i{transition:none}}
 @keyframes pulse-enter{from{opacity:.3;transform:translateY(8px)}}
-@keyframes pulse-burn{from{transform:scale(.97,.91) skewX(3deg)}to{transform:scale(1.02,1.06) skewX(-4deg)}}
-@keyframes pulse-rise{from{translate:0 26px;opacity:0}55%{opacity:1}to{translate:5px -18px;opacity:0}}
 @keyframes pulse-light{to{filter:brightness(1.45)}}
 @keyframes pulse-photo{to{scale:1.075}}
-@keyframes pulse-hub{0%,74%,100%{scale:1}81%{scale:1.12;translate:0 -4px;box-shadow:0 0 24px #59ff7385}88%{scale:.96}}
-@keyframes pulse-pop{45%{scale:1.31;rotate:-13deg}to{scale:1.09;box-shadow:0 0 26px #59ff73aa}}
 @keyframes pulse-nod{0%,72%,100%{transform:none}78%,91%{transform:translateY(-7px) rotate(-8deg)}84%{transform:rotate(5deg)}}
 @keyframes pulse-walk{0%,56%,80%,100%{translate:0 0}58%{rotate:-13deg}61%,74%{translate:0 min(0px,calc(285px - 100dvh));rotate:6deg}76%{rotate:-8deg}}
 .App .pulse-anatomy{display:grid;grid-template-columns:38% 62%;align-items:center;margin-top:14px;--accent:#60ff8a}
@@ -106,3 +91,125 @@
 .App:has(.gg-settings) .pulse-back{bottom:auto;left:auto;right:12px;top:9px;z-index:1200}
 .App .pulse-energy small{color:#e4ece7}
 .App .pulse-doors span{max-width:90%}
+
+/* Today's dashboard */
+.App .pulse-clock{font-size:clamp(13px,3.6vw,16px);gap:10px;color:#cadbd3;white-space:nowrap}
+.App .pulse-clock time{font-weight:720;color:#eff8f4;text-transform:capitalize}
+.pulse-clock .pulse-track{flex:1;min-width:24px;height:6px}
+.App .pulse-today{background:radial-gradient(ellipse at 16% 53%,#57310d61,transparent 42%),linear-gradient(134deg,#17251e,#0f1714)}
+.App .pulse-box .pulse-streak{position:relative;gap:clamp(7px,2vw,14px);padding:0}
+.ember{width:clamp(74px,22vw,104px);height:auto;flex:none;filter:drop-shadow(0 0 11px #ff9c2066);transition:width .3s}
+.pulse-streak .fold-label{font-size:12px;color:#d9dfd8;white-space:nowrap;margin-left:auto}
+.App .pulse-streak strong{font-size:clamp(25px,7vw,35px);letter-spacing:-.055em}
+.App .pulse-streak small{font-size:12px;color:#ffda85;padding-top:5px}
+.App .pulse-streak.folded .ember{width:37px}
+.App .pulse-streak.folded small{display:none}
+.App .pulse-streak.folded strong{display:inline;font-size:17px}
+.ember-details{display:grid;gap:13px}
+.ember-details .pulse-track{height:7px}
+.ember-details .pulse-track i{background:linear-gradient(90deg,#ee9b20,#fff29d)}
+.App .pulse-streak:active .ember{scale:1.1}
+.App .pulse-today>a{font-weight:650;font-size:14px}
+.App .pulse-week .done b{box-shadow:0 2px 12px #ffb93525}
+.App .pulse-week b{width:clamp(26px,7.7vw,42px);line-height:32px}
+.gg-network{display:flex;position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 76px);transform:translateX(-50%);pointer-events:none;z-index:2500;align-items:center;gap:9px;border-radius:25px;padding:4px 16px 4px 6px;background:#12241af7;color:white;box-shadow:0 8px 30px #0007;border:1px solid #588e67;font:700 13px system-ui}
+.gg-network img{width:38px;height:38px;object-fit:contain}
+.App .gg-hub-trigger .gg-hub-glyph{position:relative;overflow:visible!important}
+.gg-hub-glyph:after,.gg-hub-glyph:before{content:'';position:absolute;inset:0;border-radius:inherit;border:2px solid #78ff94;opacity:0;pointer-events:none}
+.App .gg-hub-sheet{transition:transform .38s cubic-bezier(.22,1,.31,1),opacity .25s,visibility .36s}
+.App .gg-hub-trigger.active .gg-hub-glyph{box-shadow:0 0 24px #67ff8e73!important}
+.App .gg-toast-container .Toastify__toast{border-radius:19px!important;background:#14231cef!important;border:1px solid #50735e!important;box-shadow:0 14px 36px #0008;color:#f0fff5;backdrop-filter:blur(12px);font:650 15px/1.4 system-ui}
+.App .gg-toast-container .Toastify__toast--error{border-color:#d9b768!important;--toastify-icon-color-error:#ffd37c;--toastify-color-progress-error:#ffd37c}
+@media(max-width:480px){.App .gg-toast-container{top:calc(10px + env(safe-area-inset-top))!important;width:calc(100% - 24px)!important;left:12px!important}}
+
+/* One task per view */
+.App .studio{width:100%;max-width:940px;margin-inline:auto;box-sizing:border-box}
+.App .studio .pulse-energy{min-height:245px}
+.App .studio .pulse-doors>:is(button,a){min-height:117px}
+.App .studio .pulse-doors small{font-size:14px}
+.gym-flow{margin-bottom:19px;font-family:system-ui,sans-serif;text-align:left}
+.App .gym-flow h1{font:820 clamp(32px,8vw,47px)/1.12 system-ui;letter-spacing:-.055em;color:#f5faf7;margin:10px 0 20px;text-transform:none}
+.App .gym-return,.App .gym-more{background:transparent;display:flex;align-items:center;gap:9px;min-height:44px;color:#79fb99;font:680 15px system-ui;border:none;padding:0;cursor:pointer;text-decoration:none}
+.App .gym-more{margin:15px 0}
+.gym-options{display:grid;gap:12px}
+.App .gym-choice{display:flex;align-items:center;position:relative;isolation:isolate;overflow:hidden;width:100%;border-radius:22px;gap:13px;padding:19px 16px;cursor:pointer;border:1px solid #314039;background:linear-gradient(125deg,#1c2822,#121916);color:#f9fffb;text-align:left;box-shadow:0 6px 17px #0002}
+.App .gym-choice span{font:750 clamp(18px,5vw,23px)/1.15 system-ui;letter-spacing:-.035em;flex:1}
+.App .gym-choice small{display:block;font:500 14px/1.4 system-ui;letter-spacing:0;color:#c4cfc9;margin-top:6px}
+.gym-choice i{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:15px;color:#77fc99;background:#294734;font-size:21px}
+.gym-choice>svg{color:#a9cab5;font-size:20px}
+.App .gym-guide{min-height:173px;align-items:flex-end;background:#0d1811;border-color:#649673;padding:20px 16px}
+.gym-guide img,.gym-guide:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.gym-guide:after{content:'';background:linear-gradient(8deg,#05130dfa,#05130dbe 44%,#09140b19);z-index:-1}
+.App .gym-guide span{font-size:26px}
+.gym-guide i{background:#69ff85;color:#091b10}
+.App .gym-guide small{color:#f4f6f4}
+.gear-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.App .gear-grid button{min-height:76px;font-size:16px}
+.App .studio .guided .pulse-go{min-height:56px;font-size:16px}
+.App .pulse-move summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.App .pulse-move summary:after{content:'+';font-size:20px;color:#73f894}
+.App .pulse-move details[open] summary:after{content:'−'}
+.App .pulse-move video{margin-top:10px;border-radius:12px;background:#090c0b}
+.App .studio .gg-movement-actions{margin-top:0}
+.App .studio .gg-plan{margin:0}
+@media(max-width:365px){
+ .App .gym-choice{gap:9px;padding:14px 12px}
+ .App .gym-choice i{width:36px;height:36px}
+ .App .pulse-clock{font-size:12px;gap:6px}
+ .App .pulse-streak .fold-label{font-size:11px}
+ .App .pulse-box .pulse-streak{font-size:13px}
+}
+@media(min-width:850px){
+ .App .studio .pulse-doors>:is(button,a){min-height:224px}
+ .App .studio .pulse-doors span{font-size:clamp(22px,2.2vw,29px)}
+ .App .studio .pulse-energy{min-height:320px}
+ .App .studio:has(.gym-flow){max-width:720px}
+ .App .gym-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .App .gym-guide{grid-column:1/-1;min-height:220px}
+ .App .gym-choice:last-child:nth-child(even){grid-column:1/-1}
+ .App .pulse-today{padding:24px 30px;max-width:920px}
+ .App .pulse-today .pulse-clock{max-width:420px}
+ .App .pulse-today .pulse-streak{justify-content:flex-start}
+ .App .gg-settings .gg-experience-wrap,.App .gg-profile .gg-profile-wrap,.App .gg-daily .gg-daily-wrap{max-width:870px;margin-inline:auto}
+ .App .gg-simple-day-wrap,.App .volt-day{max-width:960px;margin-inline:auto}
+ .App .gym-choice:hover,.App .studio .pulse-doors>:hover{border-color:#6fed92}
+}
+@media(prefers-reduced-motion:no-preference){
+ .gg-network img{animation:gg-lift .68s ease-in-out infinite alternate}
+ .App .gg-hub-trigger .gg-hub-glyph{animation:hub-idle 5.8s infinite}
+ .App .gg-hub-trigger.active .gg-hub-glyph{animation:hub-spring .62s cubic-bezier(.34,.78,.31,1) both}
+ .App .gg-hub-trigger.active .gg-hub-glyph:before,.App .gg-hub-trigger.active .gg-hub-glyph:after{animation:hub-wave .68s ease-out}
+ .App .gg-hub-trigger.active .gg-hub-glyph:after{animation-delay:.12s}
+ .gym-options,.studio>.pulse-box,.studio>.gg-movement-actions,.ember-details{animation:pulse-enter .32s ease-out}
+ .App :is(.gym-choice,.pulse-box button,.pulse-doors button,.pulse-doors a,.gg-daily-water-actions button,.gg-daily-navitem){transition:scale .16s ease,background-color .22s,border-color .2s}
+ .App :is(.gym-choice,.pulse-box button,.pulse-doors button,.pulse-doors a,.gg-daily-water-actions button,.gg-daily-navitem):active{scale:.965}
+ .pulse-track i{animation:level-in .76s cubic-bezier(.16,.9,.3,1);transform-origin:left}
+ .App .gg-daily-water-meter-track>div,.App .gg27-macro-track span{transition:width .78s cubic-bezier(.16,.9,.3,1)}
+}
+@keyframes gg-lift{to{transform:translateY(-5px) rotate(-9deg)}}
+@keyframes hub-spring{0%{scale:1}15%{scale:1.1 .78}46%{translate:0 -12px;scale:1.19;rotate:-14deg}72%{translate:0 0;scale:1.04;rotate:4deg}100%{translate:0 -4px;scale:1.1}}
+@keyframes hub-wave{from{opacity:.9;scale:1}to{scale:1.98;opacity:0}}
+@keyframes hub-idle{0%,79%,100%{translate:0;scale:1}84%{scale:1.07 .93}90%{translate:0 -6px;scale:1.07;box-shadow:0 0 18px #68ff8a80}95%{translate:0 0;scale:1.01}}
+@keyframes level-in{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.App .studio .gg-movement-workout-form,.App .studio .gg-plan{background:linear-gradient(140deg,#17231c,#101613)!important;padding:clamp(14px,4vw,25px)!important;border-radius:22px!important;border:1px solid #394b40!important;box-sizing:border-box}
+.App .studio .gg-movement-workout-form{display:grid!important;gap:15px!important;grid-template-columns:1fr!important}
+.App .studio :is(.gg-movement-workout-form,.gg-plan) :is(input:not([type=checkbox]),select){border:1px solid #46594d!important;border-radius:14px!important;color:#f1fbf6!important;background:#0d1611!important;min-height:48px!important;min-width:0;font-size:16px!important;max-width:100%;box-sizing:border-box}
+.App .studio .gg-durations{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.App .studio .gg-durations button{border-radius:13px;font:680 13px system-ui;padding:5px;color:#c8e2d3;background:#253b2c;border:0;min-height:44px}
+.App .studio .gg-durations button[aria-pressed=true]{background:#70fc8c;color:#081d0e}
+.App .studio .gym-extra{width:100%;border-block:1px solid #ffffff18;padding-block:3px}
+.App .studio .gym-extra summary{color:#d4eedc;font:650 15px system-ui;cursor:pointer;padding:14px 0}
+.App .studio .gym-extra summary::marker{color:#67ff93}
+.App .studio .gym-extra label{display:grid;gap:8px;margin:9px 0}
+.App .studio .gg-movement-workout-form .gym-extra p,.App .studio .gym-help{font:500 14px/1.45 system-ui;color:#cbdbd3;margin:0 0 14px}
+.App .studio .gg-plan-metadata{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.App .studio .gg-plan small,.App .studio .gg-movement-workout-form>small{color:#caead8;font:650 14px/1.35 system-ui}
+.App .studio .gg-movement-save-workout{border-radius:16px!important;min-height:54px}
+.App .studio .gg-plan-add-exercise{grid-template-columns:1fr}
+.App .studio .gg-plan-rest label{display:flex}
+@media(max-width:375px){.App .studio .gg-plan-metadata{grid-template-columns:1fr}}
+.App .studio .gg-movement-actions button.gg-movement-save-workout{background:#64fa85!important;color:#08190e!important}
+.App .studio .gg-plan-add-exercise{display:grid!important;gap:14px!important;margin-top:14px}
+.App .studio .gg-plan-add-exercise label{min-width:0!important}
+.App .studio .gg-plan-add-exercise button{border-radius:15px!important}
+.App .studio .gg-plan .gym-extra .gg-plan-metadata{grid-template-columns:1fr}

@@ -1,3 +1,4 @@
+import {playCue} from '../components/Sound';
 import {DayPulse} from '../components/Pulse';
 import Mamaco from './Mamaco';
 import React,{useEffect,useMemo,useRef,useState} from 'react';
@@ -53,7 +54,7 @@ function SimpleToday({settings}){
     lock.current=true;setBusy(true);setMessage('');
     try{
       const entry=makeWaterEntry(person.id,250);
-      await addDiaryLog(entry);
+      await addDiaryLog(entry);playCue('water');
       try{
         const response=await getDiaryLogs(person.id,dayKey());
         setLogs(old=>Array.isArray(response.data)?response.data:[...old,entry]);

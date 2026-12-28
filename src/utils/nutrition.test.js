@@ -49,3 +49,14 @@ test('energia de repouso não multiplica por atividade nem vira meta automática
   expect(estimateRestingEnergy({ gender: 'male', weight: 80, height: 180, age: 30, activityLevel: 'very_active' }))
     .toBe(estimateRestingEnergy({ gender: 'male', weight: 80, height: 180, age: 30, activityLevel: 'sedentary' }));
 });
+
+test('barra não antecipa a meta e respeita percentuais inteiros',()=>{
+ expect(calorieProgress(1999,2000).percent).toBe(99);
+ expect(calorieProgress(29,100).percent).toBe(29);
+ expect(calorieProgress(2000,2000).percent).toBe(100);
+});
+test('o repouso da tela de alimentação usa a mesma fórmula do plano',()=>{
+ const p={gender:'female',age:32,height:164,weight:60,activityLevel:'light',objective:'maintain-weight'};
+ expect(estimateRestingEnergy(p)).toBe(require('./nutritionGoals').suggestDailyGoals(p).resting);
+ expect(estimateRestingEnergy({...p,age:16})).toBeNull();
+});

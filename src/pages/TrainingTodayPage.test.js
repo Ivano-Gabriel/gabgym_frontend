@@ -75,10 +75,11 @@ test('simple training offers only the essentials and preserves the real save flo
  try{
   const {fireEvent,waitFor}=require('@testing-library/react');
   render(<TrainingTodayPage/>);
-  expect(await screen.findByText(/1 treino\(s\) registrado/)).toBeInTheDocument();
-  expect(screen.queryByRole('link',{name:/montar rotina/i})).not.toBeInTheDocument();
+  expect(await screen.findByText(/1 atividade ·/)).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button',{name:/musculação/i}));
-  expect(screen.getByRole("button",{name:/registrar treino feito/i})).toHaveAttribute("aria-expanded","true");
+  expect(screen.queryByRole('link',{name:/montar rotina/i})).not.toBeInTheDocument();
+  expect(screen.queryByRole('button',{name:/salvar treino/i})).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button',{name:/já treinei/i}));
   expect(screen.queryByLabelText(/Gasto estimado em kcal/i)).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole('button',{name:/salvar treino/i}));
   await waitFor(()=>expect(addDiaryLog).toHaveBeenCalledWith(expect.objectContaining({type:'exercise',calories:210,calorieSource:'estimate'})));

@@ -59,16 +59,17 @@ export function calorieProgress(consumed, goal) {
   const c = Number(consumed), g = Number(goal);
   if (!Number.isFinite(c) || !Number.isFinite(g) || g <= 0) return null;
   const ratio = Math.max(0, c) / g;
-  return { percent: Math.min(100, Math.round(ratio * 100)),
+  return { percent: Math.min(100, Math.floor(Math.max(0,c)*100/g)),
     remaining: Math.round(g - c),
     stage: ratio > 1 ? 'over' : ratio >= 0.9 ? 'near' : ratio >= 0.5 ? 'half' : 'start' };
 }
-/** Estimativa de repouso (Harris-Benedict); NAO e meta de ingestao diaria. */
-export function estimateRestingEnergy(user) {
-  if (!user || !['male','female'].includes(user.gender)) return null;
-  const w = Number(user.weight), h = Number(user.height), a = Number(user.age);
-  if (!(w > 0 && h > 0 && a > 0) || ![w,h,a].every(Number.isFinite)) return null;
-  return Math.round(user.gender === 'male'
-    ? 88.362 + 13.397 * w + 4.799 * h - 5.677 * a
-    : 447.593 + 9.247 * w + 3.098 * h - 4.330 * a);
+export function restingBase(user){
+ if(!user||!['male','female'].includes(user.gender))return null;
+ const w=Number(user.weight),h=Number(user.height),age=Number(user.age);
+ if(![w,h,age].every(Number.isFinite)||w<20||w>600||h<100||h>250||age<18||age>120)return null;
+ return 10*w+6.25*h-5*age+(user.gender==='male'?5:-161);
+}
+export function estimateRestingEnergy(user){
+ const base=restingBase(user);
+ return base===null?null:Math.round(base);
 }

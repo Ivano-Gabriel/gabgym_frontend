@@ -1,3 +1,5 @@
+import {playCue} from './components/Sound';
+import NetworkStatus from './components/NetworkStatus';
 import BusinessPage from './pages/BusinessPage';
 import './styles/mobileGym.css';
 import React, { useRef, useState } from 'react';
@@ -76,7 +78,7 @@ function AppContent() {
   const { t } = useTranslation();
   const {settings,ready,accountId,error,refresh}=useExperience();
   const student=isLoggedIn()&&!isPersonal()&&!isSuperAdmin();
-  const simple=student&&settings.mode==='simple';
+
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [showTutorialModal, setShowTutorialModal] = useState(false);
   const location = useLocation();
@@ -107,7 +109,7 @@ function AppContent() {
 
   const onTabTouchStart = event => {
     swipeStart.current=null;
-    if(!isLoggedIn()||simple||isOverlayActive||window.innerWidth>767)return;
+    if(!isLoggedIn()||document.querySelector('[data-active-session=true],.gg-hub-sheet.is-visible,.mm-cloud')||isOverlayActive||window.innerWidth>767)return;
     if(event.touches.length!==1||shouldIgnoreSwipeOrigin(event.target,event.currentTarget))return;
     const touch=event.touches[0];
     if(touch.clientX<28||touch.clientX>window.innerWidth-28)return;
@@ -123,19 +125,26 @@ function AppContent() {
     const pageIndex = ['/', '/alimentacao', '/treino', '/perfil'].indexOf(location.pathname);
     if (pageIndex < 0) return;
     const edge = (pageIndex === 0 && dx > 0) || (pageIndex === 3 && dx < 0);
-    const offset = Math.max(-110, Math.min(110, dx * (edge ? .12 : .34)));
+    if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
+    const offset = Math.sign(dx)*140*(1-Math.exp(-Math.abs(dx)*(edge?.001:.005)));
     swipeSurface.current.style.transition = 'none';
     swipeSurface.current.style.transform = `translate3d(${offset}px,0,0)`;
   };
   const onTabTouchEnd = event => {
     const start=swipeStart.current;swipeStart.current=null;
-    if(swipeSurface.current){swipeSurface.current.style.transition='transform 180ms ease-out';swipeSurface.current.style.transform='';}
+    if(swipeSurface.current){swipeSurface.current.style.transition='transform 250ms cubic-bezier(.2,.8,.2,1)';swipeSurface.current.style.transform='';}
     if(!start||isOverlayActive||event.changedTouches.length!==1)return;
     const touch=event.changedTouches[0];if(touch.identifier!==start.id)return;
     const next=getSwipeDestination(location.pathname,touch.clientX-start.x,touch.clientY-start.y,Date.now()-start.at);
     if(next){
       const moduleKey=({'/alimentacao':'food','/treino':'workout'})[next];
-      if(!student||!moduleKey||settings[moduleKey]){event.preventDefault();navigate(next);}
+      if(!student||!moduleKey||settings[moduleKey]){playCue('swipe');
+        const el=swipeSurface.current;
+        if(el&&!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){
+          resetSwipe();
+          el.animate?.([{transform:'translate3d('+(touch.clientX<start.x?48:-48)+'px,0,0)',opacity:.65},{transform:'translate3d(0,0,0)',opacity:1}],{duration:275,easing:'cubic-bezier(.16,.85,.25,1)'});
+        }
+        navigate(next);}
     }
   };
 
@@ -171,7 +180,7 @@ function AppContent() {
 
       {isOverlayActive && ( <div className={`site-blur-overlay active`} onClick={() => { closeAllMenus(); setShowTutorialModal(false); }}></div> )}
       {student&&['/configuracoes','/profile-form','/historico','/cardio/select','/exercise-library','/routine-generator','/registros'].includes(location.pathname)&&<button className="pulse-back" data-cue="back" onClick={()=>window.history.state?.idx>0?navigate(-1):navigate('/',{replace:true})}>‹ Voltar</button>}
-      <ToastContainer position="top-right" className="gg-toast-container" newestOnTop limit={3} autoClose={3200} hideProgressBar={false} theme="dark" closeOnClick={false} draggable={false}/>
+      <NetworkStatus/><ToastContainer position="top-right" className="gg-toast-container" newestOnTop limit={3} autoClose={3200} hideProgressBar={false} theme="dark" closeOnClick={false} draggable={false}/>
 
       <main ref={swipeSurface} className={isAuthPage ? 'gg-auth-main' : 'gg-swipe-surface'} onTouchStart={onTabTouchStart} onTouchMove={onTabTouchMove} onTouchEnd={onTabTouchEnd} onTouchCancel={()=>{swipeStart.current=null;resetSwipe();}}>
         <Routes>

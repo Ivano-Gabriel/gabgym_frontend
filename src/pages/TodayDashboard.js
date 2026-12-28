@@ -1,3 +1,4 @@
+import {playCue} from '../components/Sound';
 import {DayPulse} from '../components/Pulse';
 import Mamaco from '../components/Mamaco';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
@@ -73,7 +74,7 @@ export default function TodayDashboard({settings={food:true,workout:true,weight:
     quickLock.current=true;setQuickBusy(true);setQuickMessage('');
     try {
       const entry=makeWaterEntry(user.id,volume);
-      await addDiaryLog(entry);
+      await addDiaryLog(entry);playCue('water');
       try {
         const fresh=await getDiaryLogs(user.id,dayKey());
         if (Array.isArray(fresh.data)) setLogs(fresh.data);

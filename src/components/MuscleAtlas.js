@@ -12,13 +12,13 @@ const zones=[
   ['triceps','Tríceps',86,28],['gluteos','Glúteos',74,46],
   ['posterior-coxa','Posterior de coxa',68,57],['panturrilhas','Panturrilhas',81,73]
 ];
-export default function MuscleAtlas({userId,simple}){
+export default function MuscleAtlas({userId,simple,expanded}){
   const [group,setGroup]=useState('peito');
   const [video,setVideo]=useState(null);
   const back=zones.find(z=>z[0]===group)[2]>50;
   const [stats,setStats]=useState(null);
   const choose=id=>{setGroup(id);setVideo(null);};
-  return <details className="gg-pocket gg-atlas" onToggle={e=>{
+  return <details open={expanded} className="gg-pocket gg-atlas" onToggle={e=>{
     if(e.currentTarget.open){
       try{setStats(weeklyMuscles(readWorkoutSessions(userId)));}
       catch{setStats(null);}
