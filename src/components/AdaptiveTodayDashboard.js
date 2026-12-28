@@ -2,7 +2,7 @@ import Mamaco from './Mamaco';
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {Link} from 'react-router-dom';
-import {FiActivity,FiArrowRight,FiBarChart2,FiCoffee,FiDroplet,FiRefreshCw,
+import {FiActivity,FiArrowRight,FiCoffee,FiDroplet,FiRefreshCw,
   FiTarget,FiUsers} from 'react-icons/fi';
 import {getCurrentUser,getDiaryLogs,addDiaryLog} from '../services/apiService';
 import {dayKey,summarizeDay} from '../utils/nutrition';
@@ -105,13 +105,5 @@ export default function AdaptiveTodayDashboard(){
     (!settings.workout?' gg-adaptive-hide-workout':'')+
     (!settings.weight?' gg-adaptive-hide-weight':'')}>
     <TodayDashboard settings={settings}/>
-    {settings.mode==='complete'&&<nav className="gg-adaptive-advanced" aria-label="Ferramentas avançadas">
-      <strong>{t('experience.completeDetail')}</strong>
-      <div>
-        <Link to="/historico"><FiBarChart2/> {t('nav.history')}</Link>
-        <Link to="/registros"><FiActivity/> {t('nav.records')}</Link>
-        <Link to="/configuracoes"><FiTarget/> {t('nav.experience')}</Link>
-      </div>
-    </nav>}
   </div>;
 }

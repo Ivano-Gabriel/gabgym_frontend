@@ -1,6 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="gg-title">
-<title id="gg-title">GabGym — monograma GG verde</title>
-<rect width="256" height="256" rx="48" fill="#171717"/>
-<path d="M113 75H67L43 100v57l24 24h47v-55H83 M214 75h-47l-24 25v57l24 24h47v-55h-31" fill="none" stroke="#59FF73" stroke-width="25" stroke-linejoin="bevel" stroke-linecap="square"/>
-<path d="M43 207h171" stroke="#F5F5F5" stroke-width="7"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="GabGym">
+ <defs><linearGradient id="volt" x2=".35" y2="1"><stop stop-color="#a4ff73"/><stop offset="1" stop-color="#39f577"/></linearGradient></defs>
+ <rect width="128" height="128" rx="34" fill="url(#volt)"/>
+ <g transform="translate(14 0) skewX(-12)" fill="#09160f">
+  <path d="M101 29H56Q28 29 28 57V72Q28 99 55 99H88Q100 99 100 87V58H63L52 73H80V82H56Q47 82 47 72V56Q47 46 57 46H90Z"/>
+  <path d="M12 58H23V73H12ZM105 58H116V73H105Z"/>
+ </g>
 </svg>

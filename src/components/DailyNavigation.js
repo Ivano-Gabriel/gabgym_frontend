@@ -1,7 +1,7 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {NavLink,Link,useLocation} from 'react-router-dom';
-import {FiHome,FiActivity,FiCoffee,FiUser,FiShield,FiX,FiTarget,
+import {FiHelpCircle,FiEdit3,FiHome,FiActivity,FiCoffee,FiUser,FiShield,FiX,FiTarget,
   FiHeart,FiBarChart2,FiChevronRight,FiBookOpen,FiUsers,FiSettings} from 'react-icons/fi';
 import {isSuperAdmin} from '../utils/auth';
 import {useExperience} from '../context/ExperienceContext';
@@ -9,7 +9,7 @@ import {experienceNavigation} from '../utils/experienceNavigation';
 import './DailyNavigation.css';
 
 const icons={
- today:FiHome,food:FiCoffee,workout:FiActivity,weight:FiBarChart2,
+ help:FiHelpCircle,measure:FiEdit3,today:FiHome,food:FiCoffee,workout:FiActivity,weight:FiBarChart2,
  coach:FiUsers,profile:FiUser,cardio:FiHeart,goals:FiTarget,
  library:FiBookOpen,history:FiBarChart2,records:FiActivity,experience:FiSettings
 };
@@ -46,10 +46,17 @@ export default function DailyNavigation() {
     {key:'today',label:'Hoje',to:'/'},{key:'food',label:'Comer',to:'/alimentacao'},
     {key:'workout',label:'Treino',to:'/treino'},{key:'profile',label:'Admin',to:'/admin'}
   ]:model.primary;
-  const menu=admin?[...model.menu]:model.menu;
+  const menu=admin?model.menu:[
+    ...(settings.workout?[{key:'cardio',to:'/cardio/select'}]:[]),
+    ...(settings.weight?[{key:'measure',title:t('profilePage.editMeasures'),summary:t('profilePage.editDetail'),to:'/profile-form'}]:[]),
+    ...model.menu.filter(x=>['coach','records','library'].includes(x.key)&&!primary.some(item=>item.to===x.to)),
+    ...(settings.mode==='normal'?[{key:'goals',to:'/minhas-metas'},{key:'records',to:'/registros'}]:[]),
+    ...(settings.mode==='simple'?[{key:'records',to:'/registros'}]:[]),
+    {key:'help',to:'/me-ajude',summary:t('nav.helpDetail',{defaultValue:'GabGym'})}
+  ];
   return <>
-    <nav className="gg-daily-navigation" aria-label={t('nav.main')}>
-      {primary.slice(0,2).map(({key,label,to})=>{
+    <nav className="gg-daily-navigation" style={{gridTemplateColumns:'repeat('+(primary.length+1)+',minmax(0,1fr))'}} aria-label={t('nav.main')}>
+      {primary.slice(0,Math.ceil(primary.length/2)).map(({key,label,to})=>{
         const Icon=admin&&key==='profile'?FiShield:(icons[key]||FiHome);
         return <NavLink key={key} to={to} end={to==='/'} className={({isActive})=>'gg-daily-navitem'+(isActive?' active':'')}>
           <Icon aria-hidden="true"/><span>{t('nav.'+(admin&&key==='profile'?'admin':key),{defaultValue:label})}</span>
@@ -58,9 +65,9 @@ export default function DailyNavigation() {
       <button ref={triggerRef} type="button" className={'gg-hub-trigger'+(open?' active':'')}
         aria-label={open?t('nav.collapseHub'):t('nav.openHub')} aria-expanded={open} aria-controls="gg-hub-sheet"
         onClick={()=>setOpen(value=>!value)}>
-        <span className="gg-hub-glyph" aria-hidden="true"><img src="/gg-mark.svg" alt=""/></span><span>{t('nav.hub')}</span>
+        <span className="gg-hub-glyph" aria-hidden="true"><img src="/volt.svg" alt=""/></span><span>{t('nav.hub')}</span>
       </button>
-      {primary.slice(2).map(({key,label,to})=>{
+      {primary.slice(Math.ceil(primary.length/2)).map(({key,label,to})=>{
         const Icon=admin&&key==='profile'?FiShield:(icons[key]||FiUser);
         return <NavLink key={key} to={to} className={({isActive})=>'gg-daily-navitem'+(isActive?' active':'')}>
           <Icon aria-hidden="true"/><span>{t('nav.'+(admin&&key==='profile'?'admin':key),{defaultValue:label})}</span>
@@ -77,7 +84,7 @@ export default function DailyNavigation() {
           if(dragStart.current!==null&&y!=null&&y-dragStart.current>65)setOpen(false);
           dragStart.current=null;}}/>
       <div className="gg-hub-sheet-head">
-        <div><span>GABGYM / {t('nav.quick')}</span><h2>{t('nav.hubTitle')}<span>.</span></h2></div>
+        <div><h2>{t('nav.hubTitle')}<span>.</span></h2></div>
         <button ref={closeRef} tabIndex={open?0:-1} type="button" aria-label={t('nav.closeHub')}
           onClick={()=>setOpen(false)}><FiX/></button>
       </div>
@@ -86,14 +93,14 @@ export default function DailyNavigation() {
           const Icon=icons[key]||FiTarget;
           return <Link key={key} to={to} tabIndex={open?0:-1}
             onClick={()=>setOpen(false)} style={{'--gg-card-index':index}}
-            className={'gg-hub-link'+(key==='coach'?' gg-hub-link--personal':'')}>
+            className="gg-hub-link">
             <Icon aria-hidden="true"/>
             <span><strong>{t('nav.'+key,{defaultValue:title})}</strong><small>{t('nav.summary_'+key,{defaultValue:summary})}</small></span>
             <FiChevronRight aria-hidden="true"/>
           </Link>;
         })}
       </div>
-      <p className="gg-hub-caption">{t('nav.dayByDay')}</p>
+
     </section>
   </>;
 }

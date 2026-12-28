@@ -4,7 +4,6 @@ import { Link } from 'react-router-dom';
 import { FiActivity, FiArrowRight, FiBookOpen, FiClock, FiCompass, FiMapPin, FiTrendingUp, FiZap, FiTarget } from 'react-icons/fi';
 import { getCurrentUser, getDiaryLogs, addDiaryLog } from '../services/apiService';
 import { dayKey, calorieProgress } from '../utils/nutrition';
-import PremiumPhoto from '../components/PremiumPhoto';
 import WorkoutPlanner from '../components/WorkoutPlanner';
 import {useExperience} from '../context/ExperienceContext';
 import {useTranslation} from 'react-i18next';
@@ -116,54 +115,20 @@ export default function TrainingTodayPage(){
     <main className="gg-movement">
       <div className="gg-movement-inner">
         <header className="gg-movement-hero gg-photo-hero">
-          <PremiumPhoto scene="strength" decorative priority />
+          <img className="gg-premium-photo" src="/barra.webp" alt=""/>
           <span className="gg-movement-kicker"><FiActivity aria-hidden="true"/> {t('training.kicker')}</span>
           <h1>{simple?t('training.title'):<>{t('training.title')} <em>+</em> CARDIO</>}<span>.</span></h1>
           <p>{t('training.subtitle')}</p>
         </header>
-        {user?.id&&<MuscleAtlas key={user.id} userId={user.id} simple={simple}/>}
-        {!simple&&<section className="gg-movement-day" aria-labelledby="gg-movement-today">
-          <div className="gg-movement-day-title">
-            <div><span>{t('training.progress')}</span><h2 id="gg-movement-today">{t('journal.today')}.</h2></div>
-            <Link to="/historico">{t('journal.viewHistory')} <FiArrowRight aria-hidden="true"/></Link>
-          </div>
-          {loading?<p className="gg-movement-message" role="status">{t('training.loading')}</p>:error?
-            <p className="gg-movement-message gg-movement-error" role="alert">{t(error)}</p>:
-            <>
-              <div className="gg-movement-stats">
-                <div><FiZap aria-hidden="true"/><span>{t('training.energy')}</span><strong>{format(today.calories)} <small>kcal</small></strong></div>
-                <div><FiClock aria-hidden="true"/><span>{t('training.logged')}</span><strong>{workoutsDone} <small>{t('training.unit')}</small></strong></div>
-                <div><FiMapPin aria-hidden="true"/><span>{t('training.distance')}</span><strong>{today.distanceKm?format(today.distanceKm):"—"} <small>km</small></strong></div>
-              </div>
-              {today.entries.length ?
-                <div className="gg-movement-last">
-                  <FiTrendingUp aria-hidden="true"/>
-                  <span>{t('training.entries',{count:today.entries.length})}</span>
-                </div>:
-                <p className="gg-movement-empty">{t('training.empty')}</p>}
-            </>
-          }
-          {!loading&&!error&&<div className="gg-movement-meters">
-            <div><div className="gg-movement-meter-head"><strong>{t('training.dayWorkout')}</strong><span>{workoutsDone+' / '+sessionTarget+' '+t('training.records')}</span></div>
-              <div className="gg-movement-meter" role="progressbar" aria-label={t('training.done')} aria-valuenow={Math.min(workoutsDone,sessionTarget)} aria-valuemin="0" aria-valuemax={sessionTarget}>
-                <span style={{width:sessionProgress.percent+'%'}} /></div><label className="gg-movement-goal-label">{t('training.sessionGoal')}<input type="number" min="1" max="20" placeholder="1" value={sessionGoal} inputMode="numeric" onChange={e=>saveSessionGoal(e.target.value)}/></label></div>
-            <div><div className="gg-movement-meter-head"><strong>{t('training.energy')}</strong><span>{validBurnGoal?format(today.calories)+' / '+format(validBurnGoal)+' kcal':t('training.noReference')}</span></div>
-              {burnProgress&&<div className="gg-movement-meter" role="progressbar" aria-label={t('training.energyProgress')} aria-valuenow={Math.min(today.calories,validBurnGoal)} aria-valuemin="0" aria-valuemax={validBurnGoal}>
-                <span style={{width:burnProgress.percent+'%'}}/></div>}
-              <label className="gg-movement-goal-label">{t('training.reference')}
-                <input type="number" min="30" max="3000" placeholder={t('training.referencePlaceholder')}
-                  value={burnGoal} onChange={e=>saveGoal(e.target.value)} inputMode="numeric"/>
-              </label></div>
-          </div>}
-          <p className="gg-movement-note">{t('training.note')}</p>
-        </section>}
+        {simple&&user?.id&&<MuscleAtlas key={user.id} userId={user.id} simple/>}
+        {!simple&&user?.id&&<a className="volt-atlas-link" href="#atlas">{t('training.muscleMap')} ↓</a>}
         {simple&&(loading?<p role="status">{t('training.loading')}</p>:error?<p role="alert">{t(error)}</p>:<p className="gg-simple-module-summary">{t('training.simpleCount',{count:workoutsDone})}</p>)}
         <section className="gg-movement-actions" aria-labelledby="gg-movement-start">
           <div className="gg-movement-section-heading"><span>{t('training.action')}</span><h2 id="gg-movement-start">{t('training.choose')}</h2></div>
           {!simple&&<div className="gg-movement-planner-entry">
             <button type="button" className="gg-movement-primary gg-movement-workout-toggle"
               aria-expanded={showPlanner} disabled={loading||!user||busy} aria-label={t('training.plannerOpen')}
-              onClick={()=>setShowPlanner(value=>!value)}>
+              onClick={()=>{setShowWorkout(false);setShowPlanner(value=>!value);}}>
               <span className="gg-movement-action-icon"><FiActivity aria-hidden="true"/></span>
               <span><strong>{t('training.planner')}</strong><small>{t('training.plannerDetail')}</small></span>
               <FiArrowRight aria-hidden="true"/>
@@ -174,7 +139,7 @@ export default function TrainingTodayPage(){
             }}/>}
           </div>}
           <button type="button" className="gg-movement-primary gg-movement-workout-toggle" aria-expanded={showWorkout} disabled={loading||!user||busy}
-            onClick={()=>setShowWorkout(!showWorkout)} aria-label={t('training.log')}>
+            onClick={()=>{setShowPlanner(false);setShowWorkout(!showWorkout);}} aria-label={t('training.log')}>
             <span className="gg-movement-action-icon"><FiActivity aria-hidden="true"/></span>
             <span><strong>{t('training.logTitle')}</strong><small>{simple?t('training.simpleHint'):t('training.fullHint')}</small></span>
             <FiArrowRight aria-hidden="true"/>
@@ -212,6 +177,42 @@ export default function TrainingTodayPage(){
             <FiBookOpen aria-hidden="true"/><span><strong>{t('training.libraryTitle')}</strong><small>{t('training.libraryHint')}</small></span><FiArrowRight aria-hidden="true"/>
           </Link></>}
         </section>
+        {!simple&&user?.id&&<div id="atlas"><MuscleAtlas key={user.id} userId={user.id} simple={false}/></div>}
+        {!simple&&<section className="gg-movement-day" aria-labelledby="gg-movement-today">
+          <div className="gg-movement-day-title">
+            <div><span>{t('training.progress')}</span><h2 id="gg-movement-today">{t('journal.today')}.</h2></div>
+            <Link to="/historico">{t('journal.viewHistory')} <FiArrowRight aria-hidden="true"/></Link>
+          </div>
+          {loading?<p className="gg-movement-message" role="status">{t('training.loading')}</p>:error?
+            <p className="gg-movement-message gg-movement-error" role="alert">{t(error)}</p>:
+            <>
+              <div className="gg-movement-stats">
+                <div><FiZap aria-hidden="true"/><span>{t('training.energy')}</span><strong>{format(today.calories)} <small>kcal</small></strong></div>
+                <div><FiClock aria-hidden="true"/><span>{t('training.logged')}</span><strong>{workoutsDone} <small>{t('training.unit')}</small></strong></div>
+                <div><FiMapPin aria-hidden="true"/><span>{t('training.distance')}</span><strong>{today.distanceKm?format(today.distanceKm):"—"} <small>km</small></strong></div>
+              </div>
+              {today.entries.length ?
+                <div className="gg-movement-last">
+                  <FiTrendingUp aria-hidden="true"/>
+                  <span>{t('training.entries',{count:today.entries.length})}</span>
+                </div>:
+                <p className="gg-movement-empty">{t('training.empty')}</p>}
+            </>
+          }
+          {!loading&&!error&&<div className="gg-movement-meters">
+            <div><div className="gg-movement-meter-head"><strong>{t('training.dayWorkout')}</strong><span>{workoutsDone+' / '+sessionTarget+' '+t('training.records')}</span></div>
+              <div className="gg-movement-meter" role="progressbar" aria-label={t('training.done')} aria-valuenow={Math.min(workoutsDone,sessionTarget)} aria-valuemin="0" aria-valuemax={sessionTarget}>
+                <span style={{width:sessionProgress.percent+'%'}} /></div><label className="gg-movement-goal-label">{t('training.sessionGoal')}<input type="number" min="1" max="20" placeholder="1" value={sessionGoal} inputMode="numeric" onChange={e=>saveSessionGoal(e.target.value)}/></label></div>
+            <div><div className="gg-movement-meter-head"><strong>{t('training.energy')}</strong><span>{validBurnGoal?format(today.calories)+' / '+format(validBurnGoal)+' kcal':t('training.noReference')}</span></div>
+              {burnProgress&&<div className="gg-movement-meter" role="progressbar" aria-label={t('training.energyProgress')} aria-valuenow={Math.min(today.calories,validBurnGoal)} aria-valuemin="0" aria-valuemax={validBurnGoal}>
+                <span style={{width:burnProgress.percent+'%'}}/></div>}
+              <label className="gg-movement-goal-label">{t('training.reference')}
+                <input type="number" min="30" max="3000" placeholder={t('training.referencePlaceholder')}
+                  value={burnGoal} onChange={e=>saveGoal(e.target.value)} inputMode="numeric"/>
+              </label></div>
+          </div>}
+          <p className="gg-movement-note">{t('training.note')}</p>
+        </section>}
         <div className="gg-movement-bottom"><FiCompass aria-hidden="true"/> {t('nav.consistency')}</div>
       </div>
     </main>

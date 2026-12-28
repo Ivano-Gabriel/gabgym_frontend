@@ -88,7 +88,7 @@ export default function ExperienceOnboardingPage() {
   const titles=['sexTitle','goalTitle','experienceTitle','focusTitle','bodyTitle',null,null];
   if(!custom)return <main className="mm-start">
     <Mamaco entry/><section>
-      <header><img src="/gg-mark.svg" alt="GabGym" width="42"/><Sound/><button disabled={saving} onClick={exit}>{t('profilePage.logout')}</button></header>
+      <header><img src="/volt.svg" alt="GabGym" width="42"/><Sound/><button disabled={saving} onClick={exit}>{t('profilePage.logout')}</button></header>
       <div className="mm-cover"><small>GABGYM  /  BOAS-VINDAS</small>
         <h1>Qual é o<br/>seu <em>ritmo?</em></h1>
       </div>
@@ -105,7 +105,7 @@ export default function ExperienceOnboardingPage() {
   </main>;
   return <main className="gg-experience gg-wizard">
     <div className="gg-wizard-wrap">
-      <header className="gg-wizard-top"><img src="/gg-mark.svg" alt="GABGYM"/><span>{t('wizard.step',{current:step+1,total})}</span><Sound/><button type="button" disabled={saving||(edit&&step===0)} onClick={()=>{setError('');if(step===0)setCustom(false);else setStep(n=>n-1);}}>{t('wizard.backStep')}</button></header>
+      <header className="gg-wizard-top"><img src="/volt.svg" alt="GABGYM"/><span>{t('wizard.step',{current:step+1,total})}</span><Sound/><button type="button" disabled={saving||(edit&&step===0)} onClick={()=>{setError('');if(step===0)setCustom(false);else setStep(n=>n-1);}}>{t('wizard.backStep')}</button></header>
       <div className="gg-wizard-progress" role="progressbar" aria-label={t('wizard.step',{current:step+1,total})} aria-valuemin={1} aria-valuemax={total} aria-valuenow={step+1}>{Array.from({length:total},(_,i)=><span key={i} className={i<=step?'done':''}/>)}</div>
       {!experience.ready?<p role="status">{t('experience.loading')}</p>:<form className="gg-wizard-form" onSubmit={event=>{event.preventDefault();if(step<total-1)goNext();else save(event);}}>
         <div className="gg-wizard-content" key={step}>

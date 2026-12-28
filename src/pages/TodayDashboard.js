@@ -61,7 +61,7 @@ export default function TodayDashboard({settings={food:true,workout:true,weight:
   const waterProgress = waterGoal ? calorieProgress(totals.water, waterGoal) : null;
   const kcalProgress = foodGoal ? calorieProgress(totals.calories, foodGoal) : null;
   const dateLabel = new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
-  const activeGoals = goals.filter(g => g.status === 'ATIVA').slice(0,3);
+  const activeGoals = goals.filter(g => g.status === 'ATIVA').slice(0,settings.mode==='complete'?undefined:3);
   const recentFoods = recentFoodsToday(logs,2);
   const reload = () => {
     setQuickMessage('');
@@ -86,6 +86,49 @@ export default function TodayDashboard({settings={food:true,workout:true,weight:
     } finally { quickLock.current=false;setQuickBusy(false); }
   };
 
+  const visibleLogs=logs.filter(({type})=>
+    (settings.food&&['food','water'].includes(type))||
+    (settings.workout&&['exercise','cardio','workout'].includes(type))||
+    (settings.weight&&type==='weight'));
+  if(settings.mode==='complete')return <main className="volt-day">
+    <header className="volt-cover">
+      <img src={settings.workout?'/goals.webp':settings.food?'/food.webp':'/gym.webp'} alt=""/>
+      <span>{dateLabel}</span>
+      <h1>{t('today.title')}<em>.</em></h1>
+      <Link to={settings.workout?'/treino':settings.food?'/alimentacao':settings.weight?'/profile-form':'/meu-personal'}>
+        {t(settings.workout?'today.startWorkout':settings.food?'today.addMeal':settings.weight?'profilePage.editMeasures':'nav.coach')} <FiArrowRight/>
+      </Link>
+    </header>
+    {loading?<p role="status">{t('today.sync')}</p>:error?<div role="alert">{t(error)} <button onClick={reload}>{t('journal.retry')}</button></div>:<>
+      {locale==='pt-BR'&&<Mamaco settings={settings} logs={logs} totals={totals} goal={foodGoal}/>}
+      {settings.food&&<>
+        <div className="volt-meters">
+          {[[t('journal.food'),totals.calories,foodGoal,kcalProgress,'kcal','food'],[t('journal.water'),totals.water,waterGoal,waterProgress,'ml','water']].map(([name,value,target,progress,unit,image])=>
+            <Link key={unit} to="/alimentacao">
+              <img src={'/'+image+'.webp'} alt=""/>
+              <span>{name} <FiArrowRight/></span>
+              <strong>{n(value)} <small>{unit}</small></strong>
+              {progress&&<><progress value={Math.min(100,progress.percent)} max="100" aria-label={name}/><small>{n(target)} {unit} · {Math.min(100,Math.round(progress.percent))}%</small></>}
+            </Link>)}
+        </div>
+        <div className="volt-actions">
+          {settings.workout&&<Link to="/alimentacao"><FiCoffee/>{t('today.addMeal')}</Link>}
+          {[250,500].map(volume=><button key={volume} disabled={quickBusy} onClick={()=>registerWater(volume)} aria-label={t('today.addWater',{volume})}><FiDroplet/>+{volume} ml</button>)}
+        </div>
+        {quickMessage&&<p role="status">{t(quickMessage.key,{volume:quickMessage.volume})}</p>}
+      </>}
+      <details className="volt-details">
+        <summary>{t('today.dailyRecords')} <b>{visibleLogs.length}</b></summary>
+        {visibleLogs.slice(-5).reverse().map((item,index)=><p key={item.id||index}>{item.name||(item.type==='water'?t('journal.water'):item.type==='food'?t('journal.food'):item.type==='weight'?t('profilePage.weight'):t('nav.workout'))} {item.volume?item.volume+' ml':item.calories?item.calories+' kcal':''}</p>)}
+        <Link to="/registros">{t('nav.records')} →</Link>
+      </details>
+      {settings.weight&&<details className="volt-details"><summary>{t('nav.goals')} <b>{activeGoals.length}</b></summary>
+        {activeGoals.map(goal=><p key={goal.id}>{goal.titulo}</p>)}
+        <Link to="/minhas-metas">{t('profilePage.myGoals')} →</Link>
+      </details>}
+      {settings.coach&&(settings.food||settings.workout||settings.weight)&&<Link className="volt-coach" to="/meu-personal">{t('nav.coach')} <FiArrowRight/></Link>}
+    </>}
+  </main>;
   return (
     <div className="gg-today gg-today-premium">
       <div className="gg-today-inner">

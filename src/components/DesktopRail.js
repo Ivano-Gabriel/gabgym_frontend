@@ -22,7 +22,7 @@ export default function DesktopRail() {
   if(!shown.some(x=>x.to==='/perfil'))shown.push({key:'profile',to:'/perfil',label:'Perfil'});
   return <aside className="gg-desktop-rail is-expanded" aria-label={t('nav.sidebar')}>
     <div className="gg-desktop-rail-brand">
-      <img src="/gg-mark.svg" alt="" aria-hidden="true"/>
+      <img src="/volt.svg" alt="" aria-hidden="true"/>
       <strong>GABGYM</strong>
     </div>
     <nav id="gg-desktop-rail-links" aria-label={t('nav.shortcuts')}

@@ -165,3 +165,22 @@ test('normal dashboard with coach only renders coach action, not disabled meal o
  expect(screen.queryByRole('link',{name:/abrir meu treino/i})).not.toBeInTheDocument();
  expect(screen.queryByRole('button',{name:/registrar 250 mililitros/i})).not.toBeInTheDocument();
 });
+
+test('avançado concentra as ações e abre o diário sob demanda',async()=>{
+ render(<TodayDashboard settings={{mode:'complete',food:true,workout:true,weight:true,coach:false}}/>);
+ expect(await screen.findByRole('button',{name:/250 mililitros/i})).toBeInTheDocument();
+ expect(document.querySelectorAll('a[href="/treino"]')).toHaveLength(1);
+ expect(document.querySelector('a[href="/configuracoes"]')).toBeNull();
+ const summary=screen.getByText('Registros do dia');
+ expect(summary.closest('details').open).toBe(false);
+ fireEvent.click(summary);
+ expect(summary.closest('details').open).toBe(true);
+ expect(document.querySelector('a[href="/meu-personal"]')).toBeNull();
+});
+
+test('registros do avançado respeitam os módulos ocultos',async()=>{
+ render(<TodayDashboard settings={{mode:'complete',food:false,workout:true,weight:false,coach:false}}/>);
+ const summary=await screen.findByText('Registros do dia');
+ expect(summary).toHaveTextContent('0');
+ expect(document.querySelector('.volt-meters')).toBeNull();
+});

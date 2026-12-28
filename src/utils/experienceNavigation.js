@@ -9,7 +9,7 @@ const sections=[
 export function experienceNavigation(input) {
   const state=normalizeExperience(input);
   const available=sections.filter(section=>state[section.key]);
-  const primary=[{key:'today',to:'/',label:'Hoje'},...available.slice(0,2).map(x=>({
+  const primary=[{key:'today',to:'/',label:'Hoje'},...available.filter(x=>x.key!=='weight'&&x.key!=='coach').slice(0,2).map(x=>({
     key:x.key,to:x.to,label:x.label
   }))];
   const profile={key:'profile',to:'/perfil',label:'Perfil'};

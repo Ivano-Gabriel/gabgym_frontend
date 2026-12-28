@@ -175,6 +175,7 @@
     "summary_goals": "Your goals",
     "summary_library": "Learn and practice",
     "summary_history": "Review your progress",
+    "helpDetail": "Help and guidance",
     "summary_records": "Your full journal",
     "summary_experience": "Change modules and mode"
   },
@@ -226,6 +227,7 @@
     "local": "Saved only in this browser.",
     "back": "BACK",
     "note": "Hiding a module never deletes its data.",
+    "sound": "App sounds",
     "headerButton": "Settings"
   },
   "auth": {
@@ -401,6 +403,7 @@
     "tracking": "01 / TRACKING",
     "measures": "YOUR MEASUREMENTS.",
     "update": "Update {{name}}",
+    "extraMeasures": "Waist, chest, thigh and biceps",
     "recordMeasures": "LOG NEW WEIGHT AND MEASUREMENTS",
     "weightProgress": "Weight progress",
     "weightGoal": "WEIGHT GOAL",
@@ -444,6 +447,7 @@
     "simpleCount": "{{count}} workout(s) logged today.",
     "action": "01 / ACTION",
     "choose": "WHAT SHALL WE DO?",
+    "muscleMap": "Muscle map",
     "plannerOpen": "Open workout plans and sets",
     "planner": "PLANS, SETS AND WEIGHTS",
     "plannerDetail": "Build your routine and log each set",

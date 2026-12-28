@@ -19,7 +19,7 @@ test('identidade Premium mostra fotografia real sem alterar os links de acesso',
   expect(screen.queryByText(/Planeje seus treinos/i)).not.toBeInTheDocument();
   expect(screen.getByRole('link', { name: /criar conta/i })).toHaveAttribute('href', '/signup');
   expect(container.querySelectorAll('img')).toHaveLength(2);
-  expect(container.querySelector('img.gg-auth-brand-symbol')).toHaveAttribute('src', '/gg-mark.svg');
+  expect(container.querySelector('img.gg-auth-brand-symbol')).toHaveAttribute('src', '/volt.svg');
   expect(screen.getByRole('img',{name:/atleta treinando com barra/i})).toHaveAttribute('sizes');
   expect(screen.getByText(/SUSHIL GHIMIRE \/ UNSPLASH/i)).toBeInTheDocument();
   expect(container.querySelector('.gg-auth-visual-circle')).toBeNull();

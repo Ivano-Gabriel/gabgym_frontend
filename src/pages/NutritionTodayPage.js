@@ -7,7 +7,6 @@ import { FiArrowRight, FiDroplet, FiMinus, FiPlus, FiSearch, FiTrash2, FiEdit3, 
 import { getCurrentUser, getFoods, getDiaryLogs, addDiaryLog, deleteDiaryLog } from '../services/apiService';
 import { dayKey, summarizeDay, scaleFood, isValidServingCount, parseReferenceGrams, scaleFoodGrams, calorieProgress, estimateRestingEnergy } from '../utils/nutrition';
 import {suggestDailyGoals,goalOrEstimate} from '../utils/nutritionGoals';
-import PremiumPhoto from '../components/PremiumPhoto';
 import {useExperience} from '../context/ExperienceContext';
 import './NutritionTodayPage.css';
 
@@ -204,7 +203,7 @@ export default function NutritionTodayPage() {
       <div className="gg-daily-wrap">
         <div className="gg-daily-eyebrow"><span className="gg-daily-dot" /> CONSTÂNCIA / TODOS OS DIAS</div>
         <header className="gg-daily-title gg-photo-hero">
-          <PremiumPhoto scene="food" decorative priority />
+          <img className="gg-premium-photo" src="/food.webp" alt=""/>
           <div><h1>ALIMENTAÇÃO<span>.</span></h1><p>Continue de onde parou. O que conta é aparecer todos os dias.</p></div>
           <span className="gg-daily-date">{todayLabel()}</span>
         </header>
@@ -267,34 +266,7 @@ export default function NutritionTodayPage() {
               Number(item.protein) === 0 && Number(item.carbs) === 0 && Number(item.fat) === 0) &&
               <p className="gg-daily-disclaimer">Atenção: existem alimentos manuais sem macronutrientes informados. Os totais de proteínas, carboidratos e gorduras podem estar incompletos.</p>}
 
-            <section className="gg-daily-goal-settings" aria-labelledby="gg-goals-title">
-              <div className="gg-daily-goal-heading">
-                <div>
-                  <span>REFERÊNCIAS DO DIA</span>
-                  <h2 id="gg-goals-title">SEU RITMO, SUA META.</h2>
-                  <p>Seu basal estimado: <strong>{restingEnergy ? restingEnergy.toLocaleString('pt-BR') + ' kcal/dia' : 'preencha seu perfil'}</strong>.
-                    Basal é gasto em repouso, <strong>não é uma meta alimentar</strong>.</p>
-                </div>
-                <button type="button" onClick={() => setEditGoals(!editGoals)} aria-expanded={editGoals} aria-controls="gg-daily-goal-editor">
-                  <FiEdit3 aria-hidden="true" /> AJUSTAR
-                </button>
-              </div>
-              {editGoals && <div className="gg-daily-goal-editor" id="gg-daily-goal-editor">
-                <label>REFERÊNCIA ALIMENTAR (KCAL/DIA)
-                  <input type="number" min="1200" max="7000" inputMode="numeric" value={dailyGoal} placeholder="Opcional"
-                    onChange={event => setDailyGoal(event.target.value)} />
-                </label>
-                <label>REFERÊNCIA DE ÁGUA (ML/DIA)
-                  <input type="number" min="250" max="10000" step="50" inputMode="numeric" value={waterGoal} placeholder="Opcional"
-                    onChange={event => setWaterGoal(event.target.value)} />
-                </label>
-                {[['protein','PROTEÍNA'],['carbs','CARBOIDRATO'],['fat','GORDURA']].map(([key,label])=><label key={key}>META DE {label} (G/DIA)
-                  <input type="number" min="1" max="1000" value={macroGoals[key]} placeholder={profileEstimate?String(profileEstimate[key]):'Opcional'} onChange={e=>setMacroGoals(v=>({...v,[key]:e.target.value}))}/>
-                </label>)}
-                <p>Estimativas pelo perfil ou referências manuais. Valores não substituem orientação individualizada. Salvas neste dispositivo.</p>
-                <button className="gg-daily-cta" type="button" onClick={saveGoals}>SALVAR REFERÊNCIAS <FiArrowRight aria-hidden="true" /></button>
-              </div>}
-            </section>
+
 
             </>}
             <section className="gg-daily-section" ref={foodSectionRef} aria-labelledby="gg-foods-heading">
@@ -414,7 +386,7 @@ export default function NutritionTodayPage() {
                 <div><span>02 / HIDRATAÇÃO</span><h2 id="gg-water-heading">ÁGUA, TODO DIA.</h2></div>
               </div>
               <div className="gg-daily-water gg-photo-surface">
-                <PremiumPhoto scene="water" decorative />
+                <img className="gg-premium-photo" src="/water.webp" alt=""/>
                 <div><FiDroplet /><strong>{totals.water.toLocaleString('pt-BR')} ml</strong><span>registrados hoje</span>
                   {hydrationProgress && <div className="gg-daily-water-meter">
                     <div className="gg-daily-water-meter-track" role="progressbar" aria-label="Água em relação à referência" aria-valuenow={Math.min(totals.water, hydrationTarget)} aria-valuemin="0" aria-valuemax={hydrationTarget}>
@@ -430,6 +402,34 @@ export default function NutritionTodayPage() {
               </div>
             </section>}
 
+            {!simple&&<section className="gg-daily-goal-settings" aria-labelledby="gg-goals-title">
+              <div className="gg-daily-goal-heading">
+                <div>
+                  <span>REFERÊNCIAS DO DIA</span>
+                  <h2 id="gg-goals-title">SEU RITMO, SUA META.</h2>
+                  <p>Seu basal estimado: <strong>{restingEnergy ? restingEnergy.toLocaleString('pt-BR') + ' kcal/dia' : 'preencha seu perfil'}</strong>.
+                    Basal é gasto em repouso, <strong>não é uma meta alimentar</strong>.</p>
+                </div>
+                <button type="button" onClick={() => setEditGoals(!editGoals)} aria-expanded={editGoals} aria-controls="gg-daily-goal-editor">
+                  <FiEdit3 aria-hidden="true" /> AJUSTAR
+                </button>
+              </div>
+              {editGoals && <div className="gg-daily-goal-editor" id="gg-daily-goal-editor">
+                <label>REFERÊNCIA ALIMENTAR (KCAL/DIA)
+                  <input type="number" min="1200" max="7000" inputMode="numeric" value={dailyGoal} placeholder="Opcional"
+                    onChange={event => setDailyGoal(event.target.value)} />
+                </label>
+                <label>REFERÊNCIA DE ÁGUA (ML/DIA)
+                  <input type="number" min="250" max="10000" step="50" inputMode="numeric" value={waterGoal} placeholder="Opcional"
+                    onChange={event => setWaterGoal(event.target.value)} />
+                </label>
+                {[['protein','PROTEÍNA'],['carbs','CARBOIDRATO'],['fat','GORDURA']].map(([key,label])=><label key={key}>META DE {label} (G/DIA)
+                  <input type="number" min="1" max="1000" value={macroGoals[key]} placeholder={profileEstimate?String(profileEstimate[key]):'Opcional'} onChange={e=>setMacroGoals(v=>({...v,[key]:e.target.value}))}/>
+                </label>)}
+                <p>Estimativas pelo perfil ou referências manuais. Valores não substituem orientação individualizada. Salvas neste dispositivo.</p>
+                <button className="gg-daily-cta" type="button" onClick={saveGoals}>SALVAR REFERÊNCIAS <FiArrowRight aria-hidden="true" /></button>
+              </div>}
+            </section>}
             <section className="gg-daily-section gg-daily-history" aria-labelledby="gg-history-heading">
               <div className="gg-daily-heading">
                 <div><span>03 / SEUS REGISTROS</span><h2 id="gg-history-heading">O QUE VOCÊ FEZ HOJE.</h2></div>

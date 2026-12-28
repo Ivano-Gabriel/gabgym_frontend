@@ -140,7 +140,7 @@ function AppContent() {
   };
 
   const gate=experienceGate({student,ready,accountId,completed:settings.completed,path:location.pathname});
-  if(gate==='loading'||gate==='unavailable')return <div className="App gg-required-experience"><main className="gg-experience-wait"><img src="/gg-mark.svg" alt="GABGYM"/><h1>{t('experience.loading')}</h1>{gate==='unavailable'&&<><p role="alert">{error||t('experience.error')}</p><button type="button" onClick={refresh}>{t('journal.retry')}</button></>}<button type="button" onClick={async()=>{try{await logoutUser();}catch{}navigate('/login',{replace:true});}}>{t('profilePage.logout')}</button></main></div>;
+  if(gate==='loading'||gate==='unavailable')return <div className="App gg-required-experience"><main className="gg-experience-wait"><img src="/volt.svg" alt="GABGYM"/><h1>{t('experience.loading')}</h1>{gate==='unavailable'&&<><p role="alert">{error||t('experience.error')}</p><button type="button" onClick={refresh}>{t('journal.retry')}</button></>}<button type="button" onClick={async()=>{try{await logoutUser();}catch{}navigate('/login',{replace:true});}}>{t('profilePage.logout')}</button></main></div>;
   if(gate==='redirect')return <Navigate to="/experiencia" replace/>;
   if(gate==='onboarding')return <div className="App gg-required-experience" data-gg-mode={settings.mode}><ExperienceOnboardingPage/></div>;
   if(student&&!experienceRouteAllowed(location.pathname,settings))return <Navigate to="/" replace/>;
@@ -150,18 +150,18 @@ function AppContent() {
       {!isAuthPage && <header className="gg-header">
         <div className="gg-logo-container">
           <Link to="/" className="gg-logo-link" onClick={handleLogoClick}>
-            <img className="gg-header-monogram" src="/gg-mark.svg" alt="" aria-hidden="true"/>
+            <img className="gg-header-monogram" src="/volt.svg" alt="" aria-hidden="true"/>
             <span className="gg-logo-text">GABGYM</span>
           </Link>
         </div>
-        <div className="gg-header-right">{student&&<Link to="/configuracoes" className="gg-header-settings" aria-label={t('settings.headerButton')} onClick={closeAllMenus}><FiSettings aria-hidden="true"/><span>{t('settings.headerButton')}</span></Link>}
+        <div className="gg-header-right">{student&&location.pathname!=='/configuracoes'&&<Link to="/configuracoes" className="gg-header-settings" aria-label={t('settings.headerButton')} onClick={closeAllMenus}><FiSettings aria-hidden="true"/><span>{t('settings.headerButton')}</span></Link>}
           {(!student)&&<Link
             to={isLoggedIn() ? (isPersonal()?'/painel-personal':(isSuperAdmin() ? '/admin' : '/perfil')) : '/login'}
             className="gg-header-cta"
           >
             {isLoggedIn() ? t('header.meu_perfil') : t('header.criar_perfil')} <FiArrowRight />
           </Link>}
-          {isLoggedIn()&&!simple&&!isPersonal() && <button type="button" className={"gg-hamburger"+(isMobileMenuOpen?" is-open":"")} onClick={toggleMobileMenu} aria-label={isMobileMenuOpen?t('nav.closeMenu'):t('nav.openMenu')} aria-expanded={isMobileMenuOpen}>
+          {isSuperAdmin()&&isLoggedIn()&&!isPersonal() && <button type="button" className={"gg-hamburger"+(isMobileMenuOpen?" is-open":"")} onClick={toggleMobileMenu} aria-label={isMobileMenuOpen?t('nav.closeMenu'):t('nav.openMenu')} aria-expanded={isMobileMenuOpen}>
             {isMobileMenuOpen?<FiX className="gg-menu-symbol" aria-hidden="true"/>:<FiMenu className="gg-menu-symbol" aria-hidden="true"/>}
           </button>}
         </div>
@@ -215,7 +215,7 @@ function AppContent() {
       </main>
       
       {!isAuthPage && isLoggedIn() && !isPersonal() && <DailyNavigation />}
-      {isLoggedIn()&&!simple&&!isPersonal() && <MobileMenu isOpen={isMobileMenuOpen} onClose={toggleMobileMenu} onTutorialClick={toggleTutorialModal} />}
+      {isSuperAdmin()&&isLoggedIn()&&!isPersonal() && <MobileMenu isOpen={isMobileMenuOpen} onClose={toggleMobileMenu} onTutorialClick={toggleTutorialModal} />}
       {showTutorialModal && ( <TutorialModal onClose={toggleTutorialModal} /> )}
     </div>
   );

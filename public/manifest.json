@@ -3,10 +3,11 @@
   "name": "GABGYM — Constância todo dia",
   "description": "Treino, alimentação e evolução. Um dia de cada vez.",
   "icons": [
-    { "src": "gg-mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    { "src": "logo192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "logo512.png", "sizes": "512x512", "type": "image/png" }
   ],
   "start_url": "/",
   "display": "standalone",
-  "theme_color": "#111719",
+  "theme_color": "#0c100f",
   "background_color": "#0e1113"
 }

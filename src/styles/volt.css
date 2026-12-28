@@ -1,0 +1,125 @@
+/* Aluno • visual e navegação */
+.App:has(.volt-day,.gg-profile,.gg-settings){background:#0c100f}
+.App .gg-header .gg-header-monogram,.gg-auth-premium .gg-auth-brand-symbol{border:0!important;box-shadow:none!important;padding:0}
+.App .gg-daily-navigation{background:#111714ef;border-color:#334038;box-shadow:0 -10px 40px #0004}
+.App .gg-daily-navigation .gg-hub-trigger .gg-hub-glyph{width:52px;height:52px;border:4px solid #101612;border-radius:18px;padding:0;box-shadow:0 3px 16px #51ff762f}
+.App .gg-hub-trigger .gg-hub-glyph img{border-radius:13px}
+.App .gg-daily-navigation .gg-daily-navitem.active{background:#59ff7312;color:var(--mm-lime)}
+.App .gg-hub-overlay{background:#030b0799;backdrop-filter:blur(9px)}
+.App .gg-hub-sheet{background:linear-gradient(155deg,#1a2821,#101412 55%);border-color:#34473a;padding:10px 16px calc(104px + env(safe-area-inset-bottom));max-height:90dvh;box-sizing:border-box}
+.App .gg-hub-sheet-head{align-items:center;margin-bottom:12px}
+.App .gg-hub-sheet-head h2{font:800 24px/1.2 Manrope,Arial,sans-serif;letter-spacing:-.04em;margin:0}
+.App .gg-hub-sheet-head h2 span{color:var(--mm-lime)}
+.App .gg-hub-sheet .gg-hub-links{grid-template-columns:1fr;gap:0;max-height:none;overflow:visible}
+.App .gg-hub-sheet .gg-hub-links a.gg-hub-link{display:flex;align-items:center;background:transparent!important;border:0;border-top:1px solid #ffffff18;border-radius:0;gap:14px;min-height:64px;padding:10px 4px;box-sizing:border-box;text-align:left}
+.App .gg-hub-sheet .gg-hub-link>span{flex:1}
+.App .gg-hub-sheet .gg-hub-link strong{font:750 15px Manrope,Arial,sans-serif;color:white}
+.App .gg-hub-sheet .gg-hub-link small{display:block;font:500 12px Manrope,Arial,sans-serif;color:#b3c2b9}
+.App .gg-hub-sheet .gg-hub-link svg:first-child{color:var(--mm-lime)!important;background:#59ff7312;padding:10px;box-sizing:content-box;width:19px;height:19px;border-radius:13px}
+.App .gg-hub-sheet .gg-hub-link svg:last-child{position:static;transform:none}
+body:has(.gg-hub-sheet.is-visible){overflow:hidden}
+.volt-day,.volt-details,.volt-sound{font:550 15px/1.45 Manrope,Arial,sans-serif;text-align:left;color:#f4faf6}
+.volt-day{max-width:760px;margin:auto;padding:16px 16px 180px}
+.volt-day *,.mm-cloud *{box-sizing:border-box}
+.volt-day a,.volt-details a{color:inherit;text-decoration:none}
+.volt-cover,.volt-meters>a{isolation:isolate;position:relative;overflow:hidden;border:1px solid #ffffff21;border-radius:24px;box-shadow:0 10px 20px #0002;background:#15221c}
+.volt-cover img,.volt-meters img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover}
+.volt-cover::before,.volt-meters a::before{content:'';position:absolute;z-index:-1;inset:0;background:linear-gradient(65deg,#050c09fa,#080d0b88 45%,transparent)}
+.volt-cover{padding:22px;min-height:clamp(172px,24dvh,254px);display:flex;flex-direction:column;align-items:start;justify-content:end}
+.volt-cover span{font-size:13px;font-weight:700;text-shadow:0 1px 6px #000}
+.volt-cover span:first-letter{text-transform:uppercase}
+.volt-cover h1{font:900 italic clamp(44px,12vw,72px)/1 'Barlow Condensed',Impact,sans-serif;letter-spacing:-.04em;margin:4px 0 18px;color:white}
+.volt-cover em,.volt-details a,.volt-coach svg{color:var(--mm-lime)}
+.volt-day .volt-cover a,.volt-actions>*{min-height:48px;border:0;border-radius:15px;padding:10px 15px;background:var(--mm-lime);color:#07150b;font:800 13px Manrope,Arial,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.volt-cover a svg{font-size:18px}
+.volt-meters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 10px}
+.volt-meters>a{display:grid;padding:15px;gap:6px;border-radius:19px}
+.volt-meters a::before{background:linear-gradient(55deg,#0a0e0dfc,#0a0e0dc9 53%,#0004)}
+.volt-meters span,.volt-day .volt-coach,.volt-details summary,.volt-sound{display:flex;align-items:center;justify-content:space-between}
+.volt-meters span{font-size:13px;font-weight:750}
+.volt-meters strong{font-size:clamp(22px,6.1vw,32px);letter-spacing:-.04em;overflow-wrap:anywhere}
+.volt-meters small{font:600 12px Manrope,Arial,sans-serif;letter-spacing:0}
+.volt-meters progress{width:100%;height:6px;accent-color:var(--mm-lime)}
+.volt-actions{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:20px}
+.volt-actions>*{flex:1 1 auto;background:#19231d;color:white;border:1px solid #34453a;padding:9px;font-size:12px}
+.volt-actions svg{color:var(--mm-lime);font-size:16px}
+.volt-actions a{flex-basis:100%}
+.volt-details,.volt-day .volt-coach{border:1px solid #2e3931;background:#141b17;border-radius:17px;padding:0 16px;margin:10px 0}
+.volt-details summary,.volt-day .volt-coach{min-height:56px;cursor:pointer;font-size:15px;font-weight:700}
+.volt-details summary::-webkit-details-marker{display:none}
+.volt-details summary:after{content:'+';color:var(--mm-lime);font-size:20px;margin-left:14px}
+.volt-details[open] summary:after{content:'−'}
+.volt-details summary b{margin-left:auto;color:#bdcfc3}
+.volt-details a{display:inline-block;padding:12px 0 16px}
+.volt-details p{overflow-wrap:anywhere}
+.App .gg-settings,.App .gg-profile{background:#0c100f!important;text-align:left;padding:18px 16px 150px}
+.App .gg-settings .gg-experience-wrap,.App .gg-profile .gg-profile-wrap{max-width:720px;margin:auto}
+.App .gg-settings .gg-experience-hero{background:none;border:none;padding:0;min-height:0;text-align:left}
+.App .gg-settings .gg-experience-hero h1,.App .gg-profile .gg-profile-heading h1{font:800 30px/1.2 Manrope,Arial,sans-serif;letter-spacing:-.04em;margin:0;overflow-wrap:anywhere}
+.App .gg-settings .gg-experience-heading h2,.App .gg-profile .gg-profile-eyebrow,.App .gg-profile .gg-profile-section-name>span,.App .gg-profile .gg27-profile-kicker{display:none}
+.App .gg-settings .gg-experience-heading span,.App .gg-profile .gg-profile-section-name h2{font:750 18px Manrope,sans-serif;color:#f6f8f7;letter-spacing:-.02em;text-transform:none}
+.App .gg-settings .gg-experience-mode,.App .gg-settings .gg-experience-feature,.App .gg-profile .gg-profile-stat-grid a,.App .gg-profile .gg-profile-links a{background:#151d19!important;border:1px solid #304036!important;border-radius:17px;padding:14px;min-height:66px}
+.App .gg-settings label:has(input:checked){background:#182d20!important;border-color:#418b54!important}
+.App .gg-settings input{accent-color:var(--mm-lime)}
+.App .gg-settings .gg-experience-footer button,.App .gg-profile .gg-profile-data-link,.App .gg-profile .gg-profile-avatar label{background:var(--mm-lime)!important;color:#07150b!important;border:0;border-radius:15px}
+.App .gg-profile .gg-profile-heading{border-radius:23px;min-height:142px;padding:20px;gap:16px}
+.App .gg-profile .gg-profile-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.App .gg-profile .gg-profile-stat-grid svg,.App .gg-profile .gg-profile-links svg,.App .gg-profile .gg-profile-heading h1 span{color:var(--mm-lime)!important}
+.App .gg-profile .gg-profile-links:empty{display:none}
+.App .gg-profile .gg-profile-logout{min-height:48px;margin-top:18px}
+.mm-cloud{position:fixed;right:0;bottom:94px;width:min(100vw,430px);overflow:auto;pointer-events:none;scrollbar-width:none}
+.mm-cloud:before{content:'';position:absolute;inset:0;z-index:-1;background:#04100970;backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px);mask-image:radial-gradient(ellipse 78% 72% at 54% 57%,black 48%,transparent 100%);pointer-events:none}
+.mm-cloud .mm-talk{padding:12px 14px 10px}
+.mm-cloud .mm-talk :is(button,a,input,form,.mm-prompts,.mm-answers){pointer-events:auto}
+.mm-cloud header b{font-size:12px;margin:0 auto 0 10px;text-shadow:0 2px 6px black}
+.mm-cloud .mm-answers{margin-top:7px;gap:6px}
+.mm-pair{display:flex;align-items:end;gap:9px;width:100%;text-align:left}
+.mm-pair img{width:24%;max-width:92px;border-radius:0 0 36% 36%;filter:drop-shadow(0 4px 10px #0006)}
+.mm-cloud .mm-answers p{background:#eff8f0;font-size:15px;line-height:1.4;border-radius:18px 18px 18px 4px;padding:12px 15px}
+.mm-cloud .mm-answers a{display:block;padding:9px 0 0;background:none;box-shadow:none;color:#12612b}
+.mm-cloud .mm-answers span{font-size:14px;border-radius:19px 19px 4px 19px;padding:9px 14px}
+.mm-cloud .mm-prompts{flex-wrap:nowrap;justify-content:start;overflow:auto;scrollbar-width:none;gap:6px;margin:10px 0}
+.mm-cloud .mm-prompts button{flex:none;white-space:nowrap}
+.mm-cloud.compact header b,.mm-cloud.compact .mm-answers span{display:none}
+.mm-cloud.compact .mm-pair img{width:16%}
+@media(min-width:700px){.mm-cloud{right:16px}.volt-actions a{flex-basis:auto}.App .gg-profile .gg-profile-stat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.App .gg-header-settings:is(:hover,:focus-visible){border-color:#59ff73}
+.App .gg-profile .gg-profile-heading .gg-profile-avatar{border-color:var(--mm-lime)!important;box-shadow:0 5px 20px #0004}
+.App .gg-profile .gg-profile-data-link{display:flex;width:100%;gap:10px;align-items:center;justify-content:center;padding:14px 10px;margin:10px 0 18px;text-align:center}
+.App .gg-profile .gg-profile-data-link svg{color:#09150d!important}
+.App .gg-profile .gg-profile-section-name h2{margin:0}
+.App .gg-profile .gg-profile-section-name{margin:22px 0 10px}
+.volt-expand{display:block;width:100%;min-height:44px;margin:6px 0;border:none;color:#bed3c5;background:transparent;font-size:14px;cursor:pointer}
+.App .gg-settings .gg-experience-footer{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px;position:sticky;bottom:calc(87px + env(safe-area-inset-bottom));z-index:2;padding:10px;background:#111915f5;border-radius:20px;box-shadow:0 5px 24px #0005}
+.App .gg-settings .gg-experience-footer button{width:auto;flex:1;padding:10px;justify-content:center}
+.App .gg-settings .gg-experience-footer p{flex-basis:100%;color:white;font-size:14px;margin:0}
+.App .gg-settings .gg-experience-footer .gg-settings-back{width:auto;padding:10px 6px}
+.App .gg-settings .gg-experience-form{gap:20px}
+.App .gg-settings .gg-settings-safe{background:none;border:0;padding:0}
+.App .gg-settings .gg-settings-language select{border-radius:15px;background:#162019}
+.App .gg-settings .gg-experience-heading{margin:0 0 10px}
+.App .gg-settings .gg-experience-hero p{margin:6px 0}
+.App .gg-settings .gg-experience-hero+form section:last-of-type .gg-experience-heading{display:none}
+.App .volt-day .volt-coach{margin-right:64px}
+.App .gg-hub-sheet .gg-hub-sheet-head h2 span{color:var(--mm-lime)!important}
+.App .gg-profile .gg-profile-logout{border:1px solid #47514c;background:transparent;border-radius:14px}
+.App[data-gg-mode="complete"] :is(.gg-movement,.gg-daily){background:#0c100f!important}
+.App[data-gg-mode="complete"] :is(.gg-movement-hero,.gg-daily-title){min-height:135px;padding:20px;border-radius:22px}
+.App[data-gg-mode="complete"] :is(.gg-movement-hero,.gg-daily-title) h1{font:900 italic clamp(38px,9vw,66px)/1 'Barlow Condensed',Impact,sans-serif}
+.App[data-gg-mode="complete"] :is(.gg-movement-hero,.gg-daily-title) h1 :is(em,span){color:var(--mm-lime)!important}
+.App[data-gg-mode="complete"] :is(.gg-movement-primary,.gg-movement-secondary,.gg-daily-primary,.gg-daily-cta){background:#18221c!important;border:1px solid #365340!important;border-radius:18px;color:#fff!important}
+.App[data-gg-mode="complete"] :is(.gg-movement-primary,.gg-movement-secondary,.gg-daily-primary) svg{color:var(--mm-lime)!important}
+.App[data-gg-mode="complete"] .gg-movement-actions{margin-top:18px}
+@media(min-width:1024px){.App .gg-settings .gg-experience-footer{bottom:12px}}
+.App .gg-profile .gg-profile-links:not(:empty){display:grid;grid-auto-flow:row;grid-template-columns:minmax(0,1fr);grid-auto-columns:auto;overflow:visible;margin:12px 0;padding:0}
+.App .gg-profile .gg-profile-links>a{width:100%;min-width:0}
+.volt-atlas-link{display:inline-flex;align-items:center;min-height:46px;color:var(--mm-lime);font-weight:700;text-decoration:none}
+#atlas{scroll-margin-top:78px}
+.App .gg-movement-actions .gg-movement-action-icon{background:#213f2a!important}
+.mm-cloud:before{mask-image:radial-gradient(ellipse 82% 78% at 54% 57%,black 52%,transparent 100%);background:#0611099c}
+.App .gg-settings .gg-experience-footer:not(.has-changes){position:static}
+@media(max-width:600px){
+  .volt-day .volt-details{margin-right:62px}
+  body:has(.volt-day) .mm-float>button{width:59px;height:59px}
+  .App .gg-settings .gg-experience-form label{scroll-margin-block:90px 175px}
+}

@@ -8,6 +8,7 @@ import App from './App';
 import reportWebVitals from './reportWebVitals';
 import './i18n.js';
 import './styles/mamaco.css';
+import './styles/volt.css';
 
 
 const root = ReactDOM.createRoot(document.getElementById('root'));

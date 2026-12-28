@@ -13,7 +13,7 @@ export default function AuthShell({ type = 'login', title, subtitle, children, f
     <div className="gg-auth-screen gg-auth-premium">
       <header className="gg-auth-masthead">
         <Link to="/" className="gg-auth-brand" aria-label="GABGYM, ir para o início">
-          <img className="gg-auth-brand-symbol" src="/gg-mark.svg" alt="" aria-hidden="true"/>
+          <img className="gg-auth-brand-symbol" src="/volt.svg" alt="" aria-hidden="true"/>
           <strong>GAB<span>GYM</span></strong>
         </Link>
         <div className="gg-auth-masthead-side"><Sound/>

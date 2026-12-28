@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { FiUser, FiEdit3, FiTarget, FiClock, FiLogOut, FiArrowRight, FiShield, FiCamera, FiSettings } from 'react-icons/fi';
+import { FiUser, FiEdit3, FiTarget, FiClock, FiLogOut, FiArrowRight, FiShield, FiCamera } from 'react-icons/fi';
 import { getCurrentUser, logoutUser } from '../services/apiService';
 import { isSuperAdmin } from '../utils/auth';
 import PremiumPhoto from '../components/PremiumPhoto';
@@ -17,6 +17,7 @@ export default function ProfilePage() {
   const simple=settings.mode==='simple';
   const {t,i18n}=useTranslation();
   const locale=i18n.resolvedLanguage==='pt'?'pt-BR':i18n.resolvedLanguage||'pt-BR';
+  const [expanded,setExpanded]=useState(false);
   const [user, setUser] = useState(null);
   const [error, setError] = useState('');
   const [avatar,setAvatar] = useState('');
@@ -87,7 +88,7 @@ export default function ProfilePage() {
       <div className="gg-profile-wrap">
         <div className="gg-profile-eyebrow">{t('profilePage.journey')}</div>
         <section className="gg-profile-heading gg-photo-hero">
-          <PremiumPhoto scene="gym" decorative priority />
+          <img className="gg-premium-photo" src="/gym.webp" alt=""/>
           <div className="gg-profile-avatar">
             {avatar?<img src={avatar} alt={t('profilePage.photo')}/>:<FiUser aria-hidden="true"/>}
             <label title={t('profilePage.changePhoto')} aria-label={t('profilePage.changePhoto')}><FiCamera aria-hidden="true"/>
@@ -99,14 +100,15 @@ export default function ProfilePage() {
         {error&&<p className="gg-profile-error" role="alert">{t(error)}</p>}
         {!user&&!error&&<p role="status">{t('profilePage.loading')}</p>}
         {user&&<>
-          {!simple&&<StreakCalendar compact userId={user.id}/>}
-          <p className="gg27-profile-timing">{t('profilePage.timing')}</p>
+
+          {settings.weight&&<>
           <div className="gg-profile-section-name"><span>{t('profilePage.tracking')}</span><h2>{t('profilePage.measures')}</h2></div>
           <div className="gg-profile-stat-grid">
-            {(simple?stats.slice(0,2):stats).map(([name,value,unit])=><Link to="/profile-form" key={name} aria-label={t('profilePage.update',{name:name.toLocaleLowerCase(locale)})}><span>{name}</span><strong>{value!=null&&value!==''?Number(value).toLocaleString(locale,{maximumFractionDigits:1})+' '+unit:'—'}</strong><FiEdit3 aria-hidden="true"/></Link>)}
+            {(!expanded?stats.slice(0,2):stats).map(([name,value,unit])=><Link to="/profile-form" key={name} aria-label={t('profilePage.update',{name:name.toLocaleLowerCase(locale)})}><span>{name}</span><strong>{value!=null&&value!==''?Number(value).toLocaleString(locale,{maximumFractionDigits:1})+' '+unit:'—'}</strong><FiEdit3 aria-hidden="true"/></Link>)}
           </div>
-          <Link className="gg-profile-data-link" to="/profile-form">{t('profilePage.recordMeasures')} <FiArrowRight aria-hidden="true"/></Link>
-          {!simple&&settings.weight&&<section className="gg-profile-weight-progress gg-photo-surface" aria-label={t('profilePage.weightProgress')}>
+          {!simple&&<button type="button" className="volt-expand" aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}>{expanded?'−':'+'} {t('profilePage.extraMeasures',{defaultValue:'Cintura, peito, coxa e bíceps'})}</button>}
+          <Link className="gg-profile-data-link"  to="/profile-form">{t('profilePage.recordMeasures')} <FiArrowRight aria-hidden="true"/></Link>
+          {!simple&&settings.weight&&<details className="volt-details"><summary>{t('profilePage.weightProgress')}</summary><section className="gg-profile-weight-progress gg-photo-surface" aria-label={t('profilePage.weightProgress')}>
             <PremiumPhoto scene="goals" decorative />
             <header><span>{t('profilePage.weightGoal')}</span><Link to="/profile-form" className="gg27-weight-link"><strong>{weightGoal?weightGoal.toLocaleString(locale)+' kg':t('profilePage.setGoal')}</strong><FiEdit3 aria-hidden="true"/></Link></header>
             {weightGoal&&currentWeight ? <>
@@ -120,11 +122,11 @@ export default function ProfilePage() {
                 <p>{t('profilePage.moreWeights')}</p>}
             </> : <p>{t('profilePage.noGoal')}</p>}
             <small>{t('profilePage.localOnly')}</small>
-          </section>}
-          <div className="gg-profile-section-name"><span>{t('profilePage.next')}</span><h2>{t('profilePage.nextSteps')}</h2></div>
+          </section></details>}
+          </>}
+          {!simple&&<details className="volt-details"><summary>{t('today.consistency')}</summary><StreakCalendar compact userId={user.id}/></details>}
           <div className="gg-profile-links">
-            {(simple?links.slice(0,1):links).map(({to,label,Icon,description})=><Link to={to} key={to}><Icon aria-hidden="true"/><span><strong>{label}</strong><small>{description}</small></span><FiArrowRight aria-hidden="true"/></Link>)}
-            <Link to="/configuracoes"><FiSettings aria-hidden="true"/><span><strong>{t("nav.experience")}</strong><small>{t("settings.description")}</small></span><FiArrowRight aria-hidden="true"/></Link>
+            {(simple?[]:links.slice(1)).map(({to,label,Icon,description})=><Link to={to} key={to}><Icon aria-hidden="true"/><span><strong>{label}</strong><small>{description}</small></span><FiArrowRight aria-hidden="true"/></Link>)}
             {isSuperAdmin()&&<Link to="/admin"><FiShield aria-hidden="true"/><span><strong>{t('profilePage.admin')}</strong><small>{t('profilePage.adminDetail')}</small></span><FiArrowRight aria-hidden="true"/></Link>}
           </div>
           <button className="gg-profile-logout" onClick={logout} disabled={busy}><FiLogOut aria-hidden="true"/> {t('profilePage.logout')}</button>

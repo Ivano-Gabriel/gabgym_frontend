@@ -61,9 +61,6 @@ button.gg-sound,.mm-start button.gg-sound,.gg-wizard-top button.gg-sound,.mm-tal
 .mm-float{z-index:1500}
 .mm-float>button{filter:drop-shadow(0 6px 10px #0009);touch-action:manipulation}
 .mm-float>button img{animation-iteration-count:infinite}
-.mm-float dialog{border:none;background:transparent;margin:auto 0 0 auto;padding:0;width:min(100%,450px);max-width:100%;max-height:100dvh;color:#fff;overflow:auto;overscroll-behavior:contain}
-.mm-float dialog::backdrop{background:#020805a6;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-body:has(.mm-float dialog[open]){overflow:hidden}
 .mm-talk{padding:15px 18px max(22px,env(safe-area-inset-bottom));text-align:right}
 .mm-talk header,.mm-talk form,.mm-prompts{display:flex;gap:8px;align-items:center;justify-content:flex-end}
 .mm-talk b{margin-right:auto;text-shadow:0 2px 4px black}
@@ -72,7 +69,6 @@ body:has(.mm-float dialog[open]){overflow:hidden}
 .mm-answers span{justify-self:start;background:#303a34;border-radius:18px 18px 18px 3px}
 .mm-answers p{background:#eef6ee;color:#111811;font-size:17px;font-weight:700}
 .mm-answers a{color:#081909;background:var(--mm-lime);text-decoration:none}
-.mm-talk>img{width:auto;height:clamp(72px,19dvh,168px);display:inline-block;filter:drop-shadow(0 10px 12px #0006);border-radius:0 0 38% 38%}
 .mm-prompts{flex-wrap:wrap;margin:8px 0 14px}
 .mm-prompts button{font-size:14px;color:white;border:1px solid #ffffff4a;background:#112319db;border-radius:30px;padding:0 14px}
 .mm-talk form{border-radius:32px;background:#151d18ee;padding:5px;border:1px solid #ffffff42}
@@ -82,8 +78,7 @@ body:has(.mm-float dialog[open]){overflow:hidden}
 .mm-talk form button:disabled{opacity:.55}
 @keyframes mmIn{from{opacity:0;transform:translateY(6px)}}
 @media(prefers-reduced-motion:reduce){.mm-answers,.mm-float>button img{animation:none}}
-@media(max-height:560px){.mm-talk>img{display:none}}
-@media(max-width:849px){.mm-float:has(dialog) {right:9px}body:has(.mm-start) .mm-float{bottom:20px}}
+@media(max-width:849px){.mm-float {right:9px}body:has(.mm-start) .mm-float{bottom:20px}}
 .App[data-gg-mode="simple"] .gg-simple-day .gg-simple-day-hero{border-radius:22px;padding:18px;min-height:145px;background:linear-gradient(65deg,#060a09ed,#060a0966),/* webpackIgnore: true */ url('/gym.webp') center/cover}
 .App .gg-simple-day .gg-simple-day-actions>a{padding:10px 16px 10px 10px;gap:12px;background:#19201c;border:1px solid #354139;border-radius:21px}
 .App .gg-simple-day-actions a:hover{border-color:var(--mm-lime)}
@@ -93,7 +88,6 @@ body:has(.mm-float dialog[open]){overflow:hidden}
 .App .gg-home-premium h1 em,.App .gg-today-premium h1 span{color:var(--mm-lime)}
 .gg-auth-premium .gg-auth-masthead,.gg-auth-premium .gg-auth-brand-symbol{background:transparent!important}
 .gg-auth-premium .gg-auth-masthead-side .gg-auth-masthead-link{font-size:12px;padding:10px 0!important}
-.mm-float dialog.compact .mm-talk>img{display:none}
 .mm-talk input:focus-visible{outline:none}
 .mm-talk form:focus-within{border-color:var(--mm-lime)}
 .mm-talk button:focus-visible,.mm-start button:focus-visible,.gg-wizard button:focus-visible{outline-color:var(--mm-lime)}
