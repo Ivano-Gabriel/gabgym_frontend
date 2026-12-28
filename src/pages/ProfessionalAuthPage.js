@@ -1,7 +1,6 @@
 import React,{useEffect,useState} from 'react';
 import {Link,useNavigate} from 'react-router-dom';
-import {clearAuthSession} from '../utils/auth';
-import {registerProfessional,loginUser,warmUpApi} from '../services/apiService';
+import {registerProfessional,loginUser,warmUpApi,logoutUser} from '../services/apiService';
 import AuthShell from './AuthShell';
 import {useApiReady} from '../hooks/useApiReady';
 import ApiWakeNotice from '../components/ApiWakeNotice';
@@ -29,7 +28,7 @@ export default function ProfessionalAuthPage({mode='login'}) {
       } else {
         const response=await loginUser({username:username.trim(),password,codigoMfa:null});
         if(response.data.role!=='PERSONAL'){
-          clearAuthSession();
+          await logoutUser();
           setError('Esta conta pertence à área de aluno ou administrativa. Use o acesso correspondente.');
           return;
         }
@@ -41,7 +40,7 @@ export default function ProfessionalAuthPage({mode='login'}) {
       else if(err.response?.status===400)setError('Usuário de 3–40 caracteres e senha de 10–72 caracteres.');
       else if(err.response?.status===401)setError('Usuário ou senha inválidos.');
       else if(err.response?.status===429)setError('Muitas tentativas. Aguarde e tente novamente.');
-      else setError('Não foi possível conectar ao servidor. Ele pode estar iniciando.');
+      else setError('Não foi possível conectar ao servidor. Confira sua internet.');
     }finally{setLoading(false);}
   };
   return <AuthShell type={signup?'signup':'login'} audience="personal"
@@ -52,7 +51,7 @@ export default function ProfessionalAuthPage({mode='login'}) {
       : <>Primeiro acesso? <Link to="/cadastro-personal">Criar conta profissional</Link> · <Link to="/login">Sou aluno</Link></>}>
     <form className="gg-auth-form" onSubmit={submit} aria-busy={loading}>
       <label className="gg-auth-field"><span>Usuário do personal</span>
-        <input value={username} name="username" onChange={e=>setUsername(e.target.value)}
+        <input value={username} name="username" autoCapitalize="none" spellCheck={false} autoCorrect="off" onChange={e=>setUsername(e.target.value)}
           pattern="[A-Za-z0-9_.\-]{3,40}" maxLength={40} autoComplete="username"
           placeholder="Seu usuário profissional" required disabled={loading}/>
       </label>

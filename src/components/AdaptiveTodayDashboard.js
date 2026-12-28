@@ -1,4 +1,4 @@
-import Gabo from './Gabo';
+import Mamaco from './Mamaco';
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {Link} from 'react-router-dom';
@@ -75,7 +75,7 @@ function SimpleToday({settings}){
         <button type="button" onClick={()=>setRevision(x=>x+1)}><FiRefreshCw/> {t('simple.retry')}</button>
       </div>}
       {!loading&&!error&&<>
-        {locale==='pt-BR'&&<Gabo settings={settings} logs={logs} totals={totals}/>}
+        {locale==='pt-BR'&&<Mamaco settings={settings} logs={logs} totals={totals}/>}
         <section className="gg-simple-day-actions" aria-label="O que fazer agora">
           <span>{t('simple.actions')}</span>
           {enabled.map(({key,to,label,hint,Icon})=><Link key={key} to={to}>

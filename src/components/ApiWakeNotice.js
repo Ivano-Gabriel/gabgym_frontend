@@ -7,7 +7,7 @@ export default function ApiWakeNotice({connection}) {
    background:'#26272a',color:'#fff',fontSize:12,lineHeight:1.6
  }}>
    {connection.checking
-     ? <span>Conectando ao servidor gratuito… tentativa {connection.attempt||1}. O Render pode demorar a acordar. Você pode preencher o formulário enquanto isso.</span>
+     ? <span>Conectando… tentativa {connection.attempt||1}.</span>
      : <><span>O servidor ainda não respondeu. Seus dados não foram reenviados.</span>
        <button type="button" onClick={connection.retry} style={{
          display:'block',marginTop:10,padding:'10px 12px',minHeight:44,

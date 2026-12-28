@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import {useTranslation} from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
-import { registerUser } from '../services/apiService';
+import { registerUser, loginUser } from '../services/apiService';
 import AuthShell from './AuthShell';
 import {useApiReady} from '../hooks/useApiReady';
 import ApiWakeNotice from '../components/ApiWakeNotice';
@@ -22,10 +22,17 @@ export default function SignupPage() {
     setError('');
     setIsLoading(true);
     try {
-      await registerUser({ username: username.trim(), password });
-      navigate('/login', { replace: true });
+      const credentials={username:username.trim(),password};
+      await registerUser(credentials);
+      try{
+        await loginUser(credentials);
+        navigate('/',{replace:true});
+      }catch{
+        navigate('/login',{replace:true});
+      }
     } catch (err) {
       if (err.response?.status === 409) setError('Esse usuário já está em uso.');
+      else if (err.response?.status === 429) setError('Muitas tentativas. Aguarde para cadastrar outra conta.');
       else if (err.response?.status === 400) setError('Confira o nome e a senha antes de continuar.');
       else setError('Não foi possível criar a conta agora.');
     } finally {
@@ -38,7 +45,7 @@ export default function SignupPage() {
     footer={<>{t("auth.already")} <Link to="/login">{t("auth.signIn")}</Link> · <Link to="/cadastro-personal">{t("auth.professional")}</Link></>}>
     <form className="gg-auth-form" onSubmit={submit} aria-busy={isLoading}>
       <label className="gg-auth-field"><span>{t('auth.username')}</span>
-        <input name="username" value={username} onChange={e => setUsername(e.target.value)}
+        <input name="username" autoCapitalize="none" spellCheck={false} autoCorrect="off" value={username} onChange={e => setUsername(e.target.value)}
           autoComplete="username" placeholder="Como vamos chamar você?" required
           pattern="[A-Za-z0-9_.\-]{3,40}" maxLength={40} disabled={isLoading}/>
       </label>

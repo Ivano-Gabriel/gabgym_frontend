@@ -11,7 +11,7 @@ jest.mock('react-router-dom',()=>({
   useNavigate:()=>mockNavigate
 }));
 jest.mock('../services/apiService',()=>({
-  registerProfessional:jest.fn(),loginUser:jest.fn(),warmUpApi:jest.fn()
+  registerProfessional:jest.fn(),loginUser:jest.fn(),logoutUser:jest.fn(),warmUpApi:jest.fn()
 }));
 beforeEach(()=>{jest.clearAllMocks();sessionStorage.clear();mockReadyState={ready:true,checking:false,status:'ready',attempt:0,retry:jest.fn()};});
 

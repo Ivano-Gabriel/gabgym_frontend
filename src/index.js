@@ -1,3 +1,4 @@
+import {restoreSession,logoutUser} from './services/apiService';
 
 import React from 'react';
 import ReactDOM from 'react-dom/client';
@@ -5,13 +6,27 @@ import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 import './i18n.js';
+import './styles/mamaco.css';
 
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(
+const start=()=>root.render(
   <React.StrictMode>
     <App />
   </React.StrictMode>
 );
 
 reportWebVitals();
+async function boot(){
+  try{
+    await restoreSession();
+    start();
+  }catch{
+    root.render(<main className="gg-experience-wait">
+      <p>Não conseguimos abrir sua conta.</p>
+      <button onClick={()=>window.location.reload()}>Tentar novamente</button>
+      <button onClick={async()=>{try{await logoutUser();}finally{window.location.replace('/login');}}}>Voltar ao login</button>
+    </main>);
+  }
+}
+boot();

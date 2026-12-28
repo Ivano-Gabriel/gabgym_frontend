@@ -1,9 +1,9 @@
-.gg-pocket,.gg-gabo,.gg-coach-expand{box-sizing:border-box;width:100%;min-width:0;margin:14px 0;border:1px solid #393b40;border-radius:18px;background:#18191e;color:#fff;text-align:left;font:500 15px/1.45 Manrope,Arial,sans-serif;overflow-wrap:anywhere}
+.gg-pocket,.gg-coach-expand{box-sizing:border-box;width:100%;min-width:0;margin:14px 0;border:1px solid #393b40;border-radius:18px;background:#18191e;color:#fff;text-align:left;font:500 15px/1.45 Manrope,Arial,sans-serif;overflow-wrap:anywhere}
 .gg-pocket,.gg-coach-expand{padding:0 16px}
 .gg-pocket[open],.gg-coach-expand[open]{padding-bottom:16px}
 .gg-pocket summary,.gg-coach-expand summary{cursor:pointer;font-weight:800;padding:17px 0}
 .gg-pocket summary::marker,.gg-coach-expand summary::marker{color:#ff5363}
-.gg-pocket p,.gg-gabo p{color:#d8d9df;font-size:14px;margin:6px 0 12px}
+.gg-pocket p{color:#d8d9df;font-size:14px;margin:6px 0 12px}
 .gg-pocket button,.gg-pocket select,.gg-durations button,.gg-skip{cursor:pointer;min-height:46px;border:none;border-radius:12px;background:#303139;color:white;font:700 16px Manrope,Arial,sans-serif}
 .gg-pocket select,.gg-pocket .gg-demo,.gg-pocket .gg-go,.gg-skip{width:100%;margin:6px 0;padding:12px}
 .gg-pocket .gg-demo{text-align:left;font-size:14px}
@@ -23,15 +23,6 @@
 .gg-week{padding:14px 0}
 .gg-week strong{font-size:18px}
 .gg-week small{color:#cccad1}
-.gg-gabo{background:linear-gradient(112deg,#3e1a20,#19191d 65%);border-color:#573038}
-.gg-gabo>button{cursor:pointer;display:flex;align-items:center;text-align:left;gap:9px;background:transparent;width:100%;padding:9px 13px 9px 4px;border:none;color:#fff;font:600 14px/1.4 Manrope,Arial,sans-serif}
-.gg-gabo img{object-fit:contain;animation:gaboHi 2s ease-in-out 2}
-.gg-gabo b{display:block;font-size:10px;letter-spacing:.11em;color:#ff8993;margin-bottom:4px}
-.gg-gabo strong{margin-left:auto;font-size:24px}
-.gg-gabo>div{padding:0 16px 12px}
-.gg-gabo a{display:block;padding:12px 0;color:white;font-weight:700;text-decoration:none}
-@keyframes gaboHi{50%{transform:translateY(-3px) rotate(-4deg)}}
-@media(prefers-reduced-motion:reduce){.gg-gabo img{animation:none}}
 .gg-simple-day .gg-simple-day-hero{min-height:0;background:none;border:0;padding:0;display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center}
 .gg-simple-day .gg-simple-day-hero h1{font:850 clamp(22px,6vw,36px)/1.1 Manrope,Arial,sans-serif;letter-spacing:-.04em;margin:0}
 .gg-simple-day .gg-simple-day-hero h1 em{color:#ff5263}

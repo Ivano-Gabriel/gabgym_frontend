@@ -53,7 +53,6 @@ import 'react-toastify/dist/ReactToastify.css';
 import { FiMenu, FiX, FiArrowRight, FiSettings } from "react-icons/fi";
 import FoodLibraryPage from './pages/FoodLibraryPage';
 import { isLoggedIn, isSuperAdmin, isPersonal } from './utils/auth';
-import AdminPage from './pages/AdminPage';
 import { nutritionLegacyAliases, nutritionHome } from './utils/nutritionRoutes';
 import { getSwipeDestination, shouldIgnoreSwipeOrigin } from './utils/swipeNavigation';
 import './components/Header.css';
@@ -208,7 +207,6 @@ function AppContent() {
           <Route path="/painel-personal" element={<RequireAuth professional><CoachDashboard /></RequireAuth>} />
           <Route path="/registros" element={<RequireAuth><RegistrosPage /></RequireAuth>} />
           <Route path="/minhas-metas" element={<RequireAuth><MinhasMetasPage /></RequireAuth>} />
-          <Route path="/admin" element={<RequireAuth admin><AdminPage /></RequireAuth>} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/login-personal" element={<ProfessionalAuthPage mode="login" />} />
           <Route path="/cadastro-personal" element={<ProfessionalAuthPage mode="signup" />} />

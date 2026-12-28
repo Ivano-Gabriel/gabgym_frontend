@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Validar leitura do catálogo público pelo Spring
+      - name: Validar leitura do catálogo público no Supabase
         shell: bash
         run: |
           set -euo pipefail
@@ -27,6 +27,6 @@ jobs:
           trap 'rm -f "$file"' EXIT
           curl --fail --silent --show-error --connect-timeout 15 --max-time 120 \
             --retry 1 --retry-delay 6 --header 'Cache-Control: no-cache' \
-            --output "$file" https://gabgym-api-piloto-us.onrender.com/api/workout/groups
+            --header 'apikey: sb_publishable_yL0hmw4A3_XlSABAZT8Ygg_kBmo_lam' --output "$file" https://klydlavdlvyqdykyyiqh.supabase.co/rest/v1/rpc/gym_catalog?section=groups
           jq -e 'type=="array" and length>0 and all(.[]; (.id|type)=="number" and (.name|type)=="string" and (.name|length)>0)' "$file" >/dev/null
           echo "Catálogo acessível. Grupos encontrados: $(jq length "$file")"

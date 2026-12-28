@@ -6,7 +6,7 @@ import {useExperience} from '../context/ExperienceContext';
 import {normalizeExperience,onboardingProfilePayload} from '../utils/experience';
 import {logoutUser,getCurrentUser,updateUser} from '../services/apiService';
 import './ExperienceOnboardingPage.css';
-import OnboardingBodyMap from '../components/OnboardingBodyMap';
+
 
 const features=[{key:'food',Icon:FiCoffee},{key:'workout',Icon:FiActivity},
   {key:'weight',Icon:FiTarget},{key:'coach',Icon:FiUsers}];
@@ -20,6 +20,7 @@ export default function ExperienceOnboardingPage() {
   const location=useLocation();
   const edit=new URLSearchParams(location.search).get('edit')==='1';
   const [draft,setDraft]=useState(normalizeExperience(experience.settings));
+  const [custom,setCustom]=useState(edit);
   const [saving,setSaving]=useState(false);
   const [error,setError]=useState('');
   const [selectedMode,setSelectedMode]=useState(null);
@@ -67,11 +68,11 @@ export default function ExperienceOnboardingPage() {
     }catch{setError(t('experience.error'));if(!local)setLocalOffered(true);}
     finally{setSaving(false);}
   };
-  const startSimple=async()=>{
+  const start=async mode=>{
     if(saving)return;
     setSaving(true);setError('');
     try{
-      await experience.save({...draft,mode:'simple',completed:true});
+      await experience.save({...draft,mode,completed:true});
       navigate('/',{replace:true});
     }catch{setError(t('experience.error'));}
     finally{setSaving(false);}
@@ -84,20 +85,35 @@ export default function ExperienceOnboardingPage() {
     <span><strong>{label}</strong>{detail&&<small>{detail}</small>}</span>{photo&&<img className="gg-wizard-goal-photo" src={photo} alt="" loading="lazy"/>}{selected===value&&<FiCheck aria-hidden="true"/>}
   </label>;
   const titles=['sexTitle','goalTitle','experienceTitle','focusTitle','bodyTitle',null,null];
+  if(!custom)return <main className="mm-start">
+    <section>
+      <header><img src="/gg-mark.svg" alt="GabGym" width="42"/><button disabled={saving} onClick={exit}>{t('profilePage.logout')}</button></header>
+      <div className="mm-cover"><img src="/mamaco.webp" alt="Mamaco"/><small>GABGYM / 01</small>
+        <h1>Qual é o<br/>seu <em>ritmo?</em></h1>
+      </div>
+      <p>Escolha como quer ver o app. Dá pra trocar quando quiser.</p>
+      <button className="mm-level" disabled={saving||!experience.ready} onClick={()=>start('simple')}>
+        <span>Simples<small>Treinar, montar o prato e acompanhar o dia.</small></span><FiArrowRight/>
+      </button>
+      <button className="mm-level mm-pro" disabled={saving||!experience.ready} onClick={()=>start('complete')}>
+        <span>Avançado<small>Fichas, cargas, metas e evolução semanal.</small></span><FiArrowRight/>
+      </button>
+      {error&&<p role="alert">{error}</p>}
+      <button className="mm-extra" disabled={saving} onClick={()=>setCustom(true)}>Personalizar passo a passo</button>
+    </section>
+  </main>;
   return <main className="gg-experience gg-wizard">
     <div className="gg-wizard-wrap">
       <header className="gg-wizard-top"><img src="/gg-mark.svg" alt="GABGYM"/><span>{t('wizard.step',{current:step+1,total})}</span><button type="button" disabled={saving||step===0} onClick={()=>{setError('');setStep(n=>n-1);}}>{t('wizard.backStep')}</button></header>
       <div className="gg-wizard-progress" role="progressbar" aria-label={t('wizard.step',{current:step+1,total})} aria-valuemin={1} aria-valuemax={total} aria-valuenow={step+1}>{Array.from({length:total},(_,i)=><span key={i} className={i<=step?'done':''}/>)}</div>
       {!experience.ready?<p role="status">{t('experience.loading')}</p>:<form className="gg-wizard-form" onSubmit={event=>{event.preventDefault();if(step<total-1)goNext();else save(event);}}>
         <div className="gg-wizard-content" key={step}>
-           {step===0&&!edit&&<button className="gg-skip" type="button" onClick={startSimple} disabled={saving}>
-            {t('experience.fast')} <span aria-hidden="true">→</span></button>}
           <h1>{titles[step]?t('wizard.'+titles[step]):step===5?t('experience.complexity'):t('experience.areas')}</h1>
           {error&&<p role="alert" className="gg-experience-warning">{error}</p>}
           {step===0&&<><p>{t('wizard.sexNote')}</p><div className="gg-wizard-options">{[['male','male'],['female','female'],['unspecified','unspecified']].map(([v,k])=>choice('gender',v,t('wizard.'+k),profile.gender,x=>changeProfile('gender',x)))}</div></>}
           {step===1&&<div className="gg-wizard-options gg-wizard-goals">{[['lose-fat','lose'],['gain-muscle','gain'],['maintain-weight','maintain']].map(([v,k])=>choice('objective',v,t('wizard.'+k),profile.objective,x=>changeProfile('objective',x),null,'https://images.unsplash.com/'+athletePhoto+'?auto=format&fit=crop&w=320&q=80'))}</div>}
           {step===2&&<><div className="gg-wizard-options">{['beginner','intermediate','advanced'].map(v=>choice('level',v,t('wizard.'+v),training.level,x=>setTraining(old=>({...old,level:x}))))}</div><h2>{t('wizard.duration')}</h2><div className="gg-wizard-options">{['new','underYear','oneThree','overThree'].map(v=>choice('duration',v,t('wizard.'+v),training.duration,x=>setTraining(old=>({...old,duration:x}))))}</div></>}
-          {step===3&&<><div className="gg-wizard-focus"><div className="gg-wizard-options">{['whole','shoulders','arms','chest','core','back','glutes','legs'].map(key=><label key={key} className={'gg-wizard-option'+(training.focus.includes(key)?' selected':'')}><input type="checkbox" checked={training.focus.includes(key)} onChange={()=>toggleFocus(key)}/><span>{t('wizard.'+key)}</span></label>)}</div><div className="gg-wizard-maps"><OnboardingBodyMap selected={training.focus}/><OnboardingBodyMap selected={training.focus} back/></div></div><p>{t('wizard.localTraining')}</p></>}
+          {step===3&&<><div className="gg-wizard-focus"><div className="gg-wizard-options">{['whole','shoulders','arms','chest','core','back','glutes','legs'].map(key=><label key={key} className={'gg-wizard-option'+(training.focus.includes(key)?' selected':'')}><input type="checkbox" checked={training.focus.includes(key)} onChange={()=>toggleFocus(key)}/><span>{t('wizard.'+key)}</span></label>)}</div><div className="gg-wizard-maps"><img className="mm-anatomy" alt="Grupos musculares de frente e de costas" src="/atlas.webp"/></div></div><p>{t('wizard.localTraining')}</p></>}
           {step===4&&<><p>{t('wizard.bodyNote')}</p><div className="gg-wizard-measures">{[['age',13,120,1],['weight',20,600,.1],['height',100,250,.1]].map(([key,min,max,increment])=><label key={key}>{t('wizard.'+key)}<input type="number" inputMode={key==='age'?'numeric':'decimal'} min={min} max={max} step={increment} value={profile[key]} onChange={event=>changeProfile(key,event.target.value)}/></label>)}</div></>}
           {step===5&&<div className="gg-wizard-options">{modes.map(key=>choice('mode',key,t('experience.'+key),selectedMode,x=>{setSelectedMode(x);setDraft(old=>({...old,mode:x}));},t('experience.'+key+'Detail')))}</div>}
           {step===6&&<><div className="gg-wizard-options">{features.map(({key,Icon})=><label key={key} className={'gg-wizard-option'+(draft[key]?' selected':'')}><input type="checkbox" checked={Boolean(draft[key])} disabled={saving} onChange={()=>select(key)}/><Icon aria-hidden="true"/><span><strong>{t('experience.'+key)}</strong><small>{t('experience.'+key+'Detail')}</small></span></label>)}</div><label className="gg-experience-language">{t('settings.language')}<select disabled={saving} value={draft.language} onChange={event=>setDraft(old=>({...old,language:event.target.value}))}>{languages.map(([code,label])=><option key={code} value={code}>{label}</option>)}</select></label>{experience.error&&<p role="status" className="gg-experience-warning">{t(experience.error)}</p>}{localTrainingWarning&&<div role="alert" className="gg-experience-warning"><p>{t('wizard.localTraining')}</p><button type="button" onClick={()=>{setTraining({level:'',duration:'',focus:[]});setLocalTrainingWarning(false);}}>{t('wizard.optional')} {t('wizard.next')}</button></div>}{(localOffered||experience.source==='local')&&<div className="gg-experience-warning gg-local-choice"><p>{t('experience.localChoice')}</p><button type="button" disabled={saving||!selectedMode||!features.some(item=>draft[item.key])} onClick={event=>save(event,true)}>{t('experience.saveLocal')}</button></div>}</>}

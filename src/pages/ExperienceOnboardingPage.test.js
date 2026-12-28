@@ -21,6 +21,7 @@ const next=()=>fireEvent.click(screen.getByRole('button',{name:'Continuar'}));
 const reachMode=()=>{for(let i=0;i<5;i++)next();};
 test('seven-step onboarding requires mode and preserves explicit module choice',async()=>{
  render(<ExperienceOnboardingPage/>);
+ fireEvent.click(screen.getByText('Personalizar passo a passo'));
  expect(screen.getByRole('heading',{name:/sexo biológico/i})).toBeInTheDocument();
  reachMode();
  expect(screen.getByRole('button',{name:'Continuar'})).toBeDisabled();
@@ -32,13 +33,15 @@ test('seven-step onboarding requires mode and preserves explicit module choice',
  expect(mockNavigate).toHaveBeenCalledWith('/',{replace:true});
 });
 test('no modules cannot be saved',()=>{
- render(<ExperienceOnboardingPage/>);reachMode();fireEvent.click(screen.getByRole('radio',{name:/AVANÇADO/i}));next();
+ render(<ExperienceOnboardingPage/>);
+ fireEvent.click(screen.getByText('Personalizar passo a passo'));reachMode();fireEvent.click(screen.getByRole('radio',{name:/AVANÇADO/i}));next();
  for(const name of [/Alimentação e água/i,/Treinos e cardio/i,/Peso e evolução/i,/Meu Personal/i])fireEvent.click(screen.getByRole('checkbox',{name}));
  expect(screen.getByRole('button',{name:/COMEÇAR COM ESSA EXPERIÊNCIA/i})).toBeDisabled();
 });
 test('failed server save requires explicit local confirmation',async()=>{
  mockSave.mockRejectedValueOnce(new Error('legacy endpoint'));mockSaveLocal.mockResolvedValueOnce({source:'local'});
- render(<ExperienceOnboardingPage/>);reachMode();fireEvent.click(screen.getByRole('radio',{name:/SIMPLES/i}));next();
+ render(<ExperienceOnboardingPage/>);
+ fireEvent.click(screen.getByText('Personalizar passo a passo'));reachMode();fireEvent.click(screen.getByRole('radio',{name:/SIMPLES/i}));next();
  fireEvent.click(screen.getByRole('button',{name:/COMEÇAR COM ESSA EXPERIÊNCIA/i}));
  const local=await screen.findByRole('button',{name:'SALVAR NESTE NAVEGADOR'});
  expect(mockNavigate).not.toHaveBeenCalled();
@@ -50,6 +53,7 @@ test('failed server save requires explicit local confirmation',async()=>{
 test('optional measurements update only selected profile fields in the authenticated account',async()=>{
  mockGetUser.mockResolvedValueOnce({data:{id:17}});mockUpdate.mockResolvedValueOnce({data:{id:17}});
  render(<ExperienceOnboardingPage/>);
+ fireEvent.click(screen.getByText('Personalizar passo a passo'));
  fireEvent.click(screen.getByRole('radio',{name:'Masculino'}));next();
  fireEvent.click(screen.getByRole('radio',{name:'Ganhar músculos'}));next();next();next();
  fireEvent.change(screen.getByLabelText('Peso (kg)'),{target:{value:'83.5'}});next();
@@ -59,9 +63,10 @@ test('optional measurements update only selected profile fields in the authentic
  await waitFor(()=>expect(mockNavigate).toHaveBeenCalledWith('/',{replace:true}));
 });
 
-test('atalho simples evita coletar medidas e mantém módulos',async()=>{
+test.each([['Simples','simple'],['Avançado','complete']])('entrada %s sem coletar medidas',async(label,mode)=>{
  render(<ExperienceOnboardingPage/>);
- fireEvent.click(screen.getByRole('button',{name:/começar no simples/i}));
- await waitFor(()=>expect(mockSave).toHaveBeenCalledWith(expect.objectContaining({mode:'simple',completed:true,workout:true})));
+ expect(screen.queryByText(/sexo biológico/i)).not.toBeInTheDocument();
+ fireEvent.click(screen.getByText(label));
+ await waitFor(()=>expect(mockSave).toHaveBeenCalledWith(expect.objectContaining({mode,workout:true,completed:true})));
  expect(mockUpdate).not.toHaveBeenCalled();
 });

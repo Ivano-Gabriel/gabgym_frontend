@@ -1,0 +1,45 @@
+:root{--mm-lime:#c1fa3b;--mm-ink:#0e1515;--mm-paper:#f5f5e9;--mm-line:#33413c}
+.mm-start,.mm-float{font:550 16px/1.45 Manrope,system-ui,sans-serif;color:var(--mm-paper);text-align:left}
+.mm-start{min-height:100dvh;padding:env(safe-area-inset-top) 20px 34px;background:radial-gradient(ellipse at top right,#23423c,transparent 54%),var(--mm-ink)}
+.mm-start section{max-width:510px;margin:auto}
+.mm-start header{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.mm-start button,.mm-float button{background:none;cursor:pointer;color:inherit;border:0;font:inherit;min-height:44px}
+.mm-start header button,.mm-start .mm-extra{color:#cad9cf;font-size:14px}
+.mm-cover{display:flex;flex-direction:column;justify-content:center;position:relative;isolation:isolate;min-height:clamp(180px,31vh,300px);border-radius:22px;background:radial-gradient(#ffffff1c 1px,transparent 1.3px) 0 0/6px 6px,linear-gradient(145deg,#183d37,#17201f);overflow:hidden}
+.mm-cover img{position:absolute;width:52%;right:-4%;bottom:2%;transform:rotate(9deg);z-index:-1}
+.mm-cover small,.mm-cover h1{margin:6px 0 6px 5%;font-weight:900}
+.mm-cover small,.mm-float b{letter-spacing:.15em;font-size:11px;color:var(--mm-lime)}
+.mm-cover h1{font-size:clamp(32px,9.3vw,56px);letter-spacing:-.065em;line-height:.98;text-transform:none;text-shadow:1px 2px 5px #101614}
+.mm-cover em{color:var(--mm-lime)}
+.mm-start p{color:#cfdbd6;margin:22px 2px;font-size:15px}
+.mm-start .mm-level{display:flex;width:100%;padding:19px;gap:14px;align-items:center;justify-content:space-between;text-align:left;background:var(--mm-lime);color:var(--mm-ink);border-radius:18px;font-size:23px;font-weight:850;margin:12px 0;letter-spacing:-.035em}
+.mm-start .mm-pro{background:#1d2928;color:var(--mm-paper);border:1px solid #475754}
+.mm-start .mm-level small{display:block;font-size:14px;letter-spacing:0;font-weight:550;margin-top:3px}
+.mm-level svg{flex:none}
+.mm-extra{display:block;margin:auto;text-decoration:underline;text-underline-offset:4px}
+.mm-anatomy{width:100%;max-width:300px;border-radius:14px}
+.mm-float{position:fixed;z-index:1100;bottom:calc(96px + env(safe-area-inset-bottom));right:12px;display:flex;flex-direction:column-reverse;align-items:flex-end;pointer-events:none}
+.mm-float>*{pointer-events:auto}
+.mm-float>button{position:relative;width:70px;height:70px;padding:0;filter:drop-shadow(0 5px 7px #0007)}
+.mm-float img{width:100%;height:100%;object-fit:contain;animation:mmBob 4.6s ease-in-out 2}
+.mm-float strong{position:absolute;top:0;right:0;background:white;color:#141b1b;border-radius:99px;width:24px}
+.mm-float>div{padding:18px;background:#132120;border:1px solid #52615e;border-radius:22px 22px 4px 22px;box-shadow:0 15px 56px #0009;width:min(340px,calc(100vw - 24px));box-sizing:border-box;max-height:calc(100dvh - 245px);overflow:auto}
+.mm-float h2{font-size:20px;line-height:1.18;margin:10px 0}
+.mm-float p{font-size:14px;color:#d4ded9;overflow-wrap:anywhere}
+.mm-float a{display:block;padding:13px 0;border-top:1px solid var(--mm-line);color:var(--mm-lime);text-decoration:none;font-size:15px}
+@keyframes mmBob{50%{transform:translateY(-5px) rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){.mm-float img{animation:none}}
+@media(min-width:850px){.mm-float{bottom:26px;right:26px}}
+body:has(.gg-hub-sheet.is-visible,.gg-mobile-menu.is-open) .mm-float{display:none}
+.App .gg-simple-day{background:radial-gradient(#ffffff09 1px,transparent 1px) 0 0/5px 5px,var(--mm-ink)}
+.App .gg-simple-day .gg-simple-day-hero h1 em,.App .gg-wizard .gg-wizard-content h1 em{color:var(--mm-lime)}
+.App .gg-simple-day .gg-simple-day-actions>a{background:#172422;border-color:#394c46;border-radius:17px}
+.App .gg-simple-day .gg-simple-day-actions>a:first-of-type,.App .gg-wizard .gg-wizard-next,.App .gg-auth-form .gg-auth-submit,.App .gg-pocket .gg-go{background:var(--mm-lime);border-color:var(--mm-lime);color:var(--mm-ink)}
+.App .gg-simple-day .gg-simple-day-actions>a:first-of-type :is(strong,small,svg){color:var(--mm-ink)}
+.App .gg-simple-day .gg-simple-day-progress{padding-right:64px}
+.App .gg-simple-day .gg-simple-day-progress>div{min-width:0;background:#1b2927;padding:14px 8px}
+.App .gg-simple-day .gg-simple-day-progress strong{font-size:clamp(15px,4.9vw,24px)}
+.App .gg-daily-navigation .gg-daily-navitem.active{background:#263822;color:var(--mm-lime)}
+.App .gg-wizard .gg-wizard-option.selected{border-color:var(--mm-lime);background:#243620}
+.App .gg-wizard .gg-wizard-progress .done{background:var(--mm-lime)}
+.mm-reset{color:#d9e4db;font:500 14px/1.5 Manrope,Arial,sans-serif}.mm-reset a{color:var(--mm-lime);text-decoration:underline}
