@@ -16,7 +16,7 @@ export default function Mamaco({settings,logs,totals,goal}){
   },[]);
   return createPortal(<aside className="mm-float" aria-label="Mamaco">
     <button type="button" aria-label={open?'Fechar Mamaco':'Abrir Mamaco'} aria-expanded={open} onClick={()=>setOpen(!open)}>
-      <img alt="" src="/mamaco.webp" width="78" height="78"/>
+      <img alt="" src="/mamaco-real.webp" width="78" height="78"/>
       {open&&<strong>×</strong>}
     </button>
     {open&&<div><b>MAMACO</b><h2>{message}</h2>

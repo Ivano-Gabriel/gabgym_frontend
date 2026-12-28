@@ -6,7 +6,7 @@
 .mm-start button,.mm-float button{background:none;cursor:pointer;color:inherit;border:0;font:inherit;min-height:44px}
 .mm-start header button,.mm-start .mm-extra{color:#cad9cf;font-size:14px}
 .mm-cover{display:flex;flex-direction:column;justify-content:center;position:relative;isolation:isolate;min-height:clamp(180px,31vh,300px);border-radius:22px;background:radial-gradient(#ffffff1c 1px,transparent 1.3px) 0 0/6px 6px,linear-gradient(145deg,#183d37,#17201f);overflow:hidden}
-.mm-cover img{position:absolute;width:52%;right:-4%;bottom:2%;transform:rotate(9deg);z-index:-1}
+.mm-cover img{position:absolute;width:54%;right:-2%;bottom:0;z-index:-1}
 .mm-cover small,.mm-cover h1{margin:6px 0 6px 5%;font-weight:900}
 .mm-cover small,.mm-float b{letter-spacing:.15em;font-size:11px;color:var(--mm-lime)}
 .mm-cover h1{font-size:clamp(32px,9.3vw,56px);letter-spacing:-.065em;line-height:.98;text-transform:none;text-shadow:1px 2px 5px #101614}
@@ -20,8 +20,8 @@
 .mm-anatomy{width:100%;max-width:300px;border-radius:14px}
 .mm-float{position:fixed;z-index:1100;bottom:calc(96px + env(safe-area-inset-bottom));right:12px;display:flex;flex-direction:column-reverse;align-items:flex-end;pointer-events:none}
 .mm-float>*{pointer-events:auto}
-.mm-float>button{position:relative;width:70px;height:70px;padding:0;filter:drop-shadow(0 5px 7px #0007)}
-.mm-float img{width:100%;height:100%;object-fit:contain;animation:mmBob 4.6s ease-in-out 2}
+.mm-float>button{position:relative;width:76px;height:76px;padding:0;filter:drop-shadow(0 5px 7px #0007)}
+.mm-float img{width:100%;height:100%;object-fit:contain;border-radius:0 0 48% 48%;animation:mmBob 4.6s ease-in-out 2}
 .mm-float strong{position:absolute;top:0;right:0;background:white;color:#141b1b;border-radius:99px;width:24px}
 .mm-float>div{padding:18px;background:#132120;border:1px solid #52615e;border-radius:22px 22px 4px 22px;box-shadow:0 15px 56px #0009;width:min(340px,calc(100vw - 24px));box-sizing:border-box;max-height:calc(100dvh - 245px);overflow:auto}
 .mm-float h2{font-size:20px;line-height:1.18;margin:10px 0}

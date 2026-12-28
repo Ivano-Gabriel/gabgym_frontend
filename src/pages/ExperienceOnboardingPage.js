@@ -88,7 +88,7 @@ export default function ExperienceOnboardingPage() {
   if(!custom)return <main className="mm-start">
     <section>
       <header><img src="/gg-mark.svg" alt="GabGym" width="42"/><button disabled={saving} onClick={exit}>{t('profilePage.logout')}</button></header>
-      <div className="mm-cover"><img src="/mamaco.webp" alt="Mamaco"/><small>GABGYM / 01</small>
+      <div className="mm-cover"><img src="/mamaco-real.webp" alt="Mamaco"/><small>GABGYM / 01</small>
         <h1>Qual é o<br/>seu <em>ritmo?</em></h1>
       </div>
       <p>Escolha como quer ver o app. Dá pra trocar quando quiser.</p>
