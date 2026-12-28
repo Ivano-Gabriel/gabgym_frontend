@@ -103,3 +103,9 @@ body:has(.mm-float dialog[open]){overflow:hidden}
 .App .gg-simple-day .gg-simple-day-actions a span{text-align:left;flex:1}
 .App .gg-simple-day .gg-simple-day-actions a>svg{flex:none}
 @media(max-width:380px){.App[data-gg-mode="simple"] .gg-simple-day .gg-simple-day-hero{display:flex;align-items:flex-start}.gg-simple-day .gg-simple-day-hero a{max-width:none}.mm-start{padding-left:14px;padding-right:14px}.gg-auth-brand strong{font-size:20px}}
+@media(max-height:720px) and (max-width:480px){
+  .mm-start .mm-cover{min-height:135px}
+  .mm-start p{margin:14px 2px}
+  .mm-start button.mm-extra{margin-left:0;width:calc(100% - 76px);line-height:1.35}
+  body:has(.mm-start) .mm-float>button{width:62px;height:62px}
+}
