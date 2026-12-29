@@ -55,14 +55,14 @@ function SimpleToday({settings}){
     lock.current=true;setBusy(true);setMessage('');
     try{
       const entry=makeWaterEntry(person.id,250);
-      await addDiaryLog(entry);playCue('water');
+      await addDiaryLog(entry);
       try{
         const response=await getDiaryLogs(person.id,dayKey());
         setLogs(old=>Array.isArray(response.data)?response.data:[...old,entry]);
       }catch{setLogs(old=>[...old,entry]);}
       window.dispatchEvent(new CustomEvent('gg-cheer',{detail:'Mais 250 ml no diário. Valeu por registrar!'}));
       setMessage(t('simple.waterSaved'));
-    }catch{setMessage(t('today.waterError'));}
+    }catch{playCue('alert');setMessage(t('today.waterError'));}
     finally{lock.current=false;setBusy(false);}
   };
   const enabled=routes.filter(r=>settings[r.key]).sort((a,b)=>Number(b.key==='workout')-Number(a.key==='workout'));
@@ -92,7 +92,7 @@ function SimpleToday({settings}){
         {settings.food&&<section className="gg-simple-day-progress" aria-label="Meu resumo de alimentação">
           <div><span>{t('simple.foodToday')}</span><strong>{Number(totals.calories||0).toLocaleString(locale)} kcal</strong></div>
           <div><span>{t('simple.waterToday')}</span><strong>{Number(totals.water||0).toLocaleString(locale)} ml</strong></div>
-          <button type="button" disabled={busy} onClick={water}><FiDroplet aria-hidden="true"/> {busy?t('simple.registering'):t('simple.addWater')}</button>
+          <button type="button" disabled={busy} data-cue="water" onClick={water}><FiDroplet aria-hidden="true"/> {busy?t('simple.registering'):t('simple.addWater')}</button>
         </section>}
         {person&&<RestLink id={person.id}/>}
         {message&&<p className="gg-simple-day-notice" role="status">{message}</p>}

@@ -75,7 +75,7 @@ export default function TodayDashboard({settings={food:true,workout:true,weight:
     quickLock.current=true;setQuickBusy(true);setQuickMessage('');
     try {
       const entry=makeWaterEntry(user.id,volume);
-      await addDiaryLog(entry);playCue('water');
+      await addDiaryLog(entry);
       try {
         const fresh=await getDiaryLogs(user.id,dayKey());
         if (Array.isArray(fresh.data)) setLogs(fresh.data);
@@ -86,7 +86,7 @@ export default function TodayDashboard({settings={food:true,workout:true,weight:
       window.dispatchEvent(new CustomEvent('gg-cheer',{detail:'Mais '+volume+' ml no diário. Valeu por registrar!'}));
       setQuickMessage({key:'today.savedWater',volume});
     } catch {
-      setQuickMessage({key:'today.waterError'});
+      playCue('alert');setQuickMessage({key:'today.waterError'});
     } finally { quickLock.current=false;setQuickBusy(false); }
   };
 
@@ -119,7 +119,7 @@ export default function TodayDashboard({settings={food:true,workout:true,weight:
         </div>
         <div className="volt-actions">
           {settings.workout&&<Link to="/alimentacao"><FiCoffee/>{t('today.addMeal')}</Link>}
-          {[250,500].map(volume=><button key={volume} disabled={quickBusy} onClick={()=>registerWater(volume)} aria-label={t('today.addWater',{volume})}><FiDroplet/>+{volume} ml</button>)}
+          {[250,500].map(volume=><button key={volume} disabled={quickBusy} data-cue={volume===250?"water":"pour"} onClick={()=>registerWater(volume)} aria-label={t('today.addWater',{volume})}><FiDroplet/>+{volume} ml</button>)}
         </div>
         {quickMessage&&<p role="status">{t(quickMessage.key,{volume:quickMessage.volume})}</p>}
       </>}
@@ -195,11 +195,11 @@ export default function TodayDashboard({settings={food:true,workout:true,weight:
             <div className="gg-today-quick-head"><span>{t('today.stayToday')}</span><h3>{t('today.oneTap')}</h3></div>
             <div className="gg-today-quick-buttons">
               <button type="button" disabled={quickBusy || loading || Boolean(error)}
-                onClick={()=>registerWater(250)} aria-label={t('today.addWater',{volume:250})}>
+                data-cue="water" onClick={()=>registerWater(250)} aria-label={t('today.addWater',{volume:250})}>
                 <FiDroplet aria-hidden="true"/> +250 ML
               </button>
               <button type="button" disabled={quickBusy || loading || Boolean(error)}
-                onClick={()=>registerWater(500)} aria-label={t('today.addWater',{volume:500})}>
+                data-cue="pour" onClick={()=>registerWater(500)} aria-label={t('today.addWater',{volume:500})}>
                 <FiDroplet aria-hidden="true"/> +500 ML
               </button>
               <Link to="/alimentacao" className="gg-today-quick-food"><FiCoffee aria-hidden="true"/> {t('today.addMeal')} <FiArrowRight aria-hidden="true"/></Link>

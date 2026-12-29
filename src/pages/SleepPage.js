@@ -26,7 +26,7 @@ function Sleep({id}){
   try{localStorage.setItem(sleepKey(id),JSON.stringify(next));}
   catch{return fail('Sem espaço para salvar neste aparelho.');}
   set(next);fail('');
-  if(remove)edit({});else celebrate('Sono registrado · '+duration(minutes));
+  if(remove)edit({});else celebrate('Sono registrado · '+duration(minutes),'sleep');
  }
  return <main className="rest-page">
  <section className="rest-sky">

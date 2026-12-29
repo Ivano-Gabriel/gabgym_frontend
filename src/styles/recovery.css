@@ -142,3 +142,9 @@ body .mm-float.talking>button:first-child{animation:none}
 .App .rest-page .rest-sky>span{max-width:72%}
 .App .studio .pulse-doors:has(>button:only-child){grid-template-columns:1fr}
 @media(max-width:365px){.App .pulse-today .folded .ember{width:34px}.App .rest-page .rest-sky:after{right:12px;top:15px;width:47px;height:47px}}
+
+.audio-shelf summary{padding:14px 0;color:#91ffae;cursor:pointer;font:650 15px system-ui}
+.audio-shelf .clip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:6px}
+.audio-shelf .clip-grid button{font-size:13px;min-width:0}
+.audio-shelf .clip-grid button:active{background:#65ff88;color:#102215}
+.audio-shelf .clip-grid button:disabled{opacity:.45}

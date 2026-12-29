@@ -136,7 +136,7 @@ export default function NutritionTodayPage() {
     setBusy(true);
     try {
       await action();
-      if(kind==='water')playCue('water');else if(kind==='food')playCue('send');
+      if(kind==='food')playCue('meal');
       try {
         const response = await getDiaryLogs(user.id, dayKey());
         setLogs(Array.isArray(response.data) ? response.data : []);
@@ -391,8 +391,8 @@ export default function NutritionTodayPage() {
                   </div>}
                 </div>
                 <div className="gg-daily-water-actions">
-                  <button type="button" disabled={busy} onClick={() => addWater(250)}>+ 250 ML</button>
-                  <button type="button" disabled={busy} onClick={() => addWater(500)}>+ 500 ML</button>
+                  <button type="button" disabled={busy} data-cue="water" onClick={() => addWater(250)}>+ 250 ML</button>
+                  <button type="button" disabled={busy} data-cue="pour" onClick={() => addWater(500)}>+ 500 ML</button>
                 </div>
               </div>
             </section>}

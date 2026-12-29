@@ -61,7 +61,7 @@ export default function GuidedSession({home,user,onSaved}){
  <img className="guide-cover" alt="" src={home?block.pic:'/barra.webp'}/>
  <p>{active?'Marque cada exercício ao concluir.':'Toque no nome para ver como fazer.'}</p>
  {moves.map(id=>{const ex=bodyweight[id]||library[id]||push;return <div className="pulse-move" key={id}>
- <button data-silent="" disabled={!active||busy} aria-label={'Concluir '+ex.name} aria-pressed={done.includes(id)} onClick={()=>{mark(done.includes(id)?done.filter(k=>k!==id):[...done,id]);playCue('send');}}>{done.includes(id)?'✓':'○'}</button>
+ <button data-silent="" disabled={!active||busy} aria-label={'Concluir '+ex.name} aria-pressed={done.includes(id)} onClick={()=>{mark(done.includes(id)?done.filter(k=>k!==id):[...done,id]);playCue(done.includes(id)?'back':'send');}}>{done.includes(id)?'✓':'○'}</button>
  <details onToggle={e=>{if(!e.currentTarget.open)e.currentTarget.querySelector('video')?.pause();}}><summary>{ex.image&&<img loading="lazy" src={ex.image} alt=""/>}{ex.name}</summary><p>{ex.description}</p>{ex.localVideo&&<video controls playsInline preload="none" src={ex.localVideo}/>}</details></div>;})}
  {!active&&!home&&<button type="button" onClick={()=>shift(index+1)}>Variar exercícios ↻</button>}
  {active&&<><div className="pulse-between"><strong>{Math.floor(seconds/60)}:{String(seconds%60).padStart(2,'0')}</strong><small>{user.weight?'≈ '+sessionEnergy(user.weight,seconds)+' kcal · ':''}{Math.floor(done.length/3*100)}%</small></div>

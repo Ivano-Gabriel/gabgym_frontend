@@ -90,8 +90,8 @@ function Setup({user,close}){
  <div className="pulse-row">{step>0&&<button type="button" disabled={busy} onClick={()=>go(step-1)}>Voltar</button>}
  <button className="pulse-go" disabled={busy||![p.gender,p.activityLevel,p.objective,true][step]}>{step===3?'Aplicar plano':'Continuar →'}</button></div></form>;
 }
-export function celebrate(message){
- playCue('spark');feedback(message,'success',{autoClose:3000});
+export function celebrate(message,cue='spark'){
+ playCue(cue);feedback(message,'success',{autoClose:3000});
 }
 function Count({value}){
  const [shown,set]=useState(0);
@@ -124,8 +124,8 @@ export function Energy({value,goal,training=false,userId,children}){
    if(last>0)old={value:value-last,goal};
   }
   if(!goal||old.goal!==goal||value<=old.value)return;
-  if(value>=goal&&old.value<goal)celebrate(training?'Meta alcançada! '+fmt(value)+' kcal em movimento.':'Referência alcançada. Continue registrando normalmente.');
-  else if(percent>=80&&old.value<goal*.8){playCue('open');feedback('Registro salvo · '+percent+'% da referência.','info');}
+  if(value>=goal&&old.value<goal)celebrate(training?'Meta alcançada! '+fmt(value)+' kcal em movimento.':'Referência alcançada. Continue registrando normalmente.',training?'brass':'spark');
+  else if(percent>=80&&old.value<goal*.8){playCue('progress');feedback('Registro salvo · '+percent+'% da referência.','info');}
  },[goal,value,training,percent,userId]);
  return <section className={'pulse-energy '+(percent>=80?'pulse-near':'')}>
  <img src={training?'/barra.webp':'/food.webp'} alt=""/>
@@ -159,7 +159,7 @@ export function DayPulse({user,logs,settings}){
   if(!history)return;
   const key='pulse:streak:'+id,prior=Number(localStorage.getItem(key));
   if(count>prior&&!atRisk&&!localStorage.getItem(key+today)){
-   celebrate(count===1?'Primeiro registro da sequência!':count+' dias seguidos! Boa, mito!');
+   celebrate(count===1?'Primeiro registro da sequência!':count+' dias seguidos! Boa, mito!',count%7===0?'punk':count%3===0?'brass':'spark');
    localStorage.setItem(key+today,'1');
   }else if(!count&&prior){playCue('back');feedback('Nova sequência, no seu ritmo.','info');}
   localStorage.setItem(key,String(count));

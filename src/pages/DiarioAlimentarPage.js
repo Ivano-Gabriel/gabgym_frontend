@@ -346,7 +346,7 @@ function DiarioAlimentarPage() {
               <p className="panel-hint">Adicione a água que você consumiu hoje.</p>
               <div className="chip-grid">
                 {WATER_OPTIONS.map(option => (
-                  <button key={option.name} className="chip-button water" onClick={() => handleAddWater(option)}>
+                  <button key={option.name} className="chip-button water" data-cue={option.volume>=500?"pour":"water"} onClick={() => handleAddWater(option)}>
                     <span className="chip-name">{option.name}</span>
                     <span className="chip-value">{option.volume} ml</span>
                   </button>

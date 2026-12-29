@@ -84,7 +84,7 @@ export default function Mamaco({settings={},logs=[],totals={},goal,entry=false,p
   const answer=topics.find(([label])=>label===turn?.label);
   const dismiss=()=>{setOpen(false);trigger.current?.focus();};
   return createPortal(<aside className={"mm-float"+(note?" talking":"")} aria-label="Mamaco">
-    <button ref={trigger} type="button" hidden={open} data-cue="open" aria-label="Abrir Mamaco" aria-expanded={open} onClick={()=>setOpen(true)}>
+    <button ref={trigger} type="button" hidden={open} data-cue="mamaco" aria-label="Abrir Mamaco" aria-expanded={open} onClick={()=>setOpen(true)}>
       <img alt="" src="/mamaco-3d.webp" width="78" height="78"/>
     </button>
     {note&&!open&&<button type="button" className="mm-hint" aria-live="polite" onClick={()=>say('')}>{note} ×</button>}
