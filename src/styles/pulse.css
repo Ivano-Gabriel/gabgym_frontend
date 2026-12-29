@@ -101,12 +101,12 @@
 .ember{position:relative;display:block;flex:none;filter:drop-shadow(0 2px 6px #ff9c2029)}
 .ember img{display:block;width:100%;height:auto}
 @media(prefers-reduced-motion:no-preference){
- .ember{transition:width .3s cubic-bezier(.25,.7,.35,1);transform-origin:50% 70%}
- [data-motion=lift] .ember{animation:halter-lift .56s ease-out}
- [data-motion=land] .ember{animation:halter-land .3s ease-out}
+ .ember{transition:width .36s cubic-bezier(.25,.7,.35,1);transform-origin:50% 70%}
+ [data-motion=lift] .ember{animation:halter-lift .68s ease-out}
+ [data-motion=land] .ember{animation:halter-land .36s ease-out}
  .ember:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:var(--flame) center/contain no-repeat;filter:brightness(1.65);mask-image:linear-gradient(172deg,black 22%,transparent 51%)}
- [data-motion=lift] .ember:after{animation:halter-flare .62s ease-out}
- [data-motion=land] .ember:after{animation:halter-dim .28s ease-out}
+ [data-motion=lift] .ember:after{animation:halter-flare 1.15s ease-out}
+ [data-motion=land] .ember:after{animation:halter-dim .34s ease-out}
 }
 @keyframes halter-lift{
  0%,100%{transform:none}
@@ -119,7 +119,7 @@
  32%{transform:translateY(-4%) rotate(-3deg)}
  72%{transform:translateY(6%) rotate(4deg) scale(.96)}
 }
-@keyframes halter-flare{0%,100%{opacity:0}38%{opacity:.84}64%{opacity:.25}75%{opacity:.42}}
+@keyframes halter-flare{0%,100%{opacity:0}26%{opacity:.84}47%{opacity:.25}63%{opacity:.42}80%{opacity:.14}}
 @keyframes halter-dim{0%,100%{opacity:0}40%{opacity:.37}}
 .pulse-streak .fold-label{font-size:12px;color:#d9dfd8;white-space:nowrap;margin-left:auto}
 .App .pulse-streak strong{font-size:clamp(25px,7vw,35px);letter-spacing:-.055em}
