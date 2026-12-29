@@ -9,8 +9,9 @@ jest.mock('react-router-dom', () => ({
 }));
 jest.mock('../utils/auth', () => ({ isSuperAdmin: () => false }));
 
-test('menu mobile tem acesso direto a hoje, comer, hub, treino e perfil', () => {
+test('menu mobile tem acesso direto a hoje, comer, hub, treino e sono', () => {
   render(<DailyNavigation />);
+  expect(screen.getByRole('link',{name:/sono/i})).toHaveAttribute('href','/sono');
   expect(screen.getByRole('link', { name: /hoje/i })).toHaveAttribute('href', '/');
   expect(screen.getByRole('link', { name: /comer/i })).toHaveAttribute('href', '/alimentacao');
   expect(screen.getByRole('link', { name: /treino/i })).toHaveAttribute('href', '/treino');

@@ -1,3 +1,6 @@
+import {pageTop} from './utils/pageTop';
+import MemberMenu from './components/MemberMenu';
+import SleepPage from './pages/SleepPage';
 import {playCue} from './components/Sound';
 import NetworkStatus from './components/NetworkStatus';
 import BusinessPage from './pages/BusinessPage';
@@ -20,10 +23,7 @@ import DietPage from './pages/DietPage';
 import NutritionTodayPage from './pages/NutritionTodayPage';
 import DailyNavigation from './components/DailyNavigation';
 import DesktopRail from './components/DesktopRail';
-import CardioPage from './pages/CardioPage';
 import CuriositiesPage from './pages/CuriositiesPage';
-import StartCardioPage from './pages/StartCardioPage';
-import SelectActivityPage from './pages/SelectActivityPage';
 import PortfolioPage from './pages/PortfolioPage';
 import AboutMePage from './pages/AboutMePage';
 import BibliotecaPage from './pages/BibliotecaPage';
@@ -52,7 +52,7 @@ import MinhasMetasPage from './pages/MinhasMetasPage';
 
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import { FiMenu, FiX, FiArrowRight, FiSettings } from "react-icons/fi";
+import { FiMenu, FiX, FiArrowRight } from "react-icons/fi";
 import FoodLibraryPage from './pages/FoodLibraryPage';
 import { isLoggedIn, isSuperAdmin, isPersonal } from './utils/auth';
 import { nutritionLegacyAliases, nutritionHome } from './utils/nutritionRoutes';
@@ -82,6 +82,9 @@ function AppContent() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [showTutorialModal, setShowTutorialModal] = useState(false);
   const location = useLocation();
+  React.useLayoutEffect(()=>{
+    if(!location.hash)pageTop();
+  },[location.pathname,location.hash]);
   const navigate = useNavigate();
   const swipeStart = useRef(null);
   const swipeSurface = useRef(null);
@@ -102,7 +105,7 @@ function AppContent() {
   
   const handleLogoClick = () => {
     if (location.pathname === '/') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      pageTop();
     }
     closeAllMenus();
   };
@@ -122,7 +125,7 @@ function AppContent() {
     const dx = touch.clientX - start.x, dy = touch.clientY - start.y;
     if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 12) { swipeStart.current = null; resetSwipe(); return; }
     if (Math.abs(dx) < 9 || Math.abs(dx) < Math.abs(dy) * 1.35) return;
-    const pageIndex = ['/', '/alimentacao', '/treino', '/perfil'].indexOf(location.pathname);
+    const pageIndex = ['/', '/alimentacao', '/treino', '/sono'].indexOf(location.pathname);
     if (pageIndex < 0) return;
     const edge = (pageIndex === 0 && dx > 0) || (pageIndex === 3 && dx < 0);
     if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
@@ -158,12 +161,12 @@ function AppContent() {
     <div className="App" data-gg-mode={settings.mode}>
       {!isAuthPage && <header className="gg-header">
         <div className="gg-logo-container">
-          <Link to="/" className="gg-logo-link" onClick={handleLogoClick}>
+          <Link to="/" className="gg-logo-link" data-cue="hub" onClick={handleLogoClick}>
             <img className="gg-header-monogram" src="/volt.svg" alt="" aria-hidden="true"/>
             <span className="gg-logo-text">GABGYM</span>
           </Link>
         </div>
-        <div className="gg-header-right">{student&&location.pathname!=='/configuracoes'&&<Link to="/configuracoes" className="gg-header-settings" aria-label={t('settings.headerButton')} onClick={closeAllMenus}><FiSettings aria-hidden="true"/><span>{t('settings.headerButton')}</span></Link>}
+        <div className="gg-header-right">{student&&<MemberMenu/>}
           {(!student)&&<Link
             to={isLoggedIn() ? (isPersonal()?'/painel-personal':(isSuperAdmin() ? '/admin' : '/perfil')) : '/login'}
             className="gg-header-cta"
@@ -196,14 +199,13 @@ function AppContent() {
           <Route path="/legado/training-models" element={<TrainingModels />} />
           <Route path="/legado/dietas" element={<DietPage />} />
           <Route path="/alimentacao" element={<RequireAuth><NutritionTodayPage /></RequireAuth>} />
-          <Route path="/cardio" element={<CardioPage />} />
+          <Route path="/sono" element={<RequireAuth><SleepPage/></RequireAuth>}/>
+          <Route path="/cardio/*" element={<Navigate replace to="/treino"/>}/>
           <Route path="/curiosidades" element={<CuriositiesPage />} />
           <Route path="/biblioteca" element={<BibliotecaPage />} />
           <Route path="/me-ajude" element={<MeAjudePage />} />
           <Route path="/plano-de-treino/:days" element={<TrainingPlanPage />} />
           <Route path="/exercicios/:group" element={<MuscleGroupPage />} />
-          <Route path="/cardio/start" element={<StartCardioPage />} />
-          <Route path="/cardio/select" element={<SelectActivityPage />} />
           <Route path="/business" element={<BusinessPage />} />
           <Route path="/portfolio" element={<PortfolioPage />} />
           <Route path="/about-me" element={<AboutMePage />} />

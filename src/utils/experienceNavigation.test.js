@@ -1,7 +1,7 @@
 import {experienceNavigation,experienceRouteAllowed} from './experienceNavigation';
 test('usuário que quer apenas comer vê um caminho simples e sem distrações',()=>{
  const nav=experienceNavigation({mode:'simple',food:true,workout:false,weight:false,coach:false});
- expect(nav.primary.map(x=>x.label)).toEqual(['Hoje','Comer','Perfil']);
+ expect(nav.primary.map(x=>x.label)).toEqual(['Hoje','Comer','Sono']);
  expect(nav.menu.map(x=>x.title)).toEqual(['Alimentação','Personalizar']);
  expect(nav.menu.some(x=>x.to==='/treino')).toBe(false);
 });

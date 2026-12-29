@@ -1,5 +1,5 @@
 /** Gestos apenas para as abas principais, preservando inputs e rolagem horizontal. */
-export const SWIPE_PAGES=['/','/alimentacao','/treino','/perfil'];
+export const SWIPE_PAGES=['/','/alimentacao','/treino','/sono'];
 export function getSwipeDestination(path,dx,dy,elapsed){
  const i=SWIPE_PAGES.indexOf(path);
  if(i<0||!Number.isFinite(dx)||!Number.isFinite(dy)||!Number.isFinite(elapsed))return null;

@@ -108,7 +108,7 @@ export default function ProfilePage() {
         {user&&<>
 
           {settings.weight&&<>
-          <Evolution key={user.id} id={user.id} weights={weightHistory} workout={settings.workout}/>
+          <Evolution weight={currentWeight} goal={weightGoal} pct={weightProgressPct} onWeigh={(weight,history)=>{setUser({...user,weight});setWeightHistory(history);}} key={user.id} id={user.id} weights={weightHistory} workout={settings.workout}/>
           <div className="gg-profile-section-name"><span>{t('profilePage.tracking')}</span><h2>{t('profilePage.measures')}</h2></div>
           <div className="gg-profile-stat-grid">
             {(!expanded?stats.slice(0,2):stats).map(([name,value,unit])=><Link to="/profile-form" key={name} aria-label={t('profilePage.update',{name:name.toLocaleLowerCase(locale)})}><span>{name}</span><strong>{value!=null&&value!==''?Number(value).toLocaleString(locale,{maximumFractionDigits:1})+' '+unit:'—'}</strong><FiEdit3 aria-hidden="true"/></Link>)}

@@ -1,3 +1,4 @@
+import {FiMoon} from 'react-icons/fi';
 import React from 'react';
 import {useTranslation} from 'react-i18next';
 import {NavLink} from 'react-router-dom';
@@ -7,7 +8,7 @@ import {useExperience} from '../context/ExperienceContext';
 import {experienceNavigation} from '../utils/experienceNavigation';
 import './DesktopRail.css';
 
-const icons={
+const icons={sleep:FiMoon,
  today:FiHome,food:FiCoffee,workout:FiActivity,weight:FiBarChart2,
  coach:FiUsers,profile:FiUser,cardio:FiHeart,goals:FiTarget,
  library:FiBookOpen,history:FiBarChart2,records:FiActivity,experience:FiSettings
@@ -18,7 +19,7 @@ export default function DesktopRail() {
   const {settings}=useExperience();
   const data=experienceNavigation(settings);
   const shown=[{key:'today',to:'/',label:'Hoje'},
-    ...data.menu.map(item=>({key:item.key,to:item.to,label:item.label}))];
+    {key:'sleep',to:'/sono',label:'Sono'},...data.menu.map(item=>({key:item.key,to:item.to,label:item.label}))];
   if(!shown.some(x=>x.to==='/perfil'))shown.push({key:'profile',to:'/perfil',label:'Perfil'});
   return <aside className="gg-desktop-rail is-expanded" aria-label={t('nav.sidebar')}>
     <div className="gg-desktop-rail-brand">

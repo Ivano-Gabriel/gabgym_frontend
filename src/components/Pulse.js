@@ -129,7 +129,7 @@ export function Energy({value,goal,training=false,userId,children}){
  },[goal,value,training,percent,userId]);
  return <section className={'pulse-energy '+(percent>=80?'pulse-near':'')}>
  <img src={training?'/barra.webp':'/food.webp'} alt=""/>
- <h1>{training?'Treino + Cardio':'Alimentação'}<em>.</em></h1>
+ <h1>{training?'Treino de hoje':'Alimentação'}<em>.</em></h1>
  <div className="pulse-number" key={value}>{fmt(value)} <span>kcal {training?'em movimento':'consumidas'}</span></div>
  {goal?<><div className="pulse-between"><span>Referência · {fmt(goal)} kcal</span><Count value={percent}/></div><Meter label={training?'Desafio diário':'Calorias consumidas'} value={value*100/goal} max={goal} actual={Math.min(goal,value)}/></>:<Link to="/configuracoes">Calcular minhas metas →</Link>}
  {children}</section>;
@@ -173,7 +173,7 @@ export function DayPulse({user,logs,settings}){
  <section className="pulse-box pulse-today">
  <Clock now={now}/>
  <h2>{hour<12?'Bom dia':hour<18?'Boa tarde':'Boa noite'}{name?', '+name:''}!</h2>
- <Link to="/historico">{summary||'Seu dia começa aqui'} →</Link>
+ <Link className="day-pills" to="/historico">{(summary||'Seu dia começa aqui').split(' · ').map(label=><span key={label}>{label.endsWith(' ml')?'Água · '+label:label}</span>)}</Link>
  {history&&<><button type="button" className={'pulse-streak'+(compact?' folded':'')} aria-expanded={!compact} data-cue="fire" onClick={()=>{collapse(!compact);localStorage.setItem(compactKey,compact?'0':'1');}}>
  <Ember/>
  <span><strong>{count} {count===1?'dia':'dias'}</strong> {atRisk?'Registre hoje para continuar':'de sequência'}<small>Últimos 7 dias · {pct}%</small></span><span className="fold-label">{compact?'Abrir':'Fechar'} {compact?'⌄':'⌃'}</span></button>

@@ -1,3 +1,5 @@
+import {updateUser} from '../services/apiService';
+import {persistWeightMeasurement} from '../utils/weightProgress';
 import React,{useEffect,useState} from 'react';
 import {Link} from 'react-router-dom';
 import {getAtividades} from '../services/apiService';
@@ -48,16 +50,35 @@ function RunProgress({id}){
  const [last,prev]=runs;
  const meters=Math.round((last?.distanceKm||0)*1000);
  const diff=prev?meters-Math.round(prev.distanceKm*1000):null;
+ if(!runs.length)return null;
  return <details><summary>Corrida · {last?meters+' m na última sessão':'definir meta'}</summary>
  {prev&&<p>{Math.round(prev.distanceKm*1000)} m → {meters} m ({diff>0?'+':''}{diff} m)</p>}
  <label>Meta por corrida (m)<input inputMode="numeric" type="number" min="1" max="200000" value={goal} onChange={e=>{if(!e.target.value||e.target.validity.valid){setGoal(e.target.value);localStorage.setItem(key,e.target.value);}}}/></label>
  {goal>0&&<><b>{Math.floor(meters*100/goal)}%</b><Meter value={meters*100/goal} label="Meta de corrida"/></>}
- <Link to="/cardio/select">Iniciar cardio →</Link></details>;
+ <small>Rastreamento em pausa. Suas corridas anteriores continuam salvas.</small></details>;
 }
-export default function Evolution({id,weights,workout}){
+export default function Evolution({id,weights,workout,weight,goal,pct,onWeigh}){
  const [photos,set]=useState([]),[busy,wait]=useState(false),[error,fail]=useState(''),[selection,choose]=useState('');
  const [open,show]=useState(false);
  const date=dayKey();
+ const key='gg:checkin:'+id;
+ const [interval,setIntervalDays]=useState(()=>Number(localStorage.getItem(key))||7);
+ const [kg,input]=useState(''),[saving,lock]=useState(false),[status,notify]=useState('');
+ const last=weights[weights.length-1];
+ const next=last?new Date(last.date+'T12:00:00'):null;
+ if(next)next.setDate(next.getDate()+interval);
+ async function weigh(e){
+  e.preventDefault();
+  const value=Number(kg);
+  if(saving||!Number.isFinite(value)||value<20||value>600)return;
+  lock(true);notify('');
+  try{
+   await updateUser(id,{weight:value});
+   try{onWeigh(value,persistWeightMeasurement(id,value,date));celebrate('Peso atualizado! Mais um registro na sua evolução.');input('');}
+   catch{onWeigh(value,weights);notify('Peso salvo. O histórico local está sem espaço.');}
+  }catch{notify('Não foi possível atualizar. Confira sua conexão.');}
+  finally{lock(false);}
+ }
  useEffect(()=>{
   if(!open)return;
   let live=true;
@@ -82,7 +103,16 @@ export default function Evolution({id,weights,workout}){
  const selected=photos.find(x=>x.date===selection)||photos[photos.length-1];
  return <section className="pulse-box pulse-evolution">
  <h2>Minha evolução</h2>
- <Link to="/profile-form">+ Atualizar peso e medidas</Link>
+ <div className="weight-hero" style={{'--weight-cover':'url("/gym.webp")'}}><small>PESO ATUAL</small><strong>{weight?weight.toLocaleString('pt-BR')+' kg':'Sem registro'}</strong>
+ {goal&&<><div className="pulse-between">Meta · {goal} kg <b>{pct===null?'Início':pct+'%'}</b></div><Meter label="Caminho até a meta" value={pct||0}/></>}
+ </div>
+ <form onSubmit={weigh} className="rest-fields"><label>Peso de hoje (kg)<input required type="number" min="20" max="600" step=".1" inputMode="decimal" value={kg} placeholder="0,0" onChange={e=>input(e.target.value)}/></label>
+ <button className="pulse-go" disabled={saving}>{saving?'Salvando…':'Salvar peso'}</button></form>
+ {status&&<p role="status">{status}</p>}
+ <details><summary>{next&&dayKey(next)>date?'Próxima medição · '+next.toLocaleDateString('pt-BR'):'Hora de conferir suas medidas'}</summary>
+ <p>Lembrete neste perfil a partir do último peso registrado.</p>
+ <div className="pulse-row">{[5,7,10,15].map(n=><button key={n} aria-pressed={n===interval} onClick={()=>{localStorage.setItem(key,String(n));setIntervalDays(n);}}>{n} dias</button>)}</div></details>
+ <Link to="/profile-form">Atualizar medidas e meta →</Link>
  {dates.length>0&&<details><summary>Histórico corporal · {dates.length} dia(s)</summary>
  {dates.map(d=>{const weight=weights.find(w=>w.date===d)?.weight;
  return <div key={d}><b>{d.split('-').reverse().join('/')}{weight?' · '+weight+' kg':''}</b>

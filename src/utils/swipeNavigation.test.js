@@ -1,10 +1,10 @@
 import {getSwipeDestination,shouldIgnoreSwipeOrigin} from './swipeNavigation';
-test('abas Hoje, Comer, Treino, Perfil avançam e voltam por gesto',()=>{
+test('abas Hoje, Comer, Treino, Sono avançam e voltam por gesto',()=>{
  expect(getSwipeDestination('/',-120,12,230)).toBe('/alimentacao');
  expect(getSwipeDestination('/alimentacao',-120,12,230)).toBe('/treino');
- expect(getSwipeDestination('/treino',-120,12,230)).toBe('/perfil');
+ expect(getSwipeDestination('/treino',-120,12,230)).toBe('/sono');
  expect(getSwipeDestination('/treino',120,12,230)).toBe('/alimentacao');
- expect(getSwipeDestination('/perfil',-120,12,230)).toBeNull();
+ expect(getSwipeDestination('/sono',-120,12,230)).toBeNull();
  expect(getSwipeDestination('/',120,12,230)).toBeNull();
 });
 test('swipes curtos, verticais, lentos ou fora das abas nao mudam pagina',()=>{

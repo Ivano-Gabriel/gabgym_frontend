@@ -11,6 +11,7 @@ import './styles/mamaco.css';
 import './styles/volt.css';
 import './styles/finish.css';
 import './styles/pulse.css';
+import './styles/recovery.css';
 
 
 const root = ReactDOM.createRoot(document.getElementById('root'));

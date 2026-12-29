@@ -1,3 +1,4 @@
+import {DayGoal,RecordIcon,RestLink} from '../components/DayExtras';
 import {playCue} from '../components/Sound';
 import {DayPulse} from '../components/Pulse';
 import Mamaco from '../components/Mamaco';
@@ -82,6 +83,7 @@ export default function TodayDashboard({settings={food:true,workout:true,weight:
       } catch {
         setLogs(current=>[...current,{...entry,id:'local-'+entry.timestamp}]);
       }
+      window.dispatchEvent(new CustomEvent('gg-cheer',{detail:'Mais '+volume+' ml no diário. Valeu por registrar!'}));
       setQuickMessage({key:'today.savedWater',volume});
     } catch {
       setQuickMessage({key:'today.waterError'});
@@ -98,6 +100,7 @@ export default function TodayDashboard({settings={food:true,workout:true,weight:
       <img src={settings.workout?'/goals.webp':settings.food?'/food.webp':'/gym.webp'} alt=""/>
       <span>{dateLabel}</span>
       <h1>{t('today.title')}<em>.</em></h1>
+      {settings.workout&&user&&<DayGoal user={user} logs={logs}/>}
       <Link to={settings.workout?'/treino':settings.food?'/alimentacao':settings.weight?'/profile-form':'/meu-personal'}>
         {t(settings.workout?'today.startWorkout':settings.food?'today.addMeal':settings.weight?'profilePage.editMeasures':'nav.coach')} <FiArrowRight/>
       </Link>
@@ -120,9 +123,10 @@ export default function TodayDashboard({settings={food:true,workout:true,weight:
         </div>
         {quickMessage&&<p role="status">{t(quickMessage.key,{volume:quickMessage.volume})}</p>}
       </>}
+      {user&&<RestLink id={user.id}/>}
       <details className="volt-details">
         <summary>{t('today.dailyRecords')} <b>{visibleLogs.length}</b></summary>
-        {visibleLogs.slice(-5).reverse().map((item,index)=><p key={item.id||index}>{item.name||(item.type==='water'?t('journal.water'):item.type==='food'?t('journal.food'):item.type==='weight'?t('profilePage.weight'):t('nav.workout'))} {item.volume?item.volume+' ml':item.calories?item.calories+' kcal':''}</p>)}
+        {visibleLogs.slice().reverse().map((item,index)=><p className="record-row" key={item.id||index}><RecordIcon item={item}/>{item.name||(item.type==='water'?t('journal.water'):item.type==='food'?t('journal.food'):item.type==='weight'?t('profilePage.weight'):t('nav.workout'))} {item.volume?item.volume+' ml':item.calories?item.calories+' kcal':''}</p>)}
         <Link to="/registros">{t('nav.records')} →</Link>
       </details>
       {settings.weight&&<details className="volt-details"><summary>{t('nav.goals')} <b>{activeGoals.length}</b></summary>

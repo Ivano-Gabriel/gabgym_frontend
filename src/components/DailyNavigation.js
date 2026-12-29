@@ -1,3 +1,4 @@
+import {FiMoon} from 'react-icons/fi';
 import React,{useEffect,useRef,useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {NavLink,Link,useLocation} from 'react-router-dom';
@@ -8,7 +9,7 @@ import {useExperience} from '../context/ExperienceContext';
 import {experienceNavigation} from '../utils/experienceNavigation';
 import './DailyNavigation.css';
 
-const icons={
+const icons={sleep:FiMoon,
  help:FiHelpCircle,measure:FiEdit3,today:FiHome,food:FiCoffee,workout:FiActivity,weight:FiBarChart2,
  coach:FiUsers,profile:FiUser,cardio:FiHeart,goals:FiTarget,
  library:FiBookOpen,history:FiBarChart2,records:FiActivity,experience:FiSettings

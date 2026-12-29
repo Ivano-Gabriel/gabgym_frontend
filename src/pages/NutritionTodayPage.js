@@ -1,3 +1,5 @@
+import Mamaco from '../components/Mamaco';
+import {RecordIcon} from '../components/DayExtras';
 import {feedback} from '../components/feedback';
 import {playCue} from '../components/Sound';
 import {Energy} from '../components/Pulse';
@@ -138,6 +140,11 @@ export default function NutritionTodayPage() {
       try {
         const response = await getDiaryLogs(user.id, dayKey());
         setLogs(Array.isArray(response.data) ? response.data : []);
+        if(kind==='food'||kind==='water'){
+          const total=summarizeDay(response.data||[]);
+          const n=kind==='food'?total.calories:total.water,g=kind==='food'?target:hydrationTarget;
+          window.dispatchEvent(new CustomEvent('gg-cheer',{detail:(kind==='food'?'Refeição salva! ':'Água registrada! ')+n+(kind==='food'?' kcal':' ml')+' hoje'+(g?' · '+Math.floor(100*n/g)+'% da referência.':'.')}));
+        }
         const title=kind==='food'?'REFEIÇÃO REGISTRADA':kind==='water'?'HIDRATAÇÃO FEITA':'DIÁRIO ATUALIZADO';
         feedback(<div className="gg-toast-copy"><strong>{title}</strong><span>{success}</span></div>,'success',{className:'gg-toast gg-toast-success',icon:<FiCheckCircle aria-hidden="true"/>,autoClose:2800});
       } catch {
@@ -215,6 +222,7 @@ export default function NutritionTodayPage() {
 
         {!loading && user && (
           <>
+            <Mamaco settings={settings} logs={logs} totals={totals} goal={target} page="food"/>
             <QuickPlate key={user.id} userId={user.id} simple={simple} busy={busy} onSave={entry=>perform(()=>addDiaryLog(entry),"Prato registrado por porções.","food")} />
             {simple?<section className="gg-simple-module-summary" aria-label="Resumo do dia"><div><span>Calorias de hoje</span><strong>{totals.calories.toLocaleString('pt-BR')} kcal</strong></div><div><span>Água de hoje</span><strong>{totals.water.toLocaleString('pt-BR')} ml</strong></div><button type="button" disabled={busy} onClick={()=>addWater(250)}>+ 250 ML</button></section>:<>
             <section className="gg-consumption" aria-label="Resumo do dia">
@@ -423,7 +431,7 @@ export default function NutritionTodayPage() {
               </div>
               {foodLogs.length + water.length === 0 && <p className="gg-daily-empty">Seu diário está vazio. Comece com um alimento ou um copo d’água.</p>}
               {[...logs].filter(item => item.type === 'food' || item.type === 'water').reverse().map(item =>
-                <div className="gg-daily-history-item" key={item.id}>
+                <div className="gg-daily-history-item" key={item.id}><RecordIcon item={item}/>
                   <span><strong>{item.name}</strong><small>{item.type === 'water' ? item.volume + ' ml' : item.calories + ' kcal'}</small></span>
                   <button type="button" title={t('journal.deleteLabel',{label:item.name})} aria-label={t('journal.deleteLabel',{label:item.name})} disabled={busy} onClick={()=>setPendingDelete(item.id)}><FiTrash2 /></button>
                   {pendingDelete===item.id&&<div className="gg-daily-confirm" role="group" aria-label={t('journal.deleteLabel',{label:item.name})}><strong>{t('journal.deleteQuestion')}</strong><button type="button" disabled={busy} aria-label={t('journal.cancelDelete')} onClick={()=>setPendingDelete(null)}>{t('journal.cancel')}</button><button type="button" disabled={busy} aria-label={t('journal.confirmDelete')} onClick={()=>removeLog(item.id)}>{t('journal.delete')}</button></div>}

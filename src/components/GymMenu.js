@@ -13,9 +13,9 @@ export default function GymMenu({panel,select,simple}){
  <button type="button" data-cue="back" className="gym-return" onClick={()=>select(root?'':'gym')}><FiArrowLeft/>{root?'Atividades':'Musculação'}</button>
  <h1>{menu?'Musculação':panel==='home'?'Treino em casa':paths[panel][0]}</h1>
  {menu&&<div className="gym-options">
- {Object.entries(paths).map(([id,[title,caption,Icon]])=>simple&&id==='plans'?null:
+ {Object.entries(paths).sort(([a],[b])=>['guide','explore','plans','log'].indexOf(a)-['guide','explore','plans','log'].indexOf(b)).map(([id,[title,caption,Icon]])=>simple&&id==='plans'?null:
  <button type="button" key={id} data-cue="open" className={'gym-choice gym-'+id} onClick={()=>select(id)}>
- {id==='guide'&&<img alt="" src="/barra.webp"/>}
+ {(id==='guide'||id==='explore')&&<img alt="" src={id==='guide'?'/barra.webp':'/atlas.webp'}/>}
  <i><Icon/></i><span>{title}<small>{caption}</small></span><FiChevronRight/>
  </button>)}
  </div>}

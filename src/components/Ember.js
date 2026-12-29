@@ -28,12 +28,12 @@ export default function Ember(){
    for(let j=0;j<h;j++){
     const z=1-j/h,flow=z*5-t*3.6;
     const bend=.105*Math.sin(z*8-t*2.3)*z+.08*z;
-    const width=.32*Math.pow(Math.max(.001,1-z),.83)*Math.min(1,Math.sqrt(Math.max(0,z-.05)*6));
+    const width=.405*Math.pow(Math.max(.001,1-z),.83)*Math.min(1,Math.sqrt(Math.max(0,z-.05)*6));
     for(let i=0;i<w;i++){
      const x=(i/w-.5)*.92-bend;
      const swirl=sample(x*5+t*.45,flow);
      const veins=sample(12*x+swirl*2,flow*1.8);
-     const u=x+(swirl*.48+veins*.17)*(.18+z);
+     const u=x+(swirl*.48+veins*.17)*(.16+z*.66);
      const fine=sample(32*u,flow*3.4);
      const strand=sample(14*u+veins*1.6,flow*.85);
      const heat=(width-Math.abs(u)+.101*veins+.037*fine)*2.87+.065+swirl*.22+strand*.44;
@@ -43,7 +43,7 @@ export default function Ember(){
     }
    }
    ctx.putImageData(pixels,0,0);
-   for(let i=0;i<22;i++){
+   for(let i=0;i<10;i++){
     const phase=(i*.619+t*(.49+.013*i))%1;
     ctx.fillStyle='rgba(255,210,86,'+(.95-phase*.95)+')';
     ctx.beginPath();
@@ -54,7 +54,7 @@ export default function Ember(){
   const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
   let visible=true,frame,last=-100;
   function loop(ms){
-   if(ms-last>=40){draw(ms/1000);last=ms;}
+   if(ms-last>=49){draw(ms/1750);last=ms;}
    frame=requestAnimationFrame(loop);
   }
   function sync(){
