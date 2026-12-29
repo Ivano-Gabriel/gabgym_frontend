@@ -26,7 +26,7 @@
 .day-pills span{padding:7px 10px;border-radius:13px;font:650 13px system-ui;color:#c9ffcf;background:#3f82472e;border:1px solid #78e48b27}
 .day-pills span:nth-child(2):not(:last-child){color:#bfeaff;background:#5489ae24;border-color:#92deff21}
 .day-pills span:last-child{margin-left:auto;background:none;border:none}
-.App .pulse-today .ember{width:clamp(83px,25vw,114px);aspect-ratio:1/1.02}
+.App .pulse-today .ember{width:clamp(83px,25vw,114px);aspect-ratio:1}
 .App .pulse-today .folded .ember{width:48px}
 .App .pulse-today .pulse-streak{padding:4px 0}
 .day-goal{display:grid;gap:7px;margin:0 0 18px;width:min(100%,460px);font:640 14px system-ui;color:white;text-shadow:0 1px 6px #000;--accent:#77ff8f}
