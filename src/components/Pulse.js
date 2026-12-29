@@ -145,6 +145,7 @@ export function DayPulse({user,logs,settings}){
  const now=useMinute(),today=dayKey(now),id=user.id;
  const [history,setHistory]=useState(null);
  const nextToggle=useRef(0);
+ const [motion,animate]=useState(null);
  const compactKey='pulse:compact:'+id;
  const [compact,collapse]=useState(()=>localStorage.getItem(compactKey)==='1');
  const [setup,show]=useState(()=>!localStorage.getItem('pulse:done:'+id)&&(!suggestDailyGoals(user)||localStorage.getItem('gabgym:burn-goal:'+id)===null));
@@ -175,10 +176,11 @@ export function DayPulse({user,logs,settings}){
  <Clock now={now}/>
  <h2>{hour<12?'Bom dia':hour<18?'Boa tarde':'Boa noite'}{name?', '+name:''}!</h2>
  <Link className="day-pills" to="/historico">{(summary||'Seu dia começa aqui').split(' · ').map(label=><span key={label}>{label.endsWith(' ml')?'Água · '+label:label}</span>)}</Link>
- {history&&<><button type="button" className={'pulse-streak'+(compact?' folded':'')} aria-expanded={!compact} data-silent="" onClick={()=>{
+ {history&&<><button type="button" className={'pulse-streak'+(compact?' folded':'')} aria-expanded={!compact} data-motion={motion} data-silent="" onClick={()=>{
   const now=performance.now();
   if(now<nextToggle.current)return;
   nextToggle.current=now+300;
+  animate(compact?'lift':'land');
   if(compact)playCue('fire');
   collapse(!compact);
   localStorage.setItem(compactKey,compact?'0':'1');
