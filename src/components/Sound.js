@@ -13,7 +13,7 @@ const clips={
 };
 const listeners=new Set(), buffers=new Map(), active=new Map();
 let context,master,previewing=false;
-const url=name=>'/sfx/'+name+'.mp3?v=2';
+const url=name=>'/sfx/'+name+'.mp3?v='+(['fire','pour'].includes(name)?3:2);
 
 function load(name){
  if(!buffers.has(name)){
@@ -52,11 +52,12 @@ const rewards={win:1,brass:2,punk:3};
 export function playCue(kind,preview=false){
  if(!enabled||typeof Audio==='undefined')return;
  const name=kind==='spark'?'win':clips[kind]?kind:'tap';
+ if(name==='fire'&&active.has('halter'))return;
  if(preview||previewing)stopAll();
  previewing=preview;
  unlock();
  const water=name==='water'||name==='pour';
- const channel=water?'water':rewards[name]?'reward':'ui';
+ const channel=name==='fire'?'halter':water?'water':rewards[name]?'reward':'ui';
  if(!preview&&channel==='reward'&&active.get('reward')?.priority>=rewards[name])return;
  if(water){stop('reward');stop('ui');}
  if(name==='alert')stop('water');

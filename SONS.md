@@ -14,8 +14,8 @@ Os efeitos em `public/sfx` são cortes dos arquivos enviados para o projeto. Os 
 | send | `47313572-notification-2-269292.mp3` | .16 | .35 |
 | meal | `u_o8xh7gwsrj-correct_answer_toy_bi-bling-476370.mp3` | .01 | .8 |
 | water | `realsoundeffects-pouring-watter-in-the-glass-short-version-real-sound-600583.mp3` | .01 | .83 |
-| pour | `realsoundeffects-pouring-watter-in-the-glass-short-real-sound-600584.mp3` | .01 | 2.15 |
-| fire | `u_ml52e3xzf7-metal-impact-247482.mp3` | .01 | .38 |
+| pour | `realsoundeffects-pouring-watter-in-the-glass-short-real-sound-600584.mp3` | .39 | 1.65 |
+| fire | `freesound_community-badass-victory-85546.mp3` | .025 | 1.15 |
 | win | `puyopuyomegafan1234-winner-game-sound-404167.mp3` | .03 | 1.72 |
 | sleep | `freesound_community-dreamy-bells-47721.mp3` | .03 | 2.4 |
 | brass | `u_ss015dykrt-brass-fanfare-with-timpani-and-winchimes-reverberated-146260.mp3` | .01 | 3.15 |

@@ -10,7 +10,7 @@ test('repeated pours restart, and a weekly reward waits for the last pour',async
   state='running';
   currentTime=5;
   createGain(){return {gain:{},connect:jest.fn()};}
-  async decodeAudioData(url){return {url,duration:url.includes('pour')?2.15:.83};}
+  async decodeAudioData(url){return {url,duration:url.includes('pour')?1.65:.83};}
   createBufferSource(){
    const source={start:jest.fn(),stop:jest.fn(),connect:jest.fn()};
    sources.push(source);
@@ -27,12 +27,23 @@ test('repeated pours restart, and a weekly reward waits for the last pour',async
   await flush();
   expect(sources[0].stop).toHaveBeenCalled();
   expect(sources[1].buffer.url).toContain('/pour.mp3');
-  expect(sources[2].start).toHaveBeenCalledWith(7.15);
+  expect(sources[2].start).toHaveBeenCalledWith(6.65);
+  playCue('fire');
+  playCue('fire');
+  await flush();
+  playCue('fire');
+  await flush();
+  expect(sources).toHaveLength(4);
+  expect(sources[3].stop).not.toHaveBeenCalled();
+  sources[3].onended();
+  playCue('fire');
+  await flush();
+  expect(sources).toHaveLength(5);
   fireEvent.click(screen.getByLabelText('Sons do app'));
   expect(sources[2].stop).toHaveBeenCalled();
   playCue('water');
   await flush();
-  expect(sources).toHaveLength(3);
+  expect(sources).toHaveLength(5);
  }finally{
   window.fetch=previous;
   delete window.AudioContext;
