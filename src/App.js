@@ -1,3 +1,5 @@
+import {syncCardio} from './utils/cardioStore';
+import CardioPage from './pages/CardioPage';
 import {pageTop} from './utils/pageTop';
 import MemberMenu from './components/MemberMenu';
 import SleepPage from './pages/SleepPage';
@@ -79,6 +81,13 @@ function AppContent() {
   const {settings,ready,accountId,error,refresh}=useExperience();
   const student=isLoggedIn()&&!isPersonal()&&!isSuperAdmin();
 
+  React.useEffect(()=>{
+    if(!student||!accountId)return;
+    const flush=()=>syncCardio(accountId);
+    flush();
+    window.addEventListener('online',flush);
+    return ()=>window.removeEventListener('online',flush);
+  },[student,accountId]);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [showTutorialModal, setShowTutorialModal] = useState(false);
   const location = useLocation();
@@ -182,7 +191,7 @@ function AppContent() {
       {isLoggedIn() && !isAuthPage && !isPersonal() && <DesktopRail />}
 
       {isOverlayActive && ( <div className={`site-blur-overlay active`} onClick={() => { closeAllMenus(); setShowTutorialModal(false); }}></div> )}
-      {student&&['/configuracoes','/profile-form','/historico','/cardio/select','/exercise-library','/routine-generator','/registros'].includes(location.pathname)&&<button className="pulse-back" data-cue="back" onClick={()=>window.history.state?.idx>0?navigate(-1):navigate('/',{replace:true})}>‹ Voltar</button>}
+      {student&&['/configuracoes','/profile-form','/historico','/exercise-library','/routine-generator','/registros'].includes(location.pathname)&&<button className="pulse-back" data-cue="back" onClick={()=>window.history.state?.idx>0?navigate(-1):navigate('/',{replace:true})}>‹ Voltar</button>}
       <NetworkStatus/><ToastContainer position="top-right" className="gg-toast-container" newestOnTop limit={3} autoClose={3200} hideProgressBar={false} theme="dark" closeOnClick={false} draggable={false}/>
 
       <main ref={swipeSurface} className={isAuthPage ? 'gg-auth-main' : 'gg-swipe-surface'} onTouchStart={onTabTouchStart} onTouchMove={onTabTouchMove} onTouchEnd={onTabTouchEnd} onTouchCancel={()=>{swipeStart.current=null;resetSwipe();}}>
@@ -200,7 +209,7 @@ function AppContent() {
           <Route path="/legado/dietas" element={<DietPage />} />
           <Route path="/alimentacao" element={<RequireAuth><NutritionTodayPage /></RequireAuth>} />
           <Route path="/sono" element={<RequireAuth><SleepPage/></RequireAuth>}/>
-          <Route path="/cardio/*" element={<Navigate replace to="/treino"/>}/>
+          <Route path="/cardio/*" element={<RequireAuth><CardioPage key={accountId}/></RequireAuth>}/>
           <Route path="/curiosidades" element={<CuriositiesPage />} />
           <Route path="/biblioteca" element={<BibliotecaPage />} />
           <Route path="/me-ajude" element={<MeAjudePage />} />

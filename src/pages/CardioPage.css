@@ -1,163 +1,49 @@
-/* src/pages/CardioPage.css */
-
-.cardio-page-container {
-  display: flex;
-  flex-direction: column;
-  height: calc(100vh - 60px); /* Altura total menos o header */
-  background-color: #121212;
-  color: white;
+.App .run-lab{width:min(620px,100%);box-sizing:border-box;margin:auto;padding:14px 15px calc(145px + env(safe-area-inset-bottom));color:#f6fff9;display:grid;grid-template-columns:minmax(0,1fr);gap:15px;font:550 15px/1.48 system-ui;text-align:left;font-variant-numeric:tabular-nums}
+.App .run-lab :is(.run-back,details>a){color:#83ff9f;text-decoration:none}
+.run-lab .run-back{padding:10px 0}
+.run-lab header,.run-goal,.run-actions,.run-tabs{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.run-lab header span,.run-lab label{display:flex;gap:9px;align-items:center}
+.run-lab header span{color:#8dffac;font:800 13px system-ui;letter-spacing:.12em}
+.run-lab input{accent-color:#7aff93;width:19px;height:19px}
+.App .run-lab p{margin:0;color:#c8dace;font:540 15px/1.45 system-ui}
+.App .run-lab p[role=status]{border-left:3px solid #72ff91;padding:9px 14px;background:#193226;border-radius:0 13px 13px 0}
+.App .run-lab small{font:550 13px/1.4 system-ui;color:#b6cbbf}
+.App .run-lab :is(.run-actions,.run-tabs) button,.App .run-lab>button,.App .run-lab a.run-main{display:flex;justify-content:center;align-items:center;gap:6px;min-height:52px;flex:1;padding:10px 6px;background:#192a21;border:1px solid #354b40;color:white;border-radius:16px;font:720 15px system-ui;cursor:pointer;text-decoration:none}
+.App .run-lab .run-tabs button[aria-pressed=true]{color:#96ffb2;border-color:#5ae97c;background:#153821}
+.App .run-lab .run-actions .run-main,.App .run-lab a.run-main{background:#68ff8b;color:#05180d;font-size:17px}
+.App .run-lab button:disabled{opacity:.48}
+.run-dash{background:radial-gradient(ellipse at 98% -5%,#1e5738,transparent 63%),linear-gradient(145deg,#14251d,#0d1511);border:1px solid #345442;border-radius:26px;padding:clamp(15px,5vw,26px)}
+.App .run-dash h1{margin:10px 0 18px;color:#f7fff8;font:850 clamp(46px,15vw,80px)/1 system-ui;letter-spacing:-.065em;text-transform:none}
+.run-dash em{font-size:22px;letter-spacing:-.04em;color:#78ff9e}
+.run-goal{font-size:14px}
+.run-goal b{color:#89ffa3}
+.run-track{height:7px;background:#ffffff20;margin:9px 0 20px;border-radius:10px;overflow:hidden}
+.run-track i{display:block;height:100%;background:linear-gradient(90deg,#33caab,#8fff73);transition:width .5s}
+.run-numbers{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.run-numbers div{display:grid;gap:4px;border-top:1px solid #f0fff51c;padding-top:12px}
+.run-numbers b{font:750 clamp(21px,6.2vw,32px)/1.1 system-ui;letter-spacing:-.045em}
+.run-lab summary{padding:14px 0;cursor:pointer;color:#b4e9c2}
+.run-route{width:100%;max-height:280px;border-radius:20px;border:1px solid #284835;background-color:#0c1812;background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:24px 24px}
+.run-pocket[open]{position:fixed;inset:0;width:100vw;height:100dvh;max-height:none;max-width:none;margin:0;padding:0;border:0;background:#000;color:#aac3b2;display:grid;place-items:center;overscroll-behavior:none}
+.run-pocket::backdrop{background:black}
+.run-pocket div{width:min(80vw,400px);display:grid;justify-items:center;text-align:center;gap:16px;font:580 17px system-ui;font-variant-numeric:tabular-nums}
+.run-pocket b{font-size:clamp(44px,13vw,75px);letter-spacing:-.05em}
+.run-pocket strong{font-size:32px}
+.run-pocket label{width:100%;margin-top:6vh}
+.run-pocket input{display:block;width:100%;height:58px;accent-color:#83c098;touch-action:none}
+.App .studio .pulse-doors .run-door{background:radial-gradient(ellipse at 90% 30%,#226841,transparent 59%),#0d1f17;grid-column:1/-1;min-height:132px;text-align:left;align-content:center}
+.run-door svg{position:absolute;right:5%;top:16%;font-size:85px;opacity:.25;rotate:-15deg}
+.App .run-lab .run-actions{position:sticky;bottom:calc(104px + env(safe-area-inset-bottom));z-index:2;background:#0c120fff;border-radius:17px;box-shadow:0 0 0 4px #0c120f}
+.run-pocket input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:48px;height:48px;background:#97d4ad;border-radius:50%}
+.run-pocket input[type=range]{appearance:none;-webkit-appearance:none;box-sizing:border-box;border-radius:32px;background:#101a15;border:1px solid #304437;padding:4px}
+.run-pocket input::-moz-range-thumb{width:46px;height:46px;background:#97d4ad;border-radius:50%}
+@media(max-width:440px){
+ .App .run-lab{gap:11px;padding-top:6px}
+ .App .run-lab .run-dash{padding:15px}
+ .App .run-dash h1{margin:5px 0 10px}
+ .run-numbers{gap:9px}
+ .run-numbers div{padding-top:7px;gap:0}
+ .run-track{margin-bottom:11px}
+ .App .run-lab p{font-size:14px}
 }
-
-.metrics-panel {
-  padding: 30px 20px;
-  text-align: center;
-  border-bottom: 1px solid #333;
-}
-
-.main-metric #duration {
-  font-family: 'Anton', sans-serif;
-  font-size: 5em;
-  font-weight: bold;
-  line-height: 1;
-}
-
-.main-metric label {
-  font-size: 1em;
-  color: #aaa;
-  text-transform: uppercase;
-}
-
-.secondary-metrics {
-  display: flex;
-  justify-content: space-around;
-  margin-top: 25px;
-}
-
-.secondary-metrics > div {
-  display: flex;
-  flex-direction: column;
-}
-
-.secondary-metrics span {
-  font-size: 2.2em;
-  font-weight: bold;
-}
-
-.secondary-metrics label {
-  font-size: 0.8em;
-  color: #aaa;
-  text-transform: uppercase;
-}
-
-.map-placeholder {
-  flex-grow: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #333; /* Cor temporária para o mapa */
-  color: #666;
-  font-size: 2em;
-}
-
-.controls-panel {
-  padding: 20px;
-  background-color: #1a1a1a;
-  display: flex;
-  justify-content: center;
-}
-
-.start-button, .pause-button, .finish-button {
-  width: 80%;
-  max-width: 400px;
-  padding: 18px;
-  border: none;
-  border-radius: 50px;
-  font-size: 1.2em;
-  font-weight: bold;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.start-button {
-  background-color: var(--primaryGreen);
-  color: var(--darkText);
-}
-
-.start-button:hover {
-  filter: brightness(1.1);
-}
-
-.running-controls {
-  display: flex;
-  width: 100%;
-  justify-content: space-around;
-  gap: 15px;
-}
-
-.pause-button {
-  background-color: #444;
-  color: white;
-}
-
-.finish-button {
-  background-color: #197044;
-  color: white;
-}
-
-.pause-button:hover, .finish-button:hover {
-  filter: brightness(1.2);
-}
-
-.map-container {
-  flex-grow: 1; /* Isso faz ele ocupar todo o espaço vertical que sobrar */
-  width: 100%;
-}
-
-/* Esta classe é aplicada AUTOMATICAMENTE pelo Leaflet dentro da de cima */
-.leaflet-container {
-  width: 100%;
-  height: 100%; /* Isso faz o mapa preencher o container */
-}
-/* Adições: link de voltar e nome da atividade escolhida */
-.gg-cardio-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--gg-muted, #8CA091);
-  text-decoration: none;
-  font-size: 0.82em;
-  font-weight: 700;
-  margin: 12px 0 0 16px;
-}
-.gg-cardio-back:hover { color: var(--gg-neon, #59ff73); }
-
-.gg-cardio-activity-name {
-  text-align: center;
-  font-family: var(--gg-font-display, 'Anton', sans-serif);
-  font-weight: 400;
-  font-size: 1.3em;
-  margin: 8px 0;
-  color: var(--gg-text, #fff);
-}
-/* Revisão de cores GABGYM 2.4 */
-
-/* Rota de GPS continua com os componentes e cálculos originais. */
-.gg-cardio-container { background:#171717; }
-.gg-cardio-back { color:#f5f5f3; }
-.gg-cardio-container :is(button,a):focus-visible { outline:3px solid #59ff73; outline-offset:2px; }
-
-
-/* GPS precisa de espaço rolável: altura fixa escondia comandos sob o Hub. */
-.cardio-page-container {height:auto; min-height:100dvh; padding-bottom:calc(155px + env(safe-area-inset-bottom,0px)); background:#171717; }
-.gg-cardio-gps-status {margin:8px 15px;padding:11px 13px;border-radius:10px;background:#394147;color:#f5f5f5;border:1px solid #34453d;font-size:12px;text-align:center;}
-.metrics-panel {padding:19px 13px;}
-.main-metric #duration {font-size:clamp(45px,10vw,76px);}
-.secondary-metrics {gap:8px;flex-wrap:wrap;}
-.secondary-metrics span {font-size:clamp(22px,5vw,34px);font-variant-numeric:tabular-nums;}
-.map-container {flex-grow:0;height:clamp(255px,42dvh,450px);min-height:255px;}
-.controls-panel {position:relative;z-index:1;padding:19px 14px 30px;background:#242b30;min-height:95px;}
-.start-button,.pause-button,.finish-button {min-height:56px;border-radius:12px;}
-.start-button {background:#197044;color:#f5f5f5;box-shadow:0 5px 15px rgba(0,0,0,.19);}
-.pause-button {background:#424d55;color:#fff;}
-.finish-button {background:#197044;color:#fff;}
-.cardio-page-container :is(button,a):focus-visible{outline:3px solid #59ff73;outline-offset:3px;}
+@media(min-width:920px){.App .run-lab .run-actions{bottom:20px}}

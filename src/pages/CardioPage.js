@@ -1,284 +1,210 @@
-import {feedback} from '../components/feedback';
-// src/pages/CardioPage.js (Versão Final com GPS e Cálculos Corrigidos)
-
-import React, { useState, useEffect, useRef } from 'react';
-import { useLocation, useNavigate, Link } from 'react-router-dom';
-import { MapContainer, TileLayer, Marker, Popup, Polyline } from 'react-leaflet';
-import 'leaflet/dist/leaflet.css';
-import L from 'leaflet';
-import { toast } from 'react-toastify';
-import { getUser, addDiaryLog } from '../services/apiService';
-import { FiArrowLeft } from 'react-icons/fi';
+import React,{useCallback,useEffect,useRef,useState} from 'react';
+import {createPortal} from 'react-dom';
+import {Link} from 'react-router-dom';
+import {FiLock,FiNavigation,FiPause,FiPlay,FiFlag} from 'react-icons/fi';
+import {useExperience} from '../context/ExperienceContext';
+import {getCurrentUser} from '../services/apiService';
+import {dayKey} from '../utils/nutrition';
+import {advance} from '../utils/gpsTracking';
+import {readCardio,persistCardio,removeCardio,syncCardio} from '../utils/cardioStore';
+import {playCue} from '../components/Sound';
 import './CardioPage.css';
-import { filterGpsStep } from '../utils/gpsTracking';
-import { dayKey } from '../utils/nutrition';
 
-// --- CORREÇÃO DO ÍCONE DO MARCADOR ---
-import icon from 'leaflet/dist/images/marker-icon.png';
-import iconShadow from 'leaflet/dist/images/marker-shadow.png';
-
-let DefaultIcon = L.icon({
-    iconUrl: icon,
-    shadowUrl: iconShadow,
-    iconAnchor: [12, 41]
-});
-L.Marker.prototype.options.icon = DefaultIcon;
-// --- FIM DA CORREÇÃO ---
-
-
-// =================================================================
-// FUNÇÕES AUXILIARES
-// =================================================================
-
-const formatTime = (totalSeconds) => {
-  const hours = Math.floor(totalSeconds / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = totalSeconds % 60;
-
-  return [hours, minutes, seconds]
-    .map(val => val.toString().padStart(2, '0'))
-    .join(':');
+const StreetMap=React.lazy(()=>import('../components/StreetMap'));
+const clock=t=>{
+ const n=Math.floor(t),two=x=>String(x).padStart(2,'0');
+ return (n>=3600?Math.floor(n/3600)+':':'')+two(Math.floor(n/60)%60)+':'+two(n%60);
 };
+const km=m=>(m/1000).toFixed(3).replace('.',',');
+const empty={distance:0,energy:0,elapsed:0,moving:0,splits:[],trace:[],kind:'Corrida',status:'Pronto para começar'};
+const elapsed=s=>s.elapsed+(s.since?Math.max(0,Date.now()-s.since)/1000:0);
+const paused=s=>({...s,elapsed:elapsed(s),since:null,anchor:null,breakPath:true});
 
-const calculatePace = (timeInSeconds, distanceInKm) => {
-    if (distanceInKm === 0) return '00:00';
-    const pace=Math.round(timeInSeconds/distanceInKm);
-    return String(Math.floor(pace/60)).padStart(2,'0')+':'+String(pace%60).padStart(2,'0');
-};
-
-// Fórmula de calorias baseada na distância (aproximação: 1 kcal por kg de peso por km percorrido)
-const calculateCalories = (distanceInKm, weightKg, activity, seconds) => {
-    if(activity.id&&activity.id!=='corrida')return distanceInKm>0?Math.round(activity.metValue*weightKg*seconds/3600):0;
-    return Math.round(distanceInKm * weightKg);
-};
-
-// =================================================================
-// COMPONENTE PRINCIPAL DA PÁGINA
-// =================================================================
-
-const defaultRun={name:'Corrida',id:'corrida'};
-function CardioPage() {
-  const location = useLocation();
-  const navigate = useNavigate();
-  const activity = location.state?.activity || defaultRun;
-
-  const [isActive, setIsActive] = useState(false);
-  const [isPaused, setIsPaused] = useState(true);
-  const [time, setTime] = useState(0);
-  const [distance, setDistance] = useState(0);
-  const [calories, setCalories] = useState(0);
-  const [pace, setPace] = useState('00:00');
-  const [position, setPosition] = useState([-9.5186, -36.0625]);
-  const [path, setPath] = useState([]);
-  const [userWeight, setUserWeight] = useState(0); // Sem peso informado, não inventar gasto calórico
-  const [isSaving, setIsSaving] = useState(false);
-
-  const intervalRef = useRef(null);
-  const mapRef = useRef(null);
-  const lastGoodFixRef = useRef(null);
-  const [gpsStatus, setGpsStatus] = useState('Aguardando início');
-
-  // Busca o peso real do usuário (antes era sempre 75kg fixo pra todo mundo)
-  useEffect(() => {
-    const userId = localStorage.getItem('userId');
-    if (!userId) return;
-    getUser(userId)
-      .then(response => {
-        const peso = parseFloat(response.data.weight);
-        if (peso > 0) setUserWeight(peso);
-      })
-      .catch(err => console.error('Erro ao buscar peso do usuário:', err));
-  }, []);
-
-  const elapsed=useRef(0);
-  const since=useRef(null);
-  const [waiting,setWaiting]=useState(false);
-  useEffect(()=>{
-    if(!isActive||isPaused)return;
-    since.current=Date.now();
-    const update=()=>setTime(Math.floor((elapsed.current+Date.now()-since.current)/1000));
-    intervalRef.current=setInterval(update,400);
-    let lock,closed=false;
-    async function wake(){
-      if(document.visibilityState!=='visible'||!navigator.wakeLock)return;
-      try{
-        const next=await navigator.wakeLock.request('screen');
-        if(closed)await next.release();else lock=next;
-      }catch{/* GPS funciona sem bloqueio de tela. */}
-    }
-    wake();
-    document.addEventListener('visibilitychange',wake);
-    return ()=>{
-      closed=true;
-      clearInterval(intervalRef.current);
-      document.removeEventListener('visibilitychange',wake);
-      lock?.release().catch(()=>{});
-      elapsed.current+=Date.now()-since.current;
-      since.current=null;
-    };
-  },[isActive,isPaused]);
-
-  // Vigia do GPS
-  useEffect(() => {
-    if (isActive && !isPaused) {
-      const watchId = navigator.geolocation.watchPosition(
-        (pos) => {
-          // GPS parado oscila. Não somar pontos fora da precisão/velocidade plausível.
-          const prev = lastGoodFixRef.current;
-          if (!prev || pos.timestamp-prev.timestamp>90000) {
-            if (Number(pos.coords.accuracy) <= 35) {
-              lastGoodFixRef.current = pos;
-              setGpsStatus('GPS conectado. Aguardando deslocamento');
-              const point=[pos.coords.latitude,pos.coords.longitude];
-              setPosition(point);
-              setPath(lines=>[...lines,[point]]);
-              mapRef.current?.setView(point,16);
-            } else setGpsStatus('GPS impreciso: buscando sinal melhor');
-            return;
-          }
-          const segmentKm = filterGpsStep(prev, pos);
-          if (segmentKm === null) {
-            setGpsStatus(pos.coords.accuracy > 35 ? 'GPS impreciso: buscando sinal melhor' : 'Aguardando deslocamento real');
-            return;
-          }
-          const newPosition = [pos.coords.latitude, pos.coords.longitude];
-          lastGoodFixRef.current = pos;
-          setGpsStatus('GPS conectado · precisão de '+Math.round(pos.coords.accuracy)+' m');
-          setPosition(newPosition);
-          setPath(lines=>[...lines.slice(0,-1),[...(lines[lines.length-1]||[]),newPosition]]);
-          setDistance(distanceKm => distanceKm + segmentKm);
-          if (mapRef.current) mapRef.current.flyTo(newPosition, 16);
-        },
-        (error) => { lastGoodFixRef.current=null;setGpsStatus(error.code===1?'Permita a localização e retome.':'Sinal perdido. Reconectando…');if(error.code===1)setIsPaused(true); },
-        { enableHighAccuracy: true, timeout: 5000, maximumAge: 0 }
-      );
-      return () => navigator.geolocation.clearWatch(watchId);
-    }
-  }, [isActive, isPaused]);
-
-  // Vigia para atualizar calorias e pace SOMENTE quando os dados mudam
-  useEffect(() => {
-      setCalories(calculateCalories(distance, userWeight, activity, time));
-      setPace(calculatePace(time, distance));
-  }, [time, distance, userWeight, activity]);
-
-  const handleStart = () => {
-    elapsed.current=0;setTime(0);
-    setDistance(0);
-    setCalories(0);
-    setPace('00:00');
-    setPath([]);
-    lastGoodFixRef.current = null;
-    setGpsStatus('Buscando GPS...');
-    if (!navigator.geolocation) {setGpsStatus('GPS indisponível neste dispositivo');return;}
-
-    setWaiting(true);
-    navigator.geolocation.getCurrentPosition((pos) => {
-        const { latitude, longitude } = pos.coords;
-        const startPosition = [latitude, longitude];
-        setPosition(startPosition);
-        setWaiting(false);
-        const precise=pos.coords.accuracy<=35;
-        setPath(precise?[[startPosition]]:[]);
-        lastGoodFixRef.current=precise?pos:null;
-        setGpsStatus(precise?'GPS conectado. Aguardando deslocamento':'Aguardando sinal melhor');
-        if (mapRef.current) {
-            mapRef.current.flyTo(startPosition, 16);
-        }
-        setIsActive(true);
-        setIsPaused(false);
-    }, 
-    (error) => {
-        console.error("Não foi possível obter a localização inicial:", error);
-        setWaiting(false);setGpsStatus(error.code===1?'Permita o acesso à localização para iniciar.':'Sem sinal. Tente ao ar livre.');
-    },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
-  };
-
-  const handlePauseResume = () => {
-    // Nunca somar a distância percorrida durante a pausa.
-    lastGoodFixRef.current = null;
-    setGpsStatus(isPaused ? 'Reconectando GPS…' : 'GPS pausado');
-    setIsPaused(!isPaused);
-  };
-  
-  const handleFinish = async () => {
-    if(isSaving)return;
-    lastGoodFixRef.current=null;
-    setIsPaused(true);
-
-    const userId = localStorage.getItem('userId');
-    if (!userId) {
-      toast.error('Você precisa estar logado pra registrar essa atividade.');
-      return;
-    }
-
-    setIsSaving(true);
-    try {
-      await addDiaryLog({
-        userId: parseInt(userId, 10),
-        type: 'cardio',
-        name: activity.name,
-        calories: calories,
-        durationSeconds: time,
-        distanceKm: parseFloat(distance.toFixed(3)),
-        logDate: dayKey(),
-        timestamp: Date.now(),
-      });
-      feedback(`${activity.name} registrada! ${calories} kcal queimadas.`);
-      sessionStorage.setItem('pulse:cardio:'+userId,String(calories));navigate('/treino');
-    } catch (err) {
-      console.error('Erro ao salvar cardio:', err);
-      toast.error('Não foi possível salvar essa atividade. Tenta de novo.');
-    } finally {
-      setIsSaving(false);
-    }
-  };
-
-  return (
-    <div className="cardio-page-container">
-      <Link to="/cardio/select" className="gg-cardio-back"><FiArrowLeft /> Trocar Atividade</Link>
-      <h2 className="gg-cardio-activity-name">{activity.name}</h2>
-      <p className="gg-cardio-gps-status" role="status">{gpsStatus}</p>
-      <small>Mantenha a tela aberta. Trechos sem sinal ou em pausa não entram na distância. Calorias estimadas.</small>
-      <div className="metrics-panel">
-        <div className="main-metric">
-          <span id="duration">{formatTime(time)}</span>
-          <label>Duração</label>
-        </div>
-        <div className="secondary-metrics">
-          <div><span>{distance.toFixed(2)}</span><label>Distância (km)</label></div>
-          <div><span>{calories}</span><label>Calorias (kcal)</label></div>
-          <div><span>{pace}</span><label>Ritmo médio (min/km)</label></div>
-        </div>
-      </div>
-
-      <div className="map-container">
-        <MapContainer center={position} zoom={16} scrollWheelZoom={false} ref={mapRef}>
-          <TileLayer
-            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-          />
-          <Marker position={position}>
-            <Popup>Você está aqui!</Popup>
-          </Marker>
-          <Polyline pathOptions={{ color: '#59ff73', weight: 5, opacity: 0.85 }} positions={path} />
-        </MapContainer>
-      </div>
-
-      <div className="controls-panel">
-        {!isActive ? (
-          <button className="start-button" disabled={waiting} onClick={handleStart}>{waiting?'BUSCANDO GPS…':'INICIAR'}</button>
-        ) : (
-          <div className="running-controls">
-            <button className="pause-button" disabled={isSaving} onClick={handlePauseResume}>{isPaused ? 'RETOMAR' : 'PAUSA'}</button>
-            <button className="finish-button" onClick={handleFinish} disabled={isSaving}>
-              {isSaving ? 'SALVANDO...' : 'CONCLUIR'}
-            </button>
-          </div>
-        )}
-      </div>
-    </div>
-  );
+function Pocket({s,seconds,exit,screen}){
+ const dialog=useRef();
+ useEffect(()=>{const el=dialog.current;el.showModal();return ()=>el.close();},[]);
+ return createPortal(<dialog ref={dialog} className="run-pocket" onCancel={exit}>
+ <div><FiLock/><b>{clock(seconds)}</b><strong>{km(s.distance)} km</strong>
+ <small>{s.status}</small><small>{screen?'Tela ativa':'A tela pode apagar'}</small>
+ <label>Deslize para destravar
+ <input type="range" defaultValue="0" min="0" max="100" onChange={e=>{if(+e.target.value>=94)exit();}}
+ onPointerUp={e=>{e.target.value=0;}} onPointerCancel={e=>{e.target.value=0;}}/></label></div></dialog>,document.body);
 }
+export default function CardioPage(){
+ const {accountId:id}=useExperience();
+ const [s,render]=useState(()=>{
+  const draft=readCardio(id);
+  return draft?{...empty,...draft,status:draft.entry?'Aguardando envio':'Sessão recuperada · GPS pausado'}:{...empty,userId:id};
+ });
+ const ref=useRef(s),[weight,setWeight]=useState(null),[ready,setReady]=useState(false);
+ const [screen,setScreen]=useState(false),[pocket,cover]=useState(false),[streets,map]=useState(false);
+ const [notice,say]=useState(''),[busy,wait]=useState(false),[saved,success]=useState(false);
+ const [voice,speak]=useState(false),[online,connect]=useState(navigator.onLine);
+ const [,tick]=useState(0);
+ const active=!!s.since,seconds=elapsed(s);
+ const goal=Number(localStorage.getItem('pulse:run:'+id))||1000;
+ const target=s.kind==='Corrida'?goal:1000;
+ const pct=Math.floor(Math.round(s.distance)*100/target);
+ const pace=s.distance?clock(Math.round(s.moving*1000/s.distance)):'—';
+ const commit=useCallback(next=>{
+  ref.current=next;render(next);
+  if(next.uid&&!next.entry&&!persistCardio(paused(next)))say('Sem espaço local. Mantenha a página aberta para não perder o treino.');
+ },[]);
+ const pause=useCallback((message='Pausado')=>{
+  if(!ref.current.since)return;
+  commit({...paused(ref.current),status:message});
+  cover(false);
+ },[commit]);
+ useEffect(()=>{
+  let live=true;
+  getCurrentUser().then(({data})=>{if(live&&String(data.id)===String(id)){setWeight(Number(data.weight)||0);setReady(true);}}).catch(()=>{if(live)say('Sem conexão com o perfil. Tente novamente ao voltar a rede.');});
+  function network(){connect(navigator.onLine);}
+  function sent(e){
+   if(e.detail.cardioId!==ref.current.uid)return;
+   if(e.detail.logDate===dayKey())sessionStorage.setItem('pulse:cardio:'+id,String(e.detail.calories));
+   success(true);say('Salvo no diário!');playCue('spark');
+  }
+  window.addEventListener('gg-cardio-sync',sent);
+  if(ref.current.entry&&!readCardio(id))success(true);
+  window.addEventListener('online',network);window.addEventListener('offline',network);
+  return ()=>{live=false;window.removeEventListener('gg-cardio-sync',sent);window.removeEventListener('online',network);window.removeEventListener('offline',network);};
+ },[id]);
 
-export default CardioPage;
+ useEffect(()=>{
+  if(!active)return;
+  let closed=false,lock,watch,pending=false,last=Date.now(),backup=last,generation=0;
+  async function wake(){
+   if(closed||document.hidden||!navigator.wakeLock||pending||lock)return;
+   pending=true;
+   try{
+    const token=await navigator.wakeLock.request('screen');
+    if(closed||document.hidden){await token.release();return;}
+    lock=token;setScreen(true);
+    token.addEventListener('release',()=>{if(lock===token){lock=null;if(!closed)setScreen(false);}});
+   }catch{if(!closed)setScreen(false);}finally{pending=false;}
+  }
+  function stopGPS(){
+   generation++;
+   if(watch!=null)navigator.geolocation.clearWatch(watch);
+   watch=null;
+  }
+  function gap(status){
+   if(!closed&&ref.current.since)commit({...ref.current,anchor:null,breakPath:true,status});
+  }
+  function onFix(pos){
+   const old=ref.current;
+   if(closed||document.hidden||!old.since||pos.timestamp<old.since||Math.abs(Date.now()-pos.timestamp)>15000)return;
+   last=Date.now();
+   const next=advance(old,pos);
+   commit(next);
+   if(next.splits.length>old.splits.length){
+    const n=next.splits.length;
+    say(n+' km! Último km em '+clock(Math.round(next.splits[n-1]-(next.splits[n-2]||0)))+'.');
+    playCue('spark');
+    if(localStorage.getItem('gg:sounds')!=='off')navigator.vibrate?.([90,65,90]);
+    if(voice&&window.speechSynthesis&&localStorage.getItem('gg:sounds')!=='off'){
+     const utter=new SpeechSynthesisUtterance(n+(n===1?' quilômetro':' quilômetros'));
+     utter.lang='pt-BR';utter.volume=Number(localStorage.getItem('gg:volume'))||.82;
+     window.speechSynthesis.speak(utter);
+    }
+   }
+  }
+  function startGPS(){
+   if(closed||document.hidden||!ref.current.since||watch!=null)return;
+   last=Date.now();
+   try{
+    const version=++generation;
+    watch=navigator.geolocation.watchPosition(pos=>{if(version===generation)onFix(pos);},err=>{
+     if(closed||document.hidden||version!==generation)return;
+     if(err.code===1)pause('Localização bloqueada. Permita o GPS e retome.');
+     else gap('Sem sinal · procurando GPS');
+    },{enableHighAccuracy:true,maximumAge:0,timeout:15000});
+   }catch{pause('GPS indisponível. Confira as permissões.');}
+  }
+  function visibility(){
+   stopGPS();
+   gap(document.hidden?'GPS interrompido':'Reconectando ao GPS');
+   if(document.hidden){lock?.release().catch(()=>{});lock=null;setScreen(false);}
+   else{wake();startGPS();say('Tela oculta durante o treino. Trechos sem sinal ficaram fora da distância e das kcal.');}
+  }
+  function leave(){pause('Treino pausado ao sair');}
+  wake();startGPS();
+  const timer=setInterval(()=>{
+   tick(n=>n+1);
+   const time=Date.now();
+   if(!document.hidden&&time-last>18000){gap('Sem sinal · procurando GPS');stopGPS();startGPS();}
+   if(time-backup>5000&&ref.current.since){persistCardio(paused(ref.current));backup=time;}
+  },500);
+  document.addEventListener('visibilitychange',visibility);
+  window.addEventListener('pagehide',leave);
+  return ()=>{
+   closed=true;clearInterval(timer);stopGPS();lock?.release().catch(()=>{});setScreen(false);
+   document.removeEventListener('visibilitychange',visibility);window.removeEventListener('pagehide',leave);
+   if(ref.current.since)persistCardio(paused(ref.current));
+  };
+ },[active,voice,commit,pause]);
+
+ function start(){
+  if(ref.current.since||!ready)return;
+  if(!navigator.geolocation){say('Este navegador não oferece GPS.');return;}
+  const now=Date.now();
+  const existing=readCardio(id);
+  if(existing&&existing.uid!==s.uid){say('Outra sessão já existe. Reabra Cardio para recuperá-la.');return;}
+  say('');commit({...s,weight:s.uid?s.weight:weight,stamp:s.stamp||now,uid:s.uid||(window.crypto?.randomUUID?.()||String(id)+'-'+now),since:now,status:'Buscando GPS…',anchor:null,breakPath:true});
+ }
+ async function finish(){
+  if(active||!s.distance||busy)return;
+  const entry=s.entry||{userId:id,type:'cardio',cardioId:s.uid,name:s.kind+' · '+km(s.distance)+' km',timestamp:s.stamp,logDate:dayKey(new Date(s.stamp)),
+   distanceKm:+(s.distance/1000).toFixed(3),durationSeconds:Math.round(s.moving),elapsedSeconds:Math.round(seconds),
+   calories:Math.round(s.energy),calorieSource:s.weight?'active-estimate':'unknown',splits:s.splits.map((t,i)=>Math.round(t-(s.splits[i-1]||0)))};
+  const pending={...s,entry,status:'Aguardando envio'};
+  if(!persistCardio(pending)){say('Não foi possível guardar no aparelho. Libere espaço e tente novamente.');return;}
+  wait(true);commit(pending);
+  if(!await syncCardio(id))say('Guardado neste aparelho. O envio será repetido ao reconectar ou reabrir o GabGym.');
+  wait(false);
+ }
+ const started=!!s.uid;
+ return <section className="run-lab" data-no-tab-swipe="" data-active-session={active}>
+
+ <header><Link to="/treino" className="run-back">← {active?'Pausar':'Treino'}</Link><span><FiNavigation/> CARDIO</span><strong>{saved?'Concluído':active?'Ao vivo':started?'Resumo':'Ao ar livre'}</strong></header>
+ {!started&&<div className="run-tabs">{['Corrida','Caminhada'].map(k=><button key={k} aria-pressed={s.kind===k} onClick={()=>commit({...s,kind:k})}>{k}</button>)}</div>}
+ <section className="run-dash">
+ <small>{s.kind} · {saved?'Salvo':started?s.status:'Distância'}</small>
+ <h1>{km(s.distance)} <em>km</em></h1>
+ <div className="run-goal"><span>{target.toLocaleString('pt-BR')} m · {s.kind==='Corrida'&&localStorage.getItem('pulse:run:'+id)?'sua meta':'referência'}</span><b>{pct}%</b></div>
+ <div className="run-track"><i style={{width:Math.min(100,pct)+'%'}}/></div>
+ <div className="run-numbers">{[['Sessão',clock(seconds)],['Em movimento',clock(s.moving)],['Ritmo / km',pace],['Kcal ativas ≈',(started?s.weight:weight)?Math.round(s.energy):'—']].map(([k,v])=><div key={k}><small>{k}</small><b>{v}</b></div>)}</div>
+ </section>
+ {!started&&<><p>Mantenha a tela ligada e o GabGym aberto. Use o modo bolso. Bloquear o celular pode parar o GPS.</p>
+ {ready&&!weight&&<Link to="/profile-form">Informe o peso para estimar calorias →</Link>}
+ {'speechSynthesis' in window&&<label><input type="checkbox" checked={voice} onChange={e=>speak(e.target.checked)}/> Falar a distância a cada km</label>}</>}
+ {active&&<small>{screen?'Tela ativa · mantenha o app visível':'Sem bloqueio de suspensão · a tela pode apagar'}</small>}
+ {!online&&!saved&&<p>Sem internet · o resumo fica neste aparelho.</p>}
+ {notice&&<p role="status">{notice}</p>}
+ {saved?<Link className="run-main" to="/treino">Ver treino de hoje →</Link>:<div className="run-actions">
+ {!s.entry&&<button className="run-main" disabled={!active&&!ready} onClick={()=>active?pause():start()}>{active?<><FiPause/> Pausar</>:<><FiPlay/> {started?'Retomar':'Iniciar '+s.kind.toLowerCase()}</>}</button>}
+ {active?<button onClick={()=>cover(true)}><FiLock/> Modo bolso</button>:started&&<button disabled={busy||!s.distance} onClick={finish}><FiFlag/> {busy?'Enviando…':s.entry?'Tentar envio':'Finalizar e salvar'}</button>}
+ </div>}
+ {pocket&&active&&<Pocket s={s} seconds={seconds} exit={()=>cover(false)} screen={screen}/>}
+ {started&&<><div className="run-goal"><b>Percurso</b><small>{s.moving?(s.distance*3.6/s.moving).toFixed(1).replace('.',',')+' km/h em média':'Aguardando movimento'}</small></div>
+ {s.anchor||s.trace.length?<><RouteTrace lines={s.trace}/>
+ {online&&<details onToggle={e=>map(e.currentTarget.open)}><summary>Ver ruas · OpenStreetMap</summary>
+ <small>Ao abrir, o serviço recebe a área exibida. O diário guarda apenas os totais e parciais.</small>
+ {streets&&<React.Suspense fallback={<p>Carregando mapa…</p>}><StreetMap lines={s.trace} anchor={s.anchor}/></React.Suspense>}</details>}</>:<small>O traçado aparece com sinal preciso e fica apenas nesta tela.</small>}
+ {s.splits.map((t,i)=><div key={i} className="run-goal"><span>Km {i+1}</span><b>{clock(Math.round(t-(s.splits[i-1]||0)))}</b></div>)}
+ {!active&&!saved&&!s.entry&&<button onClick={()=>{if(window.confirm('Descartar esta sessão sem salvar?')){removeCardio(id,s.uid);commit({...empty,userId:id,kind:s.kind});say('');}}}>Descartar sessão</button>}</>}
+ <details><summary>Como funciona a contagem?</summary><p>O relógio da sessão desconta pausas manuais. Ritmo e calorias usam só trechos aceitos pelo GPS. Estimamos kcal ativas com peso, velocidade e duração de cada trecho, descontando o repouso. Sinal fraco, curvas e ladeiras podem alterar o resultado.</p>
+ <a href="https://pacompendium.com/running/" target="_blank" rel="noreferrer">Compendium · Corrida ↗</a> · <a href="https://pacompendium.com/walking/" target="_blank" rel="noreferrer">Caminhada ↗</a></details>
+ </section>;
+}
+const RouteTrace=React.memo(function RouteTrace({lines}){
+ if(!lines.length)return <small>GPS conectado · comece a se mover.</small>;
+ const points=lines.flat(),[lat,lon]=points[0];
+ const xy=([y,x])=>[(x-lon)*Math.cos(lat*Math.PI/180),lat-y];
+ let left=0,right=0,top=0,bottom=0;
+ for(const p of points){const [x,y]=xy(p);left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y);}
+ const scale=Math.min(288/(right-left||1e-9),138/(bottom-top||1e-9));
+ function point(p){const [x,y]=xy(p);return [160+(x-(left+right)/2)*scale,85+(y-(top+bottom)/2)*scale];}
+ const [x,y]=point(points[points.length-1]);
+ return <svg className="run-route" viewBox="0 0 320 170" aria-label="Traçado GPS desta sessão">{lines.map((line,i)=><polyline key={i} fill="none" stroke="#72ff92" strokeWidth="3" strokeLinejoin="round" points={line.map(p=>point(p).join(',')).join(' ')}/>)}<circle cx={x} cy={y} r="6" fill="white" stroke="#25c66a" strokeWidth="3"/></svg>;
+});

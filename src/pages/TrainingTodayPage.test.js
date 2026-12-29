@@ -75,7 +75,7 @@ test('simple training offers only the essentials and preserves the real save flo
  try{
   const {fireEvent,waitFor}=require('@testing-library/react');
   render(<TrainingTodayPage/>);
-  expect(await screen.findByText(/1 atividade ·/)).toBeInTheDocument();
+  expect(await screen.findByText(/2 atividades ·/)).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button',{name:/musculação/i}));
   expect(screen.queryByRole('link',{name:/montar rotina/i})).not.toBeInTheDocument();
   expect(screen.queryByRole('button',{name:/salvar treino/i})).not.toBeInTheDocument();

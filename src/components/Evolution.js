@@ -50,12 +50,12 @@ function RunProgress({id}){
  const [last,prev]=runs;
  const meters=Math.round((last?.distanceKm||0)*1000);
  const diff=prev?meters-Math.round(prev.distanceKm*1000):null;
- if(!runs.length)return null;
+
  return <details><summary>Corrida · {last?meters+' m na última sessão':'definir meta'}</summary>
  {prev&&<p>{Math.round(prev.distanceKm*1000)} m → {meters} m ({diff>0?'+':''}{diff} m)</p>}
  <label>Meta por corrida (m)<input inputMode="numeric" type="number" min="1" max="200000" value={goal} onChange={e=>{if(!e.target.value||e.target.validity.valid){setGoal(e.target.value);localStorage.setItem(key,e.target.value);}}}/></label>
  {goal>0&&<><b>{Math.floor(meters*100/goal)}%</b><Meter value={meters*100/goal} label="Meta de corrida"/></>}
- <small>Rastreamento em pausa. Suas corridas anteriores continuam salvas.</small></details>;
+ <Link to="/cardio">Começar corrida →</Link></details>;
 }
 export default function Evolution({id,weights,workout,weight,goal,pct,onWeigh}){
  const [photos,set]=useState([]),[busy,wait]=useState(false),[error,fail]=useState(''),[selection,choose]=useState('');

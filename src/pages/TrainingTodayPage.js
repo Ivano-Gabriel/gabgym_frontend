@@ -1,3 +1,4 @@
+import {readCardio} from '../utils/cardioStore';
 import {pageTop} from '../utils/pageTop';
 import Mamaco from '../components/Mamaco';
 import GymMenu from '../components/GymMenu';
@@ -81,8 +82,14 @@ export default function TrainingTodayPage(){
     load();
     return()=>{alive=false;};
   },[revision]);
+  useEffect(()=>{
+    const synced=()=>setRevision(n=>n+1);
+    window.addEventListener('gg-cardio-sync',synced);
+    return ()=>window.removeEventListener('gg-cardio-sync',synced);
+  },[]);
+  const draft=user&&readCardio(user.id);
   const today=useMemo(()=>summarizeMovement(logs),[logs]);
-  const workoutsDone=today.entries.filter(item=>item.type==='exercise').length;
+  const workoutsDone=modern?today.entries.length:today.entries.filter(item=>item.type==='exercise').length;
   const sessionTarget=Number(sessionGoal)>=1&&Number(sessionGoal)<=20?Number(sessionGoal):1;
   const sessionProgress=calorieProgress(workoutsDone,sessionTarget);
   const validBurnGoal=Number(burnGoal)>=30 && Number(burnGoal)<=3000 ? Number(burnGoal):null;
@@ -154,8 +161,12 @@ export default function TrainingTodayPage(){
         <button onClick={()=>select('gym')}><img src="/gym.webp" alt=""/><span>Musculação<small>Treino guiado ou registro rápido</small></span>→</button>
 
         <button onClick={()=>select('home')}><img src="/training/bell.webp" alt=""/><span>Treino em casa<small>Escolha um bloco sem aparelhos</small></span>→</button>
+        <Link className="run-door" to="/cardio"><FiMapPin/><span>Cardio <small>{draft?(draft.entry?'Envio pendente':'Retomar sessão · '+Math.round(draft.distance)+' m'):'Corrida e caminhada · GPS ao vivo'}</small></span>→</Link>
         </div>
         <button className="log-shortcut" onClick={()=>select('log')}><FiActivity/> Já treinei <FiArrowRight/></button>
+        {today.entries.filter(e=>e.type==='cardio').map(e=><details className="session-history" key={e.id}><summary>{e.name}</summary>
+        <p>{Math.round(e.durationSeconds||0)} s em movimento · {e.calorieSource==='unknown'?'Sem estimativa':Math.round(e.calories||0)+' kcal'}</p>
+        {Array.isArray(e.splits)&&e.splits.map((t,i)=><p key={i}>Km {i+1} · {Math.floor(t/60)}:{String(t%60).padStart(2,'0')}</p>)}</details>)}
         {today.entries.filter(e=>Array.isArray(e.trainingDetails)&&e.trainingDetails.length).map(e=><details className="session-history" key={e.id}><summary>{e.name}</summary>{e.trainingDetails.map((r,i)=><p key={i}>{r.name}{r.sets?' · '+r.sets+' × '+r.reps:''}{r.kg!=null?' · '+r.kg+' kg':''}</p>)}</details>)}</>}
         {panel&&<GymMenu panel={panel} select={select} previous={previous}/>}
         {['guide','home'].includes(panel)&&<GuidedSession key={panel} home={panel==='home'} user={user} onSaved={async()=>{selectAfterSave();await refresh().catch(()=>setMessage('training.refreshError'));}}/>}
