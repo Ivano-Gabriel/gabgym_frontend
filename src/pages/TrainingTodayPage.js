@@ -1,3 +1,4 @@
+import {clock} from "../utils/runDisplay";
 import {readCardio} from '../utils/cardioStore';
 import {pageTop} from '../utils/pageTop';
 import Mamaco from '../components/Mamaco';
@@ -165,7 +166,8 @@ export default function TrainingTodayPage(){
         </div>
         <button className="log-shortcut" onClick={()=>select('log')}><FiActivity/> Já treinei <FiArrowRight/></button>
         {today.entries.filter(e=>e.type==='cardio').map(e=><details className="session-history" key={e.id}><summary>{e.name}</summary>
-        <p>{Math.round(e.durationSeconds||0)} s em movimento · {e.calorieSource==='unknown'?'Sem estimativa':Math.round(e.calories||0)+' kcal'}</p>
+        <p>{clock(e.durationSeconds||0)} em movimento · {e.calorieSource==='unknown'?'Sem estimativa':Math.round(e.calories||0)+' kcal'}</p>
+        {e.elapsedSeconds>0&&<p>{clock(e.elapsedSeconds)} de sessão{e.hiddenSeconds>0?" · "+clock(e.hiddenSeconds)+" com o app oculto":""}</p>}
         {Array.isArray(e.splits)&&e.splits.map((t,i)=><p key={i}>Km {i+1} · {Math.floor(t/60)}:{String(t%60).padStart(2,'0')}</p>)}</details>)}
         {today.entries.filter(e=>Array.isArray(e.trainingDetails)&&e.trainingDetails.length).map(e=><details className="session-history" key={e.id}><summary>{e.name}</summary>{e.trainingDetails.map((r,i)=><p key={i}>{r.name}{r.sets?' · '+r.sets+' × '+r.reps:''}{r.kg!=null?' · '+r.kg+' kg':''}</p>)}</details>)}</>}
         {panel&&<GymMenu panel={panel} select={select} previous={previous}/>}

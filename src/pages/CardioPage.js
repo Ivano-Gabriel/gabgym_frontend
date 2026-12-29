@@ -1,7 +1,8 @@
 import React,{useCallback,useEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
 import {Link} from 'react-router-dom';
-import {FiLock,FiNavigation,FiPause,FiPlay,FiFlag} from 'react-icons/fi';
+import {clock,km,metrics,progress,focusOptions} from "../utils/runDisplay";
+import {FiSliders,FiLock,FiNavigation,FiPause,FiPlay,FiFlag} from 'react-icons/fi';
 import {useExperience} from '../context/ExperienceContext';
 import {getCurrentUser} from '../services/apiService';
 import {dayKey} from '../utils/nutrition';
@@ -11,24 +12,42 @@ import {playCue} from '../components/Sound';
 import './CardioPage.css';
 
 const StreetMap=React.lazy(()=>import('../components/StreetMap'));
-const clock=t=>{
- const n=Math.floor(t),two=x=>String(x).padStart(2,'0');
- return (n>=3600?Math.floor(n/3600)+':':'')+two(Math.floor(n/60)%60)+':'+two(n%60);
-};
-const km=m=>(m/1000).toFixed(3).replace('.',',');
 const empty={distance:0,energy:0,elapsed:0,moving:0,splits:[],trace:[],kind:'Corrida',status:'Pronto para começar'};
 const elapsed=s=>s.elapsed+(s.since?Math.max(0,Date.now()-s.since)/1000:0);
 const paused=s=>({...s,elapsed:elapsed(s),since:null,anchor:null,breakPath:true});
 
-function Pocket({s,seconds,exit,screen}){
- const dialog=useRef();
+function Numbers({data,focus,compact=false}){
+ const [title,value,unit]=data[focus];
+ const rest=['time','distance','pace','kcal'].filter(k=>k!==focus);
+ return <>
+ <div className="run-focus"><small>{title}</small><strong className={String(value).length>6?"long":""}>{value}{unit&&<em>{unit}</em>}</strong></div>
+ <div className="run-stats">{rest.map(k=><div key={k}><b className={String(data[k][1]).length>6?"long":""}>{data[k][1]}</b><small>{k==='pace'?'Ritmo mov. / km':k==='distance'?'Distância (km)':k==='time'?'Sessão':data[k][0]}</small></div>)}</div>
+ {!compact&&<div className="run-sub"><span>Em movimento <b>{data.moving[1]}</b></span><span>Ritmo da sessão <b>{data.total[1]} /km</b></span></div>}
+ </>;
+}
+function Pocket({s,data,focus,exit,screen,goal}){
+ const dialog=useRef(),origin=useRef(null);
+ const [slide,move]=useState(0);
  useEffect(()=>{const el=dialog.current;el.showModal();return ()=>el.close();},[]);
- return createPortal(<dialog ref={dialog} className="run-pocket" onCancel={exit}>
- <div><FiLock/><b>{clock(seconds)}</b><strong>{km(s.distance)} km</strong>
- <small>{s.status}</small><small>{screen?'Tela ativa':'A tela pode apagar'}</small>
- <label>Deslize para destravar
- <input type="range" defaultValue="0" min="0" max="100" onChange={e=>{if(+e.target.value>=94)exit();}}
- onPointerUp={e=>{e.target.value=0;}} onPointerCancel={e=>{e.target.value=0;}}/></label></div></dialog>,document.body);
+ function drag(e){
+  if(origin.current===null)return;
+  move(Math.max(0,Math.min(100,100*(e.clientX-origin.current)/(e.currentTarget.clientWidth-58))));
+ }
+ function reset(){origin.current=null;move(0);}
+ return createPortal(<dialog ref={dialog} className="run-pocket" aria-label="Modo bolso" onCancel={exit}>
+ <section>
+ <header><FiLock/> {s.kind} · {screen?'Tela ativa':'A tela pode apagar'}</header>
+ <div className="pocket-board"><Numbers compact data={data} focus={focus}/>
+ <small>{goal.label}</small><div className="run-track"><i style={{width:goal.fill+'%'}}/></div>
+ <small>{s.status}</small></div>
+ <div className="pocket-slide" role="slider" aria-label="Deslize para destravar" tabIndex={0} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(slide)}
+ onPointerDown={e=>{if(!e.isPrimary||e.clientX-e.currentTarget.getBoundingClientRect().left>68)return;origin.current=e.clientX;e.currentTarget.setPointerCapture(e.pointerId);}}
+ onPointerMove={drag} onPointerCancel={reset} onLostPointerCapture={reset}
+ onPointerUp={e=>{if(origin.current!==null&&e.clientX-origin.current>=(e.currentTarget.clientWidth-58)*.88)exit();reset();}}
+ onKeyDown={e=>{if(['End','Enter'].includes(e.key))exit();}}>
+ <span style={{left:'calc('+slide+'% - '+slide*.58+'px + 4px)'}}><FiLock/></span>
+ <b style={{opacity:1-slide/65}}>Deslize para destravar →</b></div>
+ </section></dialog>,document.body);
 }
 export default function CardioPage(){
  const {accountId:id}=useExperience();
@@ -44,8 +63,21 @@ export default function CardioPage(){
  const active=!!s.since,seconds=elapsed(s);
  const goal=Number(localStorage.getItem('pulse:run:'+id))||1000;
  const target=s.kind==='Corrida'?goal:1000;
- const pct=Math.floor(Math.round(s.distance)*100/target);
- const pace=s.distance?clock(Math.round(s.moving*1000/s.distance)):'—';
+ const goalState=progress(s.distance,target);
+ const data=metrics(s,seconds,s.uid?s.weight:weight);
+ const [editing,edit]=useState(false);
+ const prefKey='gg:cardio:views:'+id;
+ const [prefs,configure]=useState(()=>{
+  let previous={};
+  try{previous=JSON.parse(localStorage.getItem(prefKey))||{};}catch{}
+  const valid=k=>Object.keys(focusOptions).includes(k);
+  return {normal:valid(previous.normal)?previous.normal:'distance',pocket:valid(previous.pocket)?previous.pocket:'time'};
+ });
+ function choose(view,value){
+  const next={...prefs,[view]:value};
+  configure(next);
+  try{localStorage.setItem(prefKey,JSON.stringify(next));}catch{say('A escolha vale apenas nesta sessão.');}
+ }
  const commit=useCallback(next=>{
   ref.current=next;render(next);
   if(next.uid&&!next.entry&&!persistCardio(paused(next)))say('Sem espaço local. Mantenha a página aberta para não perder o treino.');
@@ -96,6 +128,8 @@ export default function CardioPage(){
    if(closed||document.hidden||!old.since||pos.timestamp<old.since||Math.abs(Date.now()-pos.timestamp)>15000)return;
    last=Date.now();
    const next=advance(old,pos);
+   if(next.distance>old.distance)next.lastMove=pos.timestamp;
+   if(!next.breakPath&&next.anchor&&next.lastMove&&pos.timestamp-next.lastMove<7500)next.status='GPS ±'+Math.round(next.anchor.acc)+' m';
    commit(next);
    if(next.splits.length>old.splits.length){
     const n=next.splits.length;
@@ -121,11 +155,18 @@ export default function CardioPage(){
     },{enableHighAccuracy:true,maximumAge:0,timeout:15000});
    }catch{pause('GPS indisponível. Confira as permissões.');}
   }
+  let hiddenAt=null;
   function visibility(){
    stopGPS();
    gap(document.hidden?'GPS interrompido':'Reconectando ao GPS');
-   if(document.hidden){lock?.release().catch(()=>{});lock=null;setScreen(false);}
-   else{wake();startGPS();say('Tela oculta durante o treino. Trechos sem sinal ficaram fora da distância e das kcal.');}
+   if(document.hidden){hiddenAt=Date.now();lock?.release().catch(()=>{});lock=null;setScreen(false);}
+   else{
+    if(hiddenAt!==null&&ref.current.since){
+     commit({...ref.current,hiddenSeconds:(ref.current.hiddenSeconds||0)+Math.max(0,Date.now()-hiddenAt)/1000});
+     hiddenAt=null;
+    }
+    wake();startGPS();
+   }
   }
   function leave(){pause('Treino pausado ao sair');}
   wake();startGPS();
@@ -150,12 +191,12 @@ export default function CardioPage(){
   const now=Date.now();
   const existing=readCardio(id);
   if(existing&&existing.uid!==s.uid){say('Outra sessão já existe. Reabra Cardio para recuperá-la.');return;}
-  say('');commit({...s,weight:s.uid?s.weight:weight,stamp:s.stamp||now,uid:s.uid||(window.crypto?.randomUUID?.()||String(id)+'-'+now),since:now,status:'Buscando GPS…',anchor:null,breakPath:true});
+  edit(false);say('');commit({...s,weight:s.uid?s.weight:weight,stamp:s.stamp||now,uid:s.uid||(window.crypto?.randomUUID?.()||String(id)+'-'+now),since:now,status:'Buscando GPS…',anchor:null,breakPath:true});
  }
  async function finish(){
   if(active||!s.distance||busy)return;
   const entry=s.entry||{userId:id,type:'cardio',cardioId:s.uid,name:s.kind+' · '+km(s.distance)+' km',timestamp:s.stamp,logDate:dayKey(new Date(s.stamp)),
-   distanceKm:+(s.distance/1000).toFixed(3),durationSeconds:Math.round(s.moving),elapsedSeconds:Math.round(seconds),
+   hiddenSeconds:Math.round(s.hiddenSeconds||0),distanceKm:+(s.distance/1000).toFixed(3),durationSeconds:Math.round(s.moving),elapsedSeconds:Math.round(seconds),
    calories:Math.round(s.energy),calorieSource:s.weight?'active-estimate':'unknown',splits:s.splits.map((t,i)=>Math.round(t-(s.splits[i-1]||0)))};
   const pending={...s,entry,status:'Aguardando envio'};
   if(!persistCardio(pending)){say('Não foi possível guardar no aparelho. Libere espaço e tente novamente.');return;}
@@ -166,34 +207,44 @@ export default function CardioPage(){
  const started=!!s.uid;
  return <section className="run-lab" data-no-tab-swipe="" data-active-session={active}>
 
- <header><Link to="/treino" className="run-back">← {active?'Pausar':'Treino'}</Link><span><FiNavigation/> CARDIO</span><strong>{saved?'Concluído':active?'Ao vivo':started?'Resumo':'Ao ar livre'}</strong></header>
+ <header>{active?<span><FiNavigation/>{s.kind}</span>:<Link to="/treino" className="run-back">← Treino</Link>}
+ <strong>{saved?'Concluído':active?'● Ao vivo':started?'Resumo':'Cardio'}</strong>
+ <button className="run-config" aria-expanded={editing} onClick={()=>edit(!editing)}><FiSliders/> {editing?'Fechar':'Telas'}</button></header>
+ {editing&&<section className="run-options">
+ {['normal','pocket'].map(view=><label key={view}>{view==='normal'?'Tela normal':'Modo bolso'}
+ <select value={prefs[view]} onChange={e=>choose(view,e.target.value)}>{Object.entries(focusOptions).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label>)}
+ <small>Escolha o destaque de cada tela. Salvo neste aparelho.</small>
+ </section>}
  {!started&&<div className="run-tabs">{['Corrida','Caminhada'].map(k=><button key={k} aria-pressed={s.kind===k} onClick={()=>commit({...s,kind:k})}>{k}</button>)}</div>}
  <section className="run-dash">
- <small>{s.kind} · {saved?'Salvo':started?s.status:'Distância'}</small>
- <h1>{km(s.distance)} <em>km</em></h1>
- <div className="run-goal"><span>{target.toLocaleString('pt-BR')} m · {s.kind==='Corrida'&&localStorage.getItem('pulse:run:'+id)?'sua meta':'referência'}</span><b>{pct}%</b></div>
- <div className="run-track"><i style={{width:Math.min(100,pct)+'%'}}/></div>
- <div className="run-numbers">{[['Sessão',clock(seconds)],['Em movimento',clock(s.moving)],['Ritmo / km',pace],['Kcal ativas ≈',(started?s.weight:weight)?Math.round(s.energy):'—']].map(([k,v])=><div key={k}><small>{k}</small><b>{v}</b></div>)}</div>
+ <div className="gps-row"><span>{active?s.status:started?saved?'Salvo no diário':s.status:'GPS ao iniciar'}</span><span>{active?screen?'Tela ativa':'Tela pode apagar':s.kind}</span></div>
+ <Numbers focus={prefs.normal} data={data}/>
+ <div className="run-goal"><span>{goalState.done?'✓ '+target.toLocaleString('pt-BR')+' m · '+goalState.percent+'%':target.toLocaleString('pt-BR')+' m · '+goalState.percent+'%'}</span><b>{goalState.label}</b></div>
+ <div className="run-track"><i style={{width:goalState.fill+'%'}}/></div>
  </section>
  {!started&&<><p>Mantenha a tela ligada e o GabGym aberto. Use o modo bolso. Bloquear o celular pode parar o GPS.</p>
  {ready&&!weight&&<Link to="/profile-form">Informe o peso para estimar calorias →</Link>}
  {'speechSynthesis' in window&&<label><input type="checkbox" checked={voice} onChange={e=>speak(e.target.checked)}/> Falar a distância a cada km</label>}</>}
- {active&&<small>{screen?'Tela ativa · mantenha o app visível':'Sem bloqueio de suspensão · a tela pode apagar'}</small>}
+ {active&&!screen&&<small>Mantenha a tela ligada. A suspensão pode interromper o GPS.</small>}
  {!online&&!saved&&<p>Sem internet · o resumo fica neste aparelho.</p>}
  {notice&&<p role="status">{notice}</p>}
  {saved?<Link className="run-main" to="/treino">Ver treino de hoje →</Link>:<div className="run-actions">
  {!s.entry&&<button className="run-main" disabled={!active&&!ready} onClick={()=>active?pause():start()}>{active?<><FiPause/> Pausar</>:<><FiPlay/> {started?'Retomar':'Iniciar '+s.kind.toLowerCase()}</>}</button>}
  {active?<button onClick={()=>cover(true)}><FiLock/> Modo bolso</button>:started&&<button disabled={busy||!s.distance} onClick={finish}><FiFlag/> {busy?'Enviando…':s.entry?'Tentar envio':'Finalizar e salvar'}</button>}
  </div>}
- {pocket&&active&&<Pocket s={s} seconds={seconds} exit={()=>cover(false)} screen={screen}/>}
- {started&&<><div className="run-goal"><b>Percurso</b><small>{s.moving?(s.distance*3.6/s.moving).toFixed(1).replace('.',',')+' km/h em média':'Aguardando movimento'}</small></div>
+ {pocket&&active&&<Pocket s={s} data={data} focus={prefs.pocket} goal={goalState} exit={()=>cover(false)} screen={screen}/>}
+ {started&&<><details className="run-breakdown" open={!active||undefined}><summary>Tempo e ritmo</summary>
+ <div className="run-goal"><span>Fora de movimento ou sem sinal</span><b>{clock(Math.max(0,seconds-s.moving))}</b></div>
+ <div className="run-goal"><span>Com o app oculto</span><b>{clock(s.hiddenSeconds||0)}</b></div>
+ <small>O ritmo da sessão inclui o tempo parado e sem GPS. O ritmo em movimento considera só os trechos registrados. Pausas manuais ficam fora dos dois.</small>
+ </details><div className="run-goal"><b>Percurso</b><small>{s.moving?(s.distance*3.6/s.moving).toFixed(1).replace('.',',')+' km/h em média':'Aguardando movimento'}</small></div>
  {s.anchor||s.trace.length?<><RouteTrace lines={s.trace}/>
  {online&&<details onToggle={e=>map(e.currentTarget.open)}><summary>Ver ruas · OpenStreetMap</summary>
  <small>Ao abrir, o serviço recebe a área exibida. O diário guarda apenas os totais e parciais.</small>
  {streets&&<React.Suspense fallback={<p>Carregando mapa…</p>}><StreetMap lines={s.trace} anchor={s.anchor}/></React.Suspense>}</details>}</>:<small>O traçado aparece com sinal preciso e fica apenas nesta tela.</small>}
  {s.splits.map((t,i)=><div key={i} className="run-goal"><span>Km {i+1}</span><b>{clock(Math.round(t-(s.splits[i-1]||0)))}</b></div>)}
  {!active&&!saved&&!s.entry&&<button onClick={()=>{if(window.confirm('Descartar esta sessão sem salvar?')){removeCardio(id,s.uid);commit({...empty,userId:id,kind:s.kind});say('');}}}>Descartar sessão</button>}</>}
- <details><summary>Como funciona a contagem?</summary><p>O relógio da sessão desconta pausas manuais. Ritmo e calorias usam só trechos aceitos pelo GPS. Estimamos kcal ativas com peso, velocidade e duração de cada trecho, descontando o repouso. Sinal fraco, curvas e ladeiras podem alterar o resultado.</p>
+ <details><summary>Como funciona a contagem?</summary><p>O relógio da sessão desconta pausas manuais. As calorias usam só trechos aceitos pelo GPS. Estimamos kcal ativas com peso, velocidade e duração de cada trecho, descontando o repouso. Sinal fraco, curvas e ladeiras podem alterar o resultado.</p>
  <a href="https://pacompendium.com/running/" target="_blank" rel="noreferrer">Compendium · Corrida ↗</a> · <a href="https://pacompendium.com/walking/" target="_blank" rel="noreferrer">Caminhada ↗</a></details>
  </section>;
 }

@@ -9,9 +9,9 @@ export function readCardio(id){
 }
 export function persistCardio(s){
  // Keep only summary metrics locally. Never persist GPS coordinates.
- const {userId,kind,weight,distance,energy,moving,splits,elapsed,stamp,uid,entry}=s;
+ const {userId,kind,weight,distance,energy,moving,splits,elapsed,hiddenSeconds,stamp,uid,entry}=s;
  try{
-  localStorage.setItem(key(userId),JSON.stringify({userId,kind,weight,distance,energy,moving,splits,elapsed,stamp,uid,entry}));
+  localStorage.setItem(key(userId),JSON.stringify({userId,kind,weight,distance,energy,moving,splits,elapsed,hiddenSeconds,stamp,uid,entry}));
   return true;
  }catch{return false;}
 }

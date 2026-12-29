@@ -13,30 +13,17 @@
 .App .run-lab .run-actions .run-main,.App .run-lab a.run-main{background:#68ff8b;color:#05180d;font-size:17px}
 .App .run-lab button:disabled{opacity:.48}
 .run-dash{background:radial-gradient(ellipse at 98% -5%,#1e5738,transparent 63%),linear-gradient(145deg,#14251d,#0d1511);border:1px solid #345442;border-radius:26px;padding:clamp(15px,5vw,26px)}
-.App .run-dash h1{margin:10px 0 18px;color:#f7fff8;font:850 clamp(46px,15vw,80px)/1 system-ui;letter-spacing:-.065em;text-transform:none}
-.run-dash em{font-size:22px;letter-spacing:-.04em;color:#78ff9e}
 .run-goal{font-size:14px}
 .run-goal b{color:#89ffa3}
 .run-track{height:7px;background:#ffffff20;margin:9px 0 20px;border-radius:10px;overflow:hidden}
 .run-track i{display:block;height:100%;background:linear-gradient(90deg,#33caab,#8fff73);transition:width .5s}
-.run-numbers{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.run-numbers div{display:grid;gap:4px;border-top:1px solid #f0fff51c;padding-top:12px}
-.run-numbers b{font:750 clamp(21px,6.2vw,32px)/1.1 system-ui;letter-spacing:-.045em}
 .run-lab summary{padding:14px 0;cursor:pointer;color:#b4e9c2}
 .run-route{width:100%;max-height:280px;border-radius:20px;border:1px solid #284835;background-color:#0c1812;background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:24px 24px}
 .run-pocket[open]{position:fixed;inset:0;width:100vw;height:100dvh;max-height:none;max-width:none;margin:0;padding:0;border:0;background:#000;color:#aac3b2;display:grid;place-items:center;overscroll-behavior:none}
 .run-pocket::backdrop{background:black}
-.run-pocket div{width:min(80vw,400px);display:grid;justify-items:center;text-align:center;gap:16px;font:580 17px system-ui;font-variant-numeric:tabular-nums}
-.run-pocket b{font-size:clamp(44px,13vw,75px);letter-spacing:-.05em}
-.run-pocket strong{font-size:32px}
-.run-pocket label{width:100%;margin-top:6vh}
-.run-pocket input{display:block;width:100%;height:58px;accent-color:#83c098;touch-action:none}
 .App .studio .pulse-doors .run-door{background:radial-gradient(ellipse at 90% 30%,#226841,transparent 59%),#0d1f17;grid-column:1/-1;min-height:132px;text-align:left;align-content:center}
 .run-door svg{position:absolute;right:5%;top:16%;font-size:85px;opacity:.25;rotate:-15deg}
 .App .run-lab .run-actions{position:sticky;bottom:calc(104px + env(safe-area-inset-bottom));z-index:2;background:#0c120fff;border-radius:17px;box-shadow:0 0 0 4px #0c120f}
-.run-pocket input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:48px;height:48px;background:#97d4ad;border-radius:50%}
-.run-pocket input[type=range]{appearance:none;-webkit-appearance:none;box-sizing:border-box;border-radius:32px;background:#101a15;border:1px solid #304437;padding:4px}
-.run-pocket input::-moz-range-thumb{width:46px;height:46px;background:#97d4ad;border-radius:50%}
 @media(max-width:440px){
  .App .run-lab{gap:11px;padding-top:6px}
  .App .run-lab .run-dash{padding:15px}
@@ -47,3 +34,45 @@
  .App .run-lab p{font-size:14px}
 }
 @media(min-width:920px){.App .run-lab .run-actions{bottom:20px}}
+.App .run-lab .run-config,.App .run-options select{display:flex;gap:7px;align-items:center;min-height:44px;color:#ddffe8;background:#1a2c22;border:1px solid #395246;padding:7px 12px;border-radius:14px;cursor:pointer;font:650 14px system-ui}
+.App .run-options{display:grid;gap:9px;padding:14px;border-radius:20px;border:1px solid #40574b;background:#131f19}
+.App .run-options label{justify-content:space-between}
+.App .run-options select{font-size:16px}
+.run-lab .gps-row,.run-sub{display:flex;justify-content:space-between;align-items:center;gap:10px;font:620 13px system-ui;color:#bccebf}
+.gps-row span:last-child{color:#89ffac;text-align:right}
+.run-focus{display:grid;text-align:center;gap:3px;margin:16px 0}
+.run-focus strong{font:800 clamp(40px,13vw,74px)/1.06 system-ui;letter-spacing:-.06em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.run-focus em{font:650 clamp(14px,4vw,21px) system-ui;margin-left:8px;color:#83ffa3;letter-spacing:0}
+.run-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;text-align:center;padding:14px 0;border-block:1px solid #ffffff21}
+.run-stats>div{display:grid;gap:4px}
+.run-stats>div+div{border-left:1px solid #ffffff17}
+.run-stats b{font:760 clamp(17px,5.4vw,31px)/1.15 system-ui;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.run-stats b.long{font-size:clamp(14px,4.1vw,23px)}
+.App .run-stats small,.run-pocket .run-stats small{font-size:clamp(11px,3vw,14px);line-height:1.15;color:#bccdc4}
+.run-sub{padding:12px 0 16px;font-size:12px}
+.run-sub b{display:block;color:#fff;font-size:16px}
+.run-sub span:last-child{text-align:right}
+.App .run-dash .run-goal{font-size:13px;flex-wrap:wrap}
+.App .run-dash .run-track{margin-bottom:3px}
+.run-breakdown .run-goal{padding:6px 0}
+.run-pocket[open]{box-sizing:border-box;overflow:auto}
+.run-pocket section{width:min(89vw,480px);display:grid;justify-items:stretch;text-align:center;gap:6vh;padding:24px 0;font:600 16px system-ui;font-variant-numeric:tabular-nums}
+.run-pocket header{display:flex;gap:9px;align-items:center;justify-content:center;font-size:14px}
+.run-pocket .run-focus strong{font-size:clamp(46px,16vw,79px);color:#e0f4e7}
+.run-pocket .run-focus strong.long{font-size:clamp(38px,12vw,68px)}
+.run-pocket .run-focus small{letter-spacing:.1em;text-transform:uppercase}
+.run-pocket .run-stats{margin-bottom:22px}
+.run-pocket .run-stats b{color:#d5eadd}
+.run-pocket .run-track{margin:9px 0 15px;background:#1c2922}
+.run-pocket .run-track i{background:#79b48a}
+.pocket-slide{position:relative;display:grid;place-items:center;box-sizing:border-box;height:62px;border:1px solid #35483c;touch-action:none;user-select:none;background:#0d140f;border-radius:34px}
+.pocket-slide b{padding-left:43px;font:630 clamp(13px,3.7vw,16px) system-ui}
+.pocket-slide span{position:absolute;display:grid;place-items:center;width:50px;height:50px;background:#9ad8ae;border-radius:50%;color:#07170c;font-size:20px}
+.App:has(.run-lab[data-active-session=true]) :is(.gg-header,.gg-daily-navigation,.gg-desktop-rail){display:none!important}
+.App .run-lab[data-active-session=true]{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:40px}
+.App .run-lab[data-active-session=true] .run-actions{bottom:calc(14px + env(safe-area-inset-bottom))}
+@media(max-height:500px){.run-pocket section{gap:12px}.run-pocket .run-focus strong{font-size:40px}.run-pocket .run-focus{margin:4px 0}.run-pocket .run-stats{padding:6px 0;margin:5px 0}}
+.App .run-lab .gps-row span:last-child{flex-shrink:0;max-width:40%}
+.App .run-lab .run-stats small{letter-spacing:-.015em}
+.App .run-lab .run-actions button{min-width:0}
+.App .run-lab header>strong{font-size:14px}
