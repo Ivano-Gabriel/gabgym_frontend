@@ -11,7 +11,8 @@ import { Link } from 'react-router-dom';
 import { FiActivity, FiArrowRight, FiBookOpen, FiClock, FiCompass, FiMapPin, FiTrendingUp, FiZap, FiTarget } from 'react-icons/fi';
 import { getCurrentUser, getDiaryLogs, addDiaryLog } from '../services/apiService';
 import { dayKey, calorieProgress } from '../utils/nutrition';
-import WorkoutPlanner from '../components/WorkoutPlanner';
+import TrainingLog from '../components/TrainingLog';
+import '../styles/trainingLab.css';
 import {useExperience} from '../context/ExperienceContext';
 import {useTranslation} from 'react-i18next';
 import './TrainingTodayPage.css';
@@ -36,6 +37,7 @@ export default function TrainingTodayPage(){
   function select(next){
     if(busy||document.querySelector('[data-saving-session=true]'))return;
     if(document.querySelector('[data-active-session=true]')&&!window.confirm('Descartar o treino em andamento?'))return;
+    remember(panel==='gym'&&next?'gym':'');
     setPanel(next);setMessage('');
     pageTop();
   }
@@ -47,7 +49,7 @@ export default function TrainingTodayPage(){
   const [logs,setLogs]=useState([]);
   const [user,setUser]=useState(null);
   const [showWorkout,setShowWorkout]=useState(simple);
-  const [showPlanner,setShowPlanner]=useState(false);
+  const [previous,remember]=useState('');
   const [workout,setWorkout]=useState({name:modern?'Corpo inteiro':simple?'Treino de hoje':'Costas e bíceps',exercise:'',sets:'',reps:'',minutes:'45',calories:''});
   const [busy,setBusy]=useState(false);
   const [message,setMessage]=useState('');
@@ -151,16 +153,16 @@ export default function TrainingTodayPage(){
         <div className="pulse-doors">
         <button onClick={()=>select('gym')}><img src="/gym.webp" alt=""/><span>Musculação<small>Treino guiado ou registro rápido</small></span>→</button>
 
-        <button onClick={()=>select('home')}><img src="/images/treino-3x.webp" alt=""/><span>Treino em casa<small>Escolha um bloco sem aparelhos</small></span>→</button>
-        </div></>}
-        {panel&&<GymMenu panel={panel} select={select} simple={simple}/>}
+        <button onClick={()=>select('home')}><img src="/training/bell.webp" alt=""/><span>Treino em casa<small>Escolha um bloco sem aparelhos</small></span>→</button>
+        </div>
+        <button className="log-shortcut" onClick={()=>select('log')}><FiActivity/> Já treinei <FiArrowRight/></button>
+        {today.entries.filter(e=>Array.isArray(e.trainingDetails)&&e.trainingDetails.length).map(e=><details className="session-history" key={e.id}><summary>{e.name}</summary>{e.trainingDetails.map((r,i)=><p key={i}>{r.name}{r.sets?' · '+r.sets+' × '+r.reps:''}{r.kg!=null?' · '+r.kg+' kg':''}</p>)}</details>)}</>}
+        {panel&&<GymMenu panel={panel} select={select} previous={previous}/>}
         {['guide','home'].includes(panel)&&<GuidedSession key={panel} home={panel==='home'} user={user} onSaved={async()=>{selectAfterSave();await refresh().catch(()=>setMessage('training.refreshError'));}}/>}
-        {panel==='plans'&&<>
-         <WorkoutPlanner studio weight={user.weight} userId={user.id} onSaved={async()=>{selectAfterSave();celebrate('Ficha registrada no diário!');await refresh().catch(()=>setMessage('training.refreshError'));}}/>
-         <Link className="gym-more" to="/routine-generator">Planejar a semana →</Link></>}
+        {panel==='log'&&<TrainingLog user={user} onSaved={async()=>{selectAfterSave();await refresh().catch(()=>setMessage('training.refreshError'));}}/>}
         {panel==='explore'&&<>
          {!simple&&<Link className="gym-more" to="/exercise-library">Buscar na biblioteca →</Link>}
-         <MuscleAtlas key={user.id} userId={user.id} simple={simple} expanded/></>}
+         <MuscleAtlas user={user} key={user.id} userId={user.id} simple={simple} expanded/></>}
         {message&&<p className="gg-movement-message" role="status">{t(message)}</p>}
         </>}</>:<header className="gg-movement-hero gg-photo-hero">
           <img className="gg-premium-photo" src="/barra.webp" alt=""/>
@@ -168,31 +170,18 @@ export default function TrainingTodayPage(){
           <h1>{t('training.title')}<span>.</span></h1>
           <p>{t('training.subtitle')}</p>
         </header>}
-        {simple&&!modern&&user?.id&&<MuscleAtlas key={user.id} userId={user.id} simple/>}
+        {simple&&!modern&&user?.id&&<MuscleAtlas user={user} key={user.id} userId={user.id} simple/>}
         {!modern&&!simple&&user?.id&&<a className="volt-atlas-link" href="#atlas">{t('training.muscleMap')} ↓</a>}
         {simple&&(!modern||error||loading)&&(loading?<p role="status">{t('training.loading')}</p>:error?<p role="alert">{t(error)}</p>:<p className="gg-simple-module-summary">{t('training.simpleCount',{count:workoutsDone})}</p>)}
-        {(!modern||panel==='log'||error)&&<section className="gg-movement-actions"  aria-label={modern?'Registro rápido':undefined} aria-labelledby={modern?undefined:"gg-movement-start"}>
+        {(!modern||error)&&<section className="gg-movement-actions"  aria-label={modern?'Registro rápido':undefined} aria-labelledby={modern?undefined:"gg-movement-start"}>
           {!modern&&<><div className="gg-movement-section-heading"><span>{t('training.action')}</span><h2 id="gg-movement-start">{t('training.choose')}</h2></div>
-          {!simple&&<div className="gg-movement-planner-entry">
-            <button type="button" className="gg-movement-primary gg-movement-workout-toggle"
-              aria-expanded={showPlanner} disabled={loading||!user||busy} aria-label={t('training.plannerOpen')}
-              onClick={()=>{setShowWorkout(false);setShowPlanner(value=>!value);}}>
-              <span className="gg-movement-action-icon"><FiActivity aria-hidden="true"/></span>
-              <span><strong>{t('training.planner')}</strong><small>{t('training.plannerDetail')}</small></span>
-              <FiArrowRight aria-hidden="true"/>
-            </button>
-            {showPlanner&&user?.id&&<WorkoutPlanner weight={user.weight} userId={user.id} onSaved={async()=>{
-              const result=await getDiaryLogs(user.id,dayKey());
-              if(Array.isArray(result.data))setLogs(result.data);
-            }}/>}
-          </div>}
           <button type="button" className="gg-movement-primary gg-movement-workout-toggle" aria-expanded={showWorkout} disabled={loading||!user||busy}
-            onClick={()=>{setShowPlanner(false);setShowWorkout(!showWorkout);}} aria-label={t('training.log')}>
+            onClick={()=>{setShowWorkout(!showWorkout);}} aria-label={t('training.log')}>
             <span className="gg-movement-action-icon"><FiActivity aria-hidden="true"/></span>
             <span><strong>{t('training.logTitle')}</strong><small>{simple?t('training.simpleHint'):t('training.fullHint')}</small></span>
             <FiArrowRight aria-hidden="true"/>
           </button>
-          </>}{(showWorkout||panel==='log')&&<form className="gg-movement-workout-form" onSubmit={saveWorkout}>
+          </>}{showWorkout&&<form className="gg-movement-workout-form" onSubmit={saveWorkout}>
             <label>{t('training.type')}
               <select value={workout.name} onChange={e=>setWorkout({...workout,name:e.target.value})}>
                 {[["Costas e bíceps","backBiceps"],["Peito e tríceps","chestTriceps"],["Pernas","legs"],["Ombros","shoulders"],["Superior","upper"],["Inferior","lower"],["Corpo inteiro","full"]].map(([name,key])=><option key={name} value={name}>{t('training.'+key)}</option>)}
@@ -224,7 +213,7 @@ export default function TrainingTodayPage(){
             <FiBookOpen aria-hidden="true"/><span><strong>{t('training.libraryTitle')}</strong><small>{t('training.libraryHint')}</small></span><FiArrowRight aria-hidden="true"/>
           </Link></>}
         </section>}
-        {!simple&&!modern&&user?.id&&<div id="atlas"><MuscleAtlas key={user.id} userId={user.id} simple={false}/></div>}
+        {!simple&&!modern&&user?.id&&<div id="atlas"><MuscleAtlas user={user} key={user.id} userId={user.id} simple={false}/></div>}
         {!simple&&(!modern||error||loading)&&<section className="gg-movement-day"  aria-labelledby="gg-movement-today">
           <div className="gg-movement-day-title">
             <div><span>{t('training.progress')}</span><h2 id="gg-movement-today">{t('journal.today')}.</h2></div>

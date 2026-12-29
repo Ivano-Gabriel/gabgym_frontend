@@ -97,7 +97,7 @@ export default function ExperienceOnboardingPage() {
         <img src="/food.webp" alt=""/><span>Simples<small>Treinar, montar o prato e acompanhar o dia.</small></span><FiArrowRight/>
       </button>
       <button className="mm-level mm-pro" disabled={saving||!experience.ready} onClick={()=>start('complete')}>
-        <img src="/goals.webp" alt=""/><span>Avançado<small>Fichas, cargas, metas e evolução semanal.</small></span><FiArrowRight/>
+        <img src="/goals.webp" alt=""/><span>Avançado<small>Cargas, metas e evolução semanal.</small></span><FiArrowRight/>
       </button>
       {error&&<p role="alert">{error}</p>}
       <button className="mm-extra" disabled={saving} onClick={()=>setCustom(true)}>Personalizar passo a passo</button>

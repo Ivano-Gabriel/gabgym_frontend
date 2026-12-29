@@ -16,7 +16,7 @@ import './AdaptiveTodayDashboard.css';
 
 const routes=[
   {key:'food',label:'REGISTRAR REFEIÇÃO',hint:'Alimentação e calorias',to:'/alimentacao',Icon:FiCoffee},
-  {key:'workout',label:'INICIAR UM TREINO',hint:'Fichas, séries e cargas',to:'/treino',Icon:FiActivity},
+  {key:'workout',label:'INICIAR UM TREINO',hint:'Mapa muscular, séries e cargas',to:'/treino',Icon:FiActivity},
   {key:'weight',label:'ATUALIZAR PESO',hint:'Medidas e metas',to:'/profile-form',Icon:FiTarget},
   {key:'coach',label:'MEU PERSONAL',hint:'Acompanhamento e mensagens',to:'/meu-personal',Icon:FiUsers}
 ];

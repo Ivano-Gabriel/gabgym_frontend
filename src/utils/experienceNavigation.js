@@ -2,7 +2,7 @@ import {normalizeExperience} from './experience';
 
 const sections=[
   {key:'food',to:'/alimentacao',label:'Comer',title:'Alimentação',summary:'Refeições e água'},
-  {key:'workout',to:'/treino',label:'Treino',title:'Treinos',summary:'Fichas, séries e movimentos'},
+  {key:'workout',to:'/treino',label:'Treino',title:'Treinos',summary:'Mapa muscular, vídeos e séries'},
   {key:'weight',to:'/perfil',label:'Evolução',title:'Evolução',summary:'Peso, medidas e metas'},
   {key:'coach',to:'/meu-personal',label:'Meu Personal',title:'Meu Personal',summary:'Acompanhamento do treinador'}
 ];

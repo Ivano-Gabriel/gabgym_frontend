@@ -1,0 +1,71 @@
+.App .studio .lab-menu .gym-choice{min-height:168px;align-items:end;padding:18px;border-radius:24px;gap:12px;background:#090f0e}
+.App .lab-menu .gym-choice img,.session-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 51%;z-index:-2;mask-image:none;filter:none}
+.App .lab-menu .gym-choice:after,.session-photo:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(14deg,#060e0cfa 5%,#08120ec9 41%,#0001 90%)}
+.App .lab-menu .gym-choice span{font:800 clamp(19px,5.5vw,27px)/1.1 system-ui;max-width:none}
+.App .lab-menu .gym-choice small{color:#e0eae3;font-size:13px}
+.App .studio .lab-menu .gym-log{min-height:112px}
+.App .lab-menu i{background:#12281eef;color:#81ffa1;border:1px solid #496555}
+.App .lab-menu .gym-guide i{background:#66ff92;color:#07170c}
+.App .lab-menu .gym-choice>svg{display:block;color:#7eff9d}
+.App .studio .log-shortcut,.session-history{display:flex;align-items:center;gap:12px;width:100%;background:#14211a;border:1px solid #396044;border-radius:18px;padding:18px;font:700 18px system-ui;color:white;cursor:pointer}
+.App .log-shortcut svg{color:#78ff96}
+.App .log-shortcut svg:last-child{margin-left:auto}
+.session-history{display:block;margin-top:12px;font-size:15px}
+.session-history p{font:500 14px system-ui;color:#bef1ce}
+.App .studio :is(.lab-session,.train-log fieldset,.move-detail,.log-set){display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-width:0;margin:0;padding:0;border:0;font:560 15px/1.45 system-ui;text-align:left;color:#ebf5ef}
+.App .studio :is(.train-log,.lab-session,.body-lab) *{box-sizing:border-box;min-width:0}
+.App .studio :is(.move-detail,.log-set){border:1px solid #32483c;background:#121c17;border-radius:22px;padding:14px}
+.App .studio :is(.lab-session,.train-log) p{margin:0;color:#c1d2c9}
+.App .studio :is(.lab-session,.train-log) h2{font:800 24px/1.1 system-ui;letter-spacing:-.04em;color:white;margin:4px 0}
+.App .studio :is(.lab-session,.train-log) small{color:#b3c7bd;font:550 13px/1.4 system-ui}
+.App .studio :is(.lab-session,.train-log) :is(button,select,input),.App .studio .model-tabs button{font:650 15px/1.25 system-ui;padding:10px;border-radius:14px;color:#eef7f1;background:#1b2b23;border:1px solid #375041;min-height:46px;width:100%;cursor:pointer}
+.App .studio .train-log :is(input,select){font-size:16px;margin-top:6px}
+.App .studio .train-log summary,.App .studio .train-log a{cursor:pointer;color:#94e8ae;padding:12px 0;display:block}
+.App .studio .train-log label{display:block;color:#d7e6df;font-size:14px}
+.App .studio :is(.lab-session,.train-log) button:disabled{opacity:.45}
+.App .studio :is(.lab-session,.train-log) button.lab-primary,.App .studio .lab-line button[aria-pressed=true],.App .studio .model-tabs button[aria-pressed=true]{background:#65ff8c;color:#08190f;font-weight:800;border-color:transparent}
+.App .studio .lab-primary{min-height:56px}
+.lab-line,.model-tabs{display:flex;gap:6px;align-items:stretch}
+.lab-line>*{flex:1}
+.App .studio .lab-line button{padding:6px 3px;font-size:clamp(12px,3.45vw,15px)}
+.App .studio .log-set button:last-child{flex:0 0 46px;font-size:22px}
+.session-photo{position:relative;isolation:isolate;border:1px solid #42594c;border-radius:23px;overflow:hidden;display:grid;align-content:end;padding:20px;min-height:184px;gap:6px}
+.App .studio .session-photo small,.App .studio .move-detail>small{color:#98ffaf;font:750 12px system-ui;text-transform:uppercase;letter-spacing:.1em}
+.session-photo strong{font:850 48px/1 system-ui;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.move-list{display:grid;gap:6px}
+.App .studio .move-list button{display:flex;align-items:center;gap:12px;text-align:left}
+.move-list b{color:#91ffab;font-variant-numeric:tabular-nums}
+.App .studio .move-list button[aria-pressed=true]{border-color:#72f694;background:#20422d}
+.App .studio .move-detail .gg-local-video{aspect-ratio:auto!important}
+.App .studio .move-detail video{width:100%;height:auto!important;max-height:360px}
+.App .studio .atlas-stage g[aria-pressed=true],.App .studio .atlas-stage g:focus-visible{fill:#19ff6da6;mix-blend-mode:color;stroke:none;filter:none}
+.App .studio .atlas-stage g:focus-visible{outline:1px dashed #fff}
+.App .studio .atlas-stage button{margin-top:8px}
+.App .studio .atlas-stage+select{margin-top:12px}
+.App .studio .body-lab article{margin:9px 0}
+.App .studio .body-lab .atlas-stage h2{font-size:clamp(17px,4.65vw,26px)}
+.App .studio .body-lab .atlas-stage p{margin:8px 0;font-size:14px}
+@media(min-width:760px){
+.App .studio .lab-menu,.App .studio .equipment{grid-template-columns:repeat(2,minmax(0,1fr))}
+.App .studio .lab-menu.gym-options .gym-choice{grid-column:auto;align-self:end}
+.App .studio .equipment p{grid-column:1/-1}
+.App .studio .lab-session,.App .studio .train-log{max-width:760px;margin:auto}
+}
+.App .body-lab .atlas-stage svg{width:100%;height:auto;aspect-ratio:230/485;max-width:241px;margin:auto;display:block}
+.App .studio .atlas-stage{grid-template-columns:minmax(0,54fr) minmax(0,46fr);gap:6px}
+.App .studio .atlas-stage>div{overflow-wrap:anywhere}
+.App .studio .body-lab .atlas-stage button{font-size:14px;padding:6px 3px}
+.App .studio .train-log fieldset{padding-bottom:16px}
+.App .studio .move-detail,.App .studio .lab-session{scroll-margin-top:92px}
+.App .studio .move-detail .body-lab{margin:0 -8px;padding:10px}
+.App .studio .move-detail .atlas-stage p{font-size:13px}
+.App .studio .train-log .log-set button:first-child{text-align:left;padding-left:12px}
+.App .studio .lab-menu .gym-log img{object-position:center 39%}
+.App .studio .lab-menu .gym-log:after{background:linear-gradient(78deg,#07110bf7,#07120b8a 55%,#07120b22)}
+.App .studio .lab-menu .gym-log span{font-size:20px}
+.App .studio .lab-menu .gym-explore img{object-position:center 58%}
+@media(max-width:342px){
+ .App .studio .atlas-stage{grid-template-columns:1fr}
+ .App .body-lab .atlas-stage svg{max-width:156px}
+ .App .studio .lab-line button{font-size:12px}
+}

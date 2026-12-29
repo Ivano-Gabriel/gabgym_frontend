@@ -110,3 +110,42 @@ test('failed movement sync hides misleading progress and supports retry',async()
  fireEvent.click(screen.getByRole('button',{name:/tentar novamente/i}));
  expect(await screen.findByRole('progressbar',{name:'Treino realizado hoje'})).toBeInTheDocument();
 });
+
+test('mapa respeita o perfil, troca o modelo e acompanha o exercício em casa',async()=>{
+ const {fireEvent}=require('@testing-library/react');
+ mockMode='complete';
+ try{
+  getCurrentUser.mockResolvedValueOnce({data:{id:19,gender:'female',weight:80}});
+  const {container}=render(<TrainingTodayPage/>);
+  fireEvent.click(await screen.findByRole('button',{name:/Treino em casa/i}));
+  fireEvent.click(screen.getByText(/Base forte/));
+  expect(screen.getByRole('button',{name:'Feminino'})).toHaveAttribute('aria-pressed','true');
+  expect(container.querySelector('g[aria-pressed=true]')).toHaveAttribute('aria-label','Quadríceps');
+  fireEvent.click(screen.getByRole('button',{name:'Masculino'}));
+  fireEvent.click(screen.getByRole('button',{name:/Ponte no chão/}));
+  expect(container.querySelector('g[aria-pressed=true]')).toHaveAttribute('aria-label','Glúteos');
+  expect(screen.getByRole('button',{name:'Masculino'})).toHaveAttribute('aria-pressed','true');
+  fireEvent.click(container.querySelector('g[aria-label="Tríceps"] path'));
+  expect(container.querySelector('g[aria-pressed=true]')).toHaveAttribute('aria-label','Tríceps');
+ }finally{mockMode='normal';}
+});
+test('já treinei mantém as séries e não multiplica o gasto pela carga',async()=>{
+ const {fireEvent,waitFor}=require('@testing-library/react');
+ mockMode='complete';
+ try{
+  render(<TrainingTodayPage/>);
+  fireEvent.click(await screen.findByRole('button',{name:/já treinei/i}));
+  fireEvent.click(screen.getByText('90 min'));
+  fireEvent.click(screen.getByText('Intenso'));
+  const set=(label,value)=>fireEvent.change(screen.getByLabelText(label),{target:{value}});
+  set('Adicionar exercício','supino-reto-halter');
+  set('Séries','3');set('Carga (kg)','20');
+  fireEvent.click(screen.getByText('Salvar treino'));
+  expect(addDiaryLog).not.toHaveBeenCalled();
+  set('Reps','10');
+  fireEvent.click(screen.getByText('Salvar treino'));
+  await waitFor(()=>expect(addDiaryLog).toHaveBeenCalledWith(expect.objectContaining({
+   durationSeconds:5400,calories:720,trainingDetails:[expect.objectContaining({sets:3,reps:10,kg:20})]
+  })));
+ }finally{mockMode='normal';}
+});

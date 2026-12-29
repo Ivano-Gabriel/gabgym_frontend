@@ -63,7 +63,7 @@ export default function Mamaco({settings={},logs=[],totals={},goal,entry=false,p
   const last=logs.filter(x=>['exercise','cardio'].includes(x.type)).pop();
   const topics=entry?[
     ['Simples',/simp|basico|inicio/,'Toque em Simples pra ir direto ao dia. Dá pra registrar água, montar o prato e começar um treino.'],
-    ['Avançado',/avan|complet|detal/,'Use o Avançado pra ver cargas, fichas e evolução. Você pode trocar depois.'],
+    ['Avançado',/avan|complet|detal/,'Use o Avançado pra ver séries, cargas e evolução. Você pode trocar depois.'],
     ['Personalizar',/person|perg|teste/,'Em Personalizar passo a passo você escolhe seu foco e o que aparece na tela. Pode pular as medidas.']
   ]:[
     settings.workout&&['Treino',/trein|exerc|muscul|carga|serie|academia/,page==='rest'?'Abra Treino para consultar a sua rotina.':last?'Último registro de hoje — '+last.name+'. Quer ver os exercícios?':'Ainda sem treino registrado hoje. Escolhe um músculo no mapa pra ver os exercícios.','/treino','Abrir treinos'],
