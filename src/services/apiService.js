@@ -10,7 +10,7 @@ const client=createClient(url,publishableKey,{auth:{
 function failure(status){
   return Object.assign(new Error('Falha na operação do GabGym'),{response:{status}});
 }
-async function rpc(fn,params){
+export async function rpc(fn,params){
   const end=beginRequest();
   try{
   const {data,error,status}=await client.rpc(fn,params);

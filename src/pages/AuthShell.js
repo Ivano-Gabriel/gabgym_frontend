@@ -26,27 +26,27 @@ export default function AuthShell({ type = 'login', title, subtitle, children, f
       <div className="gg-auth-stage">
         <section className="gg-auth-showcase" aria-label="Nossa filosofia">
           <img className="gg-auth-backdrop-photo"
-            src="/barra.webp" srcSet="/barra.webp 1440w"
+            src={coach?"/coach/6.webp":"/barra.webp"} srcSet={coach?undefined:"/barra.webp 1440w"}
             sizes="(max-width: 770px) 100vw, 54vw"
-            alt="Atleta treinando com barra na academia"
+            alt={coach?"Atleta treinando na academia":"Atleta treinando com barra na academia"}
             loading="eager" decoding="async" />
           <div className="gg-auth-photo-overlay" aria-hidden="true" />
           <div className="gg-auth-showcase-copy">
             <h1>{coach ? <>CUIDE.<br /><em>INSPIRE.</em></> : <>CONTINUE.<br /><em>MAIS FORTE.</em></>}</h1>
           </div>
 
-          <div className="gg-auth-performance-strip" aria-label="Nossa filosofia"><span>O PROGRESSO É SEU.</span></div>
+          <div className="gg-auth-performance-strip" aria-label="Nossa filosofia"><span>{coach?'GABGYM PERSONAL':'O PROGRESSO É SEU.'}</span></div>
 
-          <span className="gg-auth-photo-credit">
+          {!coach&&<span className="gg-auth-photo-credit">
             FOTO: <a href="https://unsplash.com/photos/woman-standing-and-carrying-barbell-eFx1KZhaSvo" target="_blank" rel="noreferrer">SUSHIL GHIMIRE / UNSPLASH</a>
-          </span>
+          </span>}
         </section>
 
         <section className="gg-auth-access" aria-label={title}>
           <div className="gg-auth-panel">
             <span className="gg-auth-context">
               <span className="gg-auth-context-marker" aria-hidden="true" />
-              {isSignup ? 'PRIMEIRO PASSO' : 'ÁREA DE ACESSO'}
+              {coach?'GABGYM PERSONAL':isSignup ? 'PRIMEIRO PASSO' : 'ÁREA DE ACESSO'}
             </span>
             <h2>{title}</h2>
             <p className="gg-auth-description">{subtitle}</p>

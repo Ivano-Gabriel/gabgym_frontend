@@ -100,7 +100,7 @@ function AppContent() {
   const resetSwipe = () => { if (swipeSurface.current) { swipeSurface.current.style.transform = ''; swipeSurface.current.style.transition = ''; } };
 
   const isOverlayActive = isMobileMenuOpen || showTutorialModal;
-  const isAuthPage = ['/login','/signup','/login-personal','/cadastro-personal'].includes(location.pathname);
+  const isAuthPage = ['/painel-personal','/login','/signup','/login-personal','/cadastro-personal'].includes(location.pathname);
 
   const toggleMobileMenu = () => setIsMobileMenuOpen(prev => !prev);
 
@@ -160,11 +160,19 @@ function AppContent() {
     }
   };
 
+  React.useLayoutEffect(()=>{
+    const handle=new URLSearchParams(location.search).get('personal');
+    if((!student||!settings.completed)&&location.pathname==='/meu-personal'&&/^[a-zA-Z0-9_.-]{3,40}$/.test(handle||''))sessionStorage.setItem('coachInvite',handle);
+  },[location.pathname,location.search,student,settings.completed]);
   const gate=experienceGate({student,ready,accountId,completed:settings.completed,path:location.pathname});
   if(gate==='loading'||gate==='unavailable')return <div className="App gg-required-experience"><main className="gg-experience-wait"><img src="/volt.svg" alt="GABGYM"/><h1>{t('experience.loading')}</h1>{gate==='unavailable'&&<><p role="alert">{error||t('experience.error')}</p><button type="button" onClick={refresh}>{t('journal.retry')}</button></>}<button type="button" onClick={async()=>{try{await logoutUser();}catch{}navigate('/login',{replace:true});}}>{t('profilePage.logout')}</button></main></div>;
   if(gate==='redirect')return <Navigate to="/experiencia" replace/>;
   if(gate==='onboarding')return <div className="App gg-required-experience" data-gg-mode={settings.mode}><ExperienceOnboardingPage/></div>;
-  if(student&&!experienceRouteAllowed(location.pathname,settings))return <Navigate to="/" replace/>;
+  if(student&&location.pathname==='/'&&sessionStorage.getItem('coachInvite')){
+    const handle=sessionStorage.getItem('coachInvite');
+    return <Navigate replace to={'/meu-personal?personal='+encodeURIComponent(handle)}/>;
+  }
+  if(student&&location.pathname!=='/meu-personal'&&!experienceRouteAllowed(location.pathname,settings))return <Navigate to="/" replace/>;
 
   return (
     <div className="App" data-gg-mode={settings.mode}>

@@ -9,6 +9,7 @@ jest.mock('react-router-dom',()=>({Link:({to,children,...rest})=>require('react'
 beforeEach(()=>{jest.clearAllMocks();localStorage.clear();getCurrentUser.mockResolvedValue({data:{id:17}})});
 test('guarda preferencias de treino no dispositivo para esta conta',async()=>{
  render(<PersonalPage/>);
+ fireEvent.click(await screen.findByText("Minha rotina"));
  const goal=await screen.findByLabelText('OBJETIVO');
  fireEvent.change(goal,{target:{value:'ganhar massa'}});
  fireEvent.change(screen.getByLabelText('DIAS DISPONÍVEIS NA SEMANA'),{target:{value:'4'}});

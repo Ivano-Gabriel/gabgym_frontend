@@ -1,66 +1,49 @@
-.gg-personal{min-height:100dvh;padding:20px 16px calc(115px + env(safe-area-inset-bottom,0px));background:#262626;color:#f5f5f5;font-family:var(--gg-font-body,Manrope,Arial,sans-serif);text-align:left}
-.gg-personal *{box-sizing:border-box}.gg-personal-inner{max-width:840px;margin:0 auto}
-.gg-personal-back{display:inline-flex;gap:9px;align-items:center;min-height:44px;color:#f5f5f3;text-decoration:none;font-size:11px;font-weight:900}
-.gg-personal-kicker{display:flex;gap:8px;align-items:center;font-size:11px;color:#f5f5f3;font-weight:900;letter-spacing:.1em}
-.gg-personal-intro h1{font:900 clamp(48px,10vw,80px)/.93 var(--gg-font-display,Impact,sans-serif);margin:15px 0 9px}
-.gg-personal-intro h1 span{color:#f5f5f3}.gg-personal-intro p{font-size:13px;line-height:1.6;color:#f5f5f3;margin:0 0 22px}
-.gg-personal-card{background:#262626;border:1px solid #34453d;border-radius:23px;padding:clamp(16px,4vw,26px);box-shadow:inset 0 1px #fff2,0 8px 22px #0003}
-.gg-personal-card-head{display:flex;gap:12px;align-items:start;margin-bottom:22px}
-.gg-personal-card-head>svg{color:#f5f5f3;font-size:22px;flex:none}
-.gg-personal-card-head h2{font:900 29px/.95 var(--gg-font-display,Impact,sans-serif);margin:0 0 7px}
-.gg-personal-card-head span{font-size:12px;color:#f5f5f3}
-.gg-personal-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.gg-personal-form label{display:grid;gap:8px;font-size:11px;color:#f5f5f5;font-weight:900}
-.gg-personal-form label:nth-child(4){grid-column:1/-1}
-.gg-personal-form select,.gg-personal-form textarea{background:#16211d;color:#f5f5f5;border:1px solid #34453d;border-radius:15px;width:100%;min-height:50px;padding:12px;font-size:14px;font-family:inherit}
-.gg-personal-form textarea{resize:vertical}
-.gg-personal-save{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;min-height:55px;padding:0 16px;background:#197044;border:1px solid #59ff73;border-radius:17px;color:#303030;font-size:12px;font-weight:900;cursor:pointer}
-.gg-personal-ok,.gg-personal-error{grid-column:1/-1;font-size:12px;margin:0}
-.gg-personal-ok{color:#f5f5f3;display:flex;gap:8px;align-items:center}.gg-personal-error{color:#f5f5f5}
-.gg-personal-future{display:flex;gap:14px;background:#303030;border:1px solid #34453d;border-radius:19px;padding:18px;margin-top:17px}
-.gg-personal-future>svg{flex:none;color:#f5f5f3;font-size:22px}
-.gg-personal-future strong{font-size:12px;color:#f5f5f5}.gg-personal-future p{font-size:12px;color:#d1b49e;line-height:1.6;margin:7px 0 0}
-.gg-personal :is(a,button,input,textarea,select):focus-visible{outline:3px solid #59ff73;outline-offset:3px}
-@media(max-width:560px){.gg-personal-form{grid-template-columns:1fr}.gg-personal-form label:nth-child(4),.gg-personal-save,.gg-personal-ok,.gg-personal-error{grid-column:auto}}
-
-/* Meu Personal / hero Premium que combina com as telas Hoje, Treino e Alimentação. */
-.gg-personal{background:#101112!important;}
-.gg-personal-inner{max-width:1150px;}
-.gg-personal-premium-hero{
-  position:relative;isolation:isolate;overflow:hidden;
-  display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;
-  min-height:285px;margin:4px 0 19px;padding:27px 21px;border-radius:12px;
-  border:1px solid #4a4b4e;background:#1b1c1e;
-}
-.gg-personal-premium-hero>.gg-premium-photo{
-  display:block;position:absolute;inset:0;width:100%;height:100%;
-  z-index:0;object-fit:cover;object-position:center 36%;opacity:.71;
-  filter:contrast(1.15) saturate(.7);pointer-events:none;
-}
-.gg-personal-premium-hero:before{
-  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:linear-gradient(90deg,#090a0bf7 0%,#090a0bd0 62%,#090a0b55 100%);
-}
-.gg-personal-premium-hero>:not(.gg-premium-photo){position:relative;z-index:2;}
-.gg-personal-premium-hero h1{
-  font:700 clamp(62px,12vw,115px)/.81 'Teko',Impact,sans-serif!important;
-  margin:13px 0 8px!important;letter-spacing:-.01em;
-}
-.gg-personal-premium-hero h1 span{color:#59ff73!important;}
-.gg-personal-premium-hero p{max-width:480px;color:#e3e4e5;font-size:13px;line-height:1.6;margin:0!important;}
-.gg-personal .gg-personal-card,.gg-personal .gg-personal-future{
-  background:#202123!important;border:1px solid #4c4e51!important;
-  border-radius:11px!important;box-shadow:none!important;
-}
-.gg-personal .gg-personal-save{border-radius:9px!important;color:#fff!important;}
-.gg-personal .gg-personal-form :is(input,select,textarea){
-  border-radius:9px!important;border-color:#56585b!important;background:#292a2c!important;
-  color:#fff!important;font-size:16px!important;
-}
-.gg-personal .gg-personal-future p{color:#d2d4d6!important;}
-.gg-personal .gg-personal-future a{color:#fff;font-weight:800;text-underline-offset:3px;}
-@media(min-width:780px){.gg-personal-premium-hero{min-height:355px;padding:39px 44px;}}
-@media(max-width:600px){
-  .gg-personal-premium-hero{min-height:260px;padding:24px 17px;}
-  .gg-personal-premium-hero h1{font-size:clamp(58px,12vw,76px)!important;}
+.gg-personal{min-height:100dvh;padding:18px 15px calc(115px + env(safe-area-inset-bottom,0px));background:#0b100e;color:#f3faf4;font-family:var(--gg-font-body,Manrope,Arial,sans-serif);text-align:left}
+.gg-personal *{box-sizing:border-box}
+.gg-personal .gg-personal-inner,.gg-pupil-panel{display:grid;grid-template-columns:minmax(0,1fr);gap:15px;margin-inline:auto}
+.App .gg-personal .gg-personal-inner{max-width:780px}
+.gg-personal-back,.gg-personal-kicker,.gg-pupil-secondary,.gg-pupil-action,.gg-personal-save,.gg-personal-ok{display:inline-flex;gap:9px;align-items:center}
+.gg-personal-back,.gg-personal-kicker{color:#86ffa6;letter-spacing:.09em;font-size:11px;font-weight:850;text-decoration:none}
+.gg-personal-back{min-height:44px;justify-self:start}
+.gg-pupil-cover,.gg-pupil-card,.gg-personal-future{padding:clamp(16px,4vw,24px);border-radius:22px;border:1px solid #34453d;background:#151d19;overflow-wrap:anywhere}
+.gg-pupil-cover{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;min-height:clamp(155px,28vw,215px);background:linear-gradient(90deg,#06120df5,#09140ec2 50%,#0a0f0d20),linear-gradient(0deg,#040907ab,transparent),/* webpackIgnore: true */ url('/coach/3.webp') center 43% /cover}
+.gg-pupil-cover h1{font:900 italic clamp(30px,8.8vw,55px)/1.02 var(--gg-font-display,Impact,sans-serif);letter-spacing:-.02em;margin:12px 0 8px}
+.gg-pupil-cover h1 span,.gg-pupil-brief summary svg,.gg-personal-ok,.gg-pupil-consent strong{color:#67ff85}
+.gg-pupil-cover p,.gg-pupil-card>p,.gg-personal-future p,.gg-pupil-panel>p{color:#c5d3ca;font-size:14px;line-height:1.5;margin:8px 0 12px}
+.gg-pupil-cover p{max-width:350px;color:#e0ebe4;margin:0}
+.gg-pupil-head,.gg-pupil-stats span,.gg-pupil-manage .gg-pupil-card>div{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.gg-pupil-head h2{margin:7px 0 0;overflow-wrap:anywhere}
+.gg-pupil-head button,.gg-pupil-secondary,.gg-pupil-action,.gg-personal-save{cursor:pointer;font-family:inherit;font-weight:800;justify-content:center;padding:10px 13px;min-height:45px;border:1px solid #3c5445;border-radius:14px;color:#ebf5ee;background:#1a2b21;font-size:14px}
+.gg-pupil-head button{flex:none;width:45px;display:grid;place-items:center;font-size:17px;color:#87ffa5}
+.gg-pupil-action,.gg-personal-save{font-size:13px;width:100%;min-height:50px;color:#09170e;border:none;background:#62ff82}
+.gg-pupil-head button:disabled,.gg-pupil-secondary:disabled,.gg-pupil-action:disabled{opacity:.5;cursor:default}
+.gg-pupil-request,.gg-personal-form{display:grid;gap:15px;margin-top:16px}
+.gg-pupil-request label,.gg-personal-form label{display:grid;min-width:0;gap:8px;font-weight:750;font-size:14px}
+.gg-pupil-request input:not([type=checkbox]),.gg-personal-form select,.gg-personal-form textarea{width:100%;border-radius:13px;border:1px solid #435149;min-height:48px;background:#0e1512;color:#fff;font:inherit;font-size:16px;padding:11px 13px}
+.gg-pupil-request .gg-pupil-consent{display:flex;align-items:flex-start;gap:12px;cursor:pointer;font-size:13px;line-height:1.55;font-weight:500;color:#d5e2da}
+.gg-pupil-consent input{flex:none;margin:1px 0;width:21px;height:21px;accent-color:#59ff73}
+.gg-pupil-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.gg-pupil-stats a{display:grid;gap:6px;border-radius:15px;min-height:116px;padding:clamp(10px,3vw,17px);border:1px solid #ffffff24;align-content:end;color:white;text-decoration:none;background:linear-gradient(0deg,#020b06ed,#06190ec7),/* webpackIgnore: true */ url('/coach/12.webp') center/cover}
+.gg-pupil-stats a+a{background-image:linear-gradient(0deg,#05150cf2,#09160da6),/* webpackIgnore: true */ url('/coach/5.webp');background-position:center 28%}
+.gg-pupil-stats span,.gg-pupil-stats small{font-weight:650;font-size:clamp(12px,3.15vw,14px);gap:4px;color:#dceee1}
+.gg-pupil-stats svg{color:#69ff88;vertical-align:middle}
+.gg-pupil-stats strong{font-size:clamp(16px,4.25vw,24px);letter-spacing:-.04em}
+.gg-pupil-manage{text-align:center}
+.gg-pupil-manage>.gg-pupil-secondary{border-color:transparent;background:none;color:#c0cec5;font-weight:650}
+.gg-pupil-manage .gg-pupil-card>div{justify-content:center;flex-wrap:wrap}
+.gg-pupil-manage .gg-pupil-card button:last-child{color:#ffce88;border-color:#78603b;background:#291e12}
+.gg-pupil-brief summary,.gg-personal-future{display:flex;gap:12px;align-items:center}
+.gg-pupil-brief summary{cursor:pointer;list-style:none;min-height:44px}
+.gg-pupil-brief summary::-webkit-details-marker{display:none}
+.gg-pupil-brief summary:after{content:'+';margin-left:auto;font-size:24px;color:#87ffa5}
+.gg-pupil-brief[open] summary:after{content:'−'}
+.gg-pupil-brief summary small{display:block;margin-top:4px;color:#bfcec4}
+.gg-personal-form label,.gg-personal-future strong{font-size:12px}
+.gg-personal-future{align-items:flex-start}
+.gg-personal-future svg,.gg-pupil-brief svg{flex:none;font-size:21px}
+.gg-personal-future p{font-size:13px;margin-bottom:0}
+.gg-personal-future a{color:#88ffa7}
+@media(min-width:600px){
+  .gg-personal-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gg-personal-form label:nth-child(4),.gg-personal-form p,.gg-personal-save{grid-column:1/-1}
 }

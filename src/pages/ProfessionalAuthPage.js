@@ -44,7 +44,7 @@ export default function ProfessionalAuthPage({mode='login'}) {
     }finally{setLoading(false);}
   };
   return <AuthShell type={signup?'signup':'login'} audience="personal"
-    title={signup?'SUA ÁREA PROFISSIONAL.':'BEM-VINDO, COACH.'}
+    title={signup?'SUA ÁREA PROFISSIONAL.':'ÁREA DO PERSONAL.'}
     subtitle="Acompanhe alunos, converse e organize planos com permissão deles."
     footer={signup
       ? <>Já tem acesso profissional? <Link to="/login-personal">Entrar</Link> · <Link to="/signup">Sou aluno</Link></>
@@ -75,8 +75,7 @@ export default function ProfessionalAuthPage({mode='login'}) {
         <span aria-hidden="true">→</span>
       </button>
       <p style={{fontSize:12,lineHeight:1.6,color:'#c8c8c8'}}>
-        Esta área não registra alimentação ou treinos próprios. Para treinar com o GabGym, use uma conta de aluno.
-        O cadastro profissional ainda é autodeclarado, sem verificação de credenciais.
+        Cadastro autodeclarado, sem verificação de credenciais.
       </p>
     </form>
   </AuthShell>;
