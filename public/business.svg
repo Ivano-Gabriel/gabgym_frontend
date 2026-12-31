@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="GabGym">
+ <defs><linearGradient id="volt" x2=".35" y2="1"><stop stop-color="#ff5951"/><stop offset="1" stop-color="#ea242c"/></linearGradient></defs>
+ <rect width="128" height="128" rx="34" fill="url(#volt)"/>
+ <g transform="translate(14 0) skewX(-12)" fill="#ffffff">
+  <path d="M101 29H56Q28 29 28 57V72Q28 99 55 99H88Q100 99 100 87V58H63L52 73H80V82H56Q47 82 47 72V56Q47 46 57 46H90Z"/>
+  <path d="M12 58H23V73H12ZM105 58H116V73H105Z"/>
+ </g>
+</svg>

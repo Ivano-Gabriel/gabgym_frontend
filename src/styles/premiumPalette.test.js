@@ -19,10 +19,11 @@ test('paleta GabGym não contém os antigos rosas explícitos em nenhum CSS de s
   expect(violations).toEqual([]);
 });
 
-test('cores de interface não voltam ao vermelho',()=>{
+test('Aluno e Personal preservam suas paletas sem vermelho',()=>{
   const root=resolve(__dirname,'..');
   const violations=[];
   for(const file of stylesInside(root)){
+    if(file===join(root,"business","Business.css"))continue; // A Academia usa vermelho.
     const css=readFileSync(file,'utf8').replace(/\/\*[\s\S]*?\*\//g,'');
     for(const [raw] of css.matchAll(/#[\da-f]{3,8}\b|rgba?\(\s*\d+\s*,\s*\d+\s*,\s*\d+[^)]*\)/gi)){
       const hex=raw.slice(1);
@@ -31,4 +32,13 @@ test('cores de interface não voltam ao vermelho',()=>{
     }
   }
   expect(violations).toEqual([]);
+});
+
+test('a identidade vermelha Business fica isolada no painel da academia',()=>{
+  const css=readFileSync(resolve(__dirname,'../business/Business.css'),'utf8');
+  expect(css).toContain('--red:');
+  for(const match of css.matchAll(/([^{}]+)\{/g)){
+    if(match[1].trim().startsWith('@'))continue;
+    expect(match[1]).toContain('.gb');
+  }
 });

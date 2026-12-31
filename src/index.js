@@ -24,6 +24,12 @@ const start=()=>root.render(
 enableFeedback();
 reportWebVitals();
 async function boot(){
+  if(/^\/(academia|business)\/?$/i.test(window.location.pathname)){
+    const {default:Business}=await import("./business/Business");
+    document.title="GabGym Business · Academia";
+    root.render(<Business/>);
+    return;
+  }
   try{
     await restoreSession();
     start();
