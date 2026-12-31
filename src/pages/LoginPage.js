@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {useTranslation} from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
-import { loginUser, warmUpApi } from '../services/apiService';
+import { pupilAccess, loginUser, warmUpApi } from '../services/apiService';
 import AuthShell from './AuthShell';
 import {useApiReady} from '../hooks/useApiReady';
 import ApiWakeNotice from '../components/ApiWakeNotice';
@@ -10,6 +10,8 @@ export default function LoginPage() {
   useEffect(() => { warmUpApi(); }, []);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [trainer,setTrainer]=useState('');
+  const [own,setOwn]=useState('');
   const [codigoMfa, setCodigoMfa] = useState('');
   const [mfaRequired, setMfaRequired] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -25,7 +27,18 @@ export default function LoginPage() {
     setError('');
     setIsLoading(true);
     try {
-      const login = await loginUser({ username: username.trim(), password, codigoMfa: mfaRequired ? codigoMfa : null });
+      const handle=username.trim().toLowerCase();
+      let credential=password;
+      if(trainer){
+        await pupilAccess({op:'claim',username:handle,code:password.trim(),password:own,consent:true});
+        credential=own;
+        setTrainer('');setOwn('');setPassword('');
+      }else if(/^GG-[A-Za-z0-9_-]{24}$/.test(password.trim())){
+        const result=await pupilAccess({op:'check',username:handle,code:password.trim()});
+        setTrainer(result.trainer);
+        return;
+      }
+      const login = await loginUser({ username: username.trim(), password:credential, codigoMfa: mfaRequired ? codigoMfa : null });
       if (login.data.role === 'PERSONAL') {
         navigate('/painel-personal', {replace:true});
       } else if (login.data.role === 'SUPER_ADMIN') {
@@ -35,7 +48,9 @@ export default function LoginPage() {
       }
     } catch (err) {
       const status = err.response?.status;
-      if (status === 428) {
+      if(trainer&&status===400)setError('Escolha uma senha diferente, com 10 a 72 bytes.');
+      else if(status===401&&password.trim().startsWith('GG-')){setTrainer('');setError('Login ou senha temporária inválidos. Peça uma nova senha ao personal se tiver expirado.');}
+      else if (status === 428) {
         setMfaRequired(true);
         setCodigoMfa('');
         setError('');
@@ -47,6 +62,17 @@ export default function LoginPage() {
     }
   };
 
+  if(trainer)return <AuthShell type="login" title="PRIMEIRO ACESSO" subtitle={'Sua conta está vinculada a @'+trainer+'.'}>
+    <form className="gg-auth-form" onSubmit={handleSubmit}>
+      <label className="gg-auth-field"><span>Crie sua senha pessoal</span>
+        <input type="password" autoComplete="new-password" minLength={10} maxLength={72} value={own} onChange={e=>setOwn(e.target.value)} required disabled={isLoading} placeholder="Pelo menos 10 caracteres"/>
+      </label>
+      <label style={{lineHeight:1.5,color:'#daeee2'}}><input type="checkbox" required disabled={isLoading}/> Autorizo @{trainer} a ver meus treinos, alimentação, água, metas e fotos que eu enviar. Posso encerrar o vínculo em Meu personal.</label>
+      {error&&<p role="alert" className="gg-auth-error">{error}</p>}
+      <button className="gg-auth-submit" disabled={isLoading||own===password} type="submit">{isLoading?'ATIVANDO…':'ATIVAR E ENTRAR'}</button>
+      <button className="pc-cancel" type="button" disabled={isLoading} onClick={()=>{setTrainer('');setOwn('');setPassword('');setError('');}}>Voltar ao login</button>
+    </form>
+  </AuthShell>;
   return <AuthShell type="login" title={mfaRequired ? 'VALIDE SEU ACESSO.' : t('auth.loginTitle')}
     subtitle={mfaRequired ? 'Seus seis dígitos garantem que só você entre.' : t('auth.loginSubtitle')}
     footer={<> <Link to="/signup">{t("auth.newUser")}</Link> · <Link to="/login-personal">{t("auth.professional")}</Link></>}>

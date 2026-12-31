@@ -100,3 +100,15 @@ export const updateExperiencePreferences=data=>act('preferences.save',data);
 // No network preflight is needed before submitting a form.
 export const warmUpApi=()=>{};
 export const ensureApiReady=async()=>true;
+
+export async function pupilAccess(params){
+  const headers={apikey:publishableKey,'Content-Type':'application/json'};
+  if(['create','renew'].includes(params.op)){
+    const {data:{session}}=await client.auth.getSession();
+    if(!session)throw failure(401);
+    headers.Authorization='Bearer '+session.access_token;
+  }
+  const res=await fetch(url+'/functions/v1/gym-pupil',{method:'POST',headers,body:JSON.stringify(params)});
+  if(!res.ok)throw failure(res.status);
+  return res.json();
+}

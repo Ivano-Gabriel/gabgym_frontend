@@ -19,9 +19,10 @@ beforeEach(()=>{
 });
 test('abre diário só do vínculo ativo e aceita pedidos separadamente',async()=>{
  render(<CoachDashboard/>);
+ fireEvent.click(await screen.findByText('Pedidos de vínculo'));
  fireEvent.click(await screen.findByRole('button',{name:'Aceitar'}));
  await waitFor(()=>expect(decideCoachRequest).toHaveBeenCalledWith(19,'ACCEPT'));
- fireEvent.click(screen.getByText('Ana'));
+ fireEvent.click(screen.getByText(/^Ana/));
  expect(await screen.findByText('Arroz')).toBeInTheDocument();
  expect(screen.getByText(/960 kcal registradas · 1.200 ml/)).toBeInTheDocument();
  expect(screen.getByText(/Caminhar/)).toBeInTheDocument();
@@ -41,4 +42,17 @@ test('turma vazia oferece convite sem inventar registros',async()=>{
  render(<CoachDashboard/>);
  fireEvent.click(await screen.findByText('Convidar aluno'));
  expect(screen.getByLabelText('Link de convite').value).toContain('/meu-personal?personal=coach.gab');
+});
+
+test('Hub navega e pagamentos não contam alunos sem cobrança',async()=>{
+ coach.mockResolvedValue([1,2,3].map(id=>({id,linkId:id,name:'Teste '+id,username:'teste'+id,status:'ACTIVE',streak:0,workoutDays:0,
+   days:[{date:'2026-12-31',meals:0,workouts:0}],payment:[null,'PAID','DUE',null][id]})));
+ render(<CoachDashboard/>);
+ const card=(await screen.findByText('Pagamentos')).closest('button');
+ expect(card).toHaveTextContent('50%');
+ fireEvent.click(card);
+ expect(screen.getByText('Sem cobrança · 1')).toBeInTheDocument();
+ fireEvent.click(screen.getByText('Hub'));
+ expect(screen.getByText('Hub do personal')).toBeInTheDocument();
+ expect(screen.queryByText('Criar conta de aluno')).not.toBeInTheDocument();
 });

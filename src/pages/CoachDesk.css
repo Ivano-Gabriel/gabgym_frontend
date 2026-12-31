@@ -1,0 +1,18 @@
+.pc-shell>nav img{width:46px;height:46px;margin-top:-20px;background:#62ff8f;box-shadow:0 0 22px #60ff943d;border:3px solid #07150d;border-radius:16px}
+.pd-tools{display:flex;align-items:center;gap:9px;margin:16px 0}
+.pd-panel,.pd-person,.pd-hub button{background:linear-gradient(130deg,#192a22,#0f1915);border:1px solid #314439;border-radius:19px;color:#f5fff7;padding:16px;margin:10px 0}
+.pd-panel p,.pd-summary p,.pd-person small,.pd-hub small{font:500 14px/1.5 Manrope,Arial,sans-serif;color:#bcd0c4;display:block;margin:6px 0 14px}
+.pd-panel label,.pd-setting label{display:grid;gap:8px;grid-template-columns:minmax(0,1fr);margin:16px 0;color:#d9f1e1;font:bold 14px Manrope,Arial,sans-serif}
+.pd-panel input,.pd-panel textarea,.pd-setting select,.pd-setting input{color-scheme:dark;width:100%;min-width:0;box-sizing:border-box;min-height:46px;color:white;background:#09130f;border:1px solid #395446;font:16px/1.45 Manrope,Arial,sans-serif;padding:10px;border-radius:12px}
+.pd-panel textarea{margin:10px 0}
+.pd-summary h3{margin:26px 0 10px;color:#a5f1be;font-size:16px}
+.pd-person>button,.pd-hub button{width:100%;color:#f6fbf8;display:flex;align-items:center;gap:13px;text-align:left;font-size:17px;overflow-wrap:anywhere}
+.pd-hub button span,.pd-person>button span{min-width:0}
+.pd-hub button svg:last-child,.pd-person>button svg{margin-left:auto;flex:none;color:#66ff93}
+.pd-hub small,.pd-person small{margin:4px 0}
+.pd-person>button,.pc-cancel{border:none;padding:0;background:none}
+.pc-cancel{color:#a7e4bc;min-height:44px;cursor:pointer}
+.pd-person summary{color:#84f8a9;cursor:pointer;font-weight:700;font-size:14px;padding:7px 0}
+.pd-person details,.pd-setting+.pd-setting{margin-top:10px;border-top:1px solid #ffffff20;padding-top:7px}
+.pd-setting small{display:inline-block;margin-left:8px}
+.pc-shell .pc-row strong{white-space:normal}
