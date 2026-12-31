@@ -1,8 +1,9 @@
 import React,{useState,useEffect,useRef,useCallback} from 'react';
-import {FiSend,FiCamera,FiLock,FiRefreshCw} from 'react-icons/fi';
+import {FiMaximize2,FiMinimize2,FiSend,FiCamera,FiLock,FiRefreshCw} from 'react-icons/fi';
 import {coach} from '../services/coachService';
 import {decidePersonalPlan} from '../services/apiService';
 import {EXERCISE_LIBRARY} from '../data/workoutDatabase';
+import CoachFood from './CoachFood';
 import CoachPlan,{PlanView,ExerciseDemo} from './CoachPlan';
 import './CoachChat.css';
 
@@ -28,13 +29,35 @@ async function compress(file){
   } finally{URL.revokeObjectURL(img.src);}
 }
 
-export default function CoachChat({studentId,user,studentMode=false,linkId,api=coach,onUpdate,initial='Conversa',embedded=false,onMode}){
+export default function CoachChat({peer,studentId,user,studentMode=false,linkId,api=coach,onUpdate,initial='Conversa',embedded=false,onMode}){
  const [localMode,setMode]=useState(initial);const mode=embedded?initial:localMode,change=onMode||setMode;
  const [data,setData]=useState(null),[msg,setMsg]=useState(''),[note,setNote]=useState('');
  const [exercise,setExercise]=useState(''),[photo,setPhoto]=useState(null);
  const [busy,setBusy]=useState(false),[error,setError]=useState(''),[failed,setFailed]=useState(false);
  const [pages,setPages]=useState(1),[more,setMore]=useState(false);
- const version=useRef(0),box=useRef(null);
+ const version=useRef(0),box=useRef(null),history=useRef(null),stick=useRef(true);
+ const [full,expand]=useState(false);
+ useEffect(()=>{
+   if(!full)return;
+   const escape=e=>{if(e.key==='Escape')expand(false);};
+   const old=document.body.style.overflow;
+   document.body.style.overflow='hidden';
+   window.addEventListener('keydown',escape);
+   return ()=>{document.body.style.overflow=old;window.removeEventListener('keydown',escape);};
+ },[full]);
+ useEffect(()=>{expand(false);},[mode,failed]);
+ const [filter,find]=useState('');
+ const newest=data?.[0]?.id;
+ useEffect(()=>{stick.current=true;find('');},[mode]);
+ useEffect(()=>{
+   const el=history.current;
+   if(el&&stick.current)el.scrollTop=el.scrollHeight;
+ },[newest,mode,filter,full]);
+ const discuss=subject=>{
+   setMsg(previous=>(previous?previous+'\n':'')+subject);
+   change('Conversa');
+   setTimeout(()=>box.current?.focus(),0);
+ };
  const refresh=useCallback(async(count=pages)=>{
    const current=++version.current;
    try{
@@ -51,9 +74,9 @@ export default function CoachChat({studentId,user,studentMode=false,linkId,api=c
  },[api,studentId,linkId,pages]);
  useEffect(()=>{
    refresh();
-   const id=setInterval(()=>{if(!document.hidden)refresh();},30000);
+   const id=setInterval(()=>{if(!document.hidden)refresh();},mode==='Conversa'?12000:45000);
    return ()=>clearInterval(id);
- },[refresh]);
+ },[refresh,mode]);
  const action=async(fn,done)=>{
    if(busy)return false;
    setBusy(true);setError('');
@@ -64,35 +87,27 @@ export default function CoachChat({studentId,user,studentMode=false,linkId,api=c
  const notes=mode==='Notas',text=notes?note:msg;
  const send=(kind,content,extra={},done)=>action(()=>api('send',{student:studentId,linkId,kind,content,...extra}),done);
  const ask=ex=>{setExercise(ex.id);change('Conversa');setTimeout(()=>box.current?.focus(),0);};
- const visible=(data||[]).filter(r=>notes?r.kind==='NOTE':mode==='Fotos'?r.photo:mode==='Planos'?r.kind==='PLAN':r.kind!=='NOTE');
- return <section className="gc-chat">
-  {!embedded&&<div className="gc-modes">{['Conversa','Planos','Fotos',...studentMode?[]:['Notas']].map(m=>
-   <button key={m} aria-pressed={mode===m} onClick={()=>{setError('');change(m);}} disabled={busy}>{m}</button>)}</div>}
-  {failed?<button role="alert" onClick={()=>refresh()}>Conversa indisponível. Tentar novamente</button>:!data?<p>Buscando mensagens…</p>:<>
+ const chat=mode==='Conversa';
+ const visible=(data||[]).filter(r=>notes?r.kind==='NOTE':mode==='Fotos'?r.photo:mode==='Planos'?r.kind==='PLAN':r.kind!=='NOTE').filter(r=>!chat||r.content.toLowerCase().includes(filter.toLowerCase()));
+ if(chat)visible.reverse();
+ const pending=studentMode&&chat&&data?.find(row=>row.kind==='PLAN'&&row.status==='PENDING');
+ return <section className={full?'gc-chat gc-full':'gc-chat'}>
+  {!embedded&&<div className="gc-modes">{['Conversa','Planos','Dieta','Fotos',...studentMode?[]:['Notas']].map(m=>
+   <button key={m} aria-pressed={mode===m} onClick={()=>{setError('');change(m);}} disabled={busy}>{m==='Planos'?'Treino':m}</button>)}</div>}
+  {mode==='Dieta'?<CoachFood {...{studentId,linkId,user,studentMode}} studentName={studentMode?user?.name:peer} onChat={discuss}/>:failed?<button role="alert" onClick={()=>refresh()}>Conversa indisponível. Tentar novamente</button>:!data?<p>Buscando mensagens…</p>:<>
   {mode==='Planos'&&!studentMode&&<CoachPlan user={user} coachId={user.id} busy={busy} onSend={(content,plan)=>send('PLAN',content,{plan},()=>change('Conversa'))}/>}
   {notes&&<p><FiLock/> Só você vê estas notas. Elas são apagadas ao encerrar o vínculo.</p>}
   {mode==='Fotos'&&<p>Fotos que {studentMode?'você compartilhou na conversa.':'o aluno compartilhou na conversa.'}</p>}
-  {(notes||mode==='Conversa')&&<form onSubmit={e=>{
-   e.preventDefault();
-   if(!text.trim()&&(notes||!photo))return;
-   if(notes)send('NOTE',note.trim(),{},()=>setNote(''));
-   else send('MESSAGE',msg.trim(),{exerciseId:exercise,photo},()=>{setMsg('');setExercise('');setPhoto(null);});
-  }}>
-   {!notes&&<select aria-label="Exercício da conversa" value={exercise} onChange={e=>setExercise(e.target.value)} disabled={busy}><option value="">Vincular exercício e vídeo (opcional)</option>{exercises.map(ex=><option key={ex.id} value={ex.id}>{ex.name}</option>)}</select>}
-   <textarea ref={box} aria-label={notes?'Nota privada':'Mensagem'} placeholder={notes?'Anotar para a próxima sessão…':'Escreva uma mensagem…'} maxLength={2000} value={text} disabled={busy} onChange={e=>(notes?setNote:setMsg)(e.target.value)}/>
-   {studentMode&&photo&&<><img src={photo} alt="Prévia da foto"/><button type="button" onClick={()=>setPhoto(null)} disabled={busy}>Remover anexo</button><p>Ao enviar, você compartilha esta foto com seu personal.</p></>}
-   <div>{studentMode&&<label><FiCamera/> Foto<input type="file" disabled={busy} accept="image/jpeg,image/png,image/webp" onChange={async e=>{
-      const file=e.target.files[0];e.target.value='';if(!file)return;
-      setBusy(true);setPhoto(null);setError('');
-      try{setPhoto(await compress(file));}catch{setError('Selecione uma foto JPG, PNG ou WebP de até 14 MB.');}finally{setBusy(false);}
-    }}/></label>}
-    <button disabled={busy||(!text.trim()&&(notes||!photo))} type="submit"><FiSend/>{busy?'Salvando…':notes?'Salvar nota':'Enviar'}</button></div>
-  </form>}
   {error&&<p role="alert">{error}</p>}
-  <button className="gc-reload" disabled={busy} onClick={()=>refresh()}><FiRefreshCw/> Atualizar</button>
-  {!visible.length&&<p>{more?'Nada nesta página.':'Nenhum registro aqui ainda.'}</p>}
-  {visible.map(r=><article key={r.id} className={r.mine?'gc-mine':''}>
-    <small>{r.mine?'Você':studentMode?'Personal':'Aluno'} · {new Date(r.createdAt).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}</small>
+  {pending&&!full&&<button type="button" onClick={()=>change('Planos')}>Treino para aprovar · {pending.content}</button>}
+  {chat&&<div className="gc-head"><strong>{peer||'Conversa'}</strong><button type="button" aria-label={full?'Recolher conversa':'Ampliar conversa'} onClick={()=>expand(!full)}>{full?<FiMinimize2/>:<FiMaximize2/>}</button><button type="button" aria-label="Atualizar conversa"  onClick={()=>refresh()}><FiRefreshCw/></button>
+  <input type="search" aria-label="Buscar na conversa" placeholder="Buscar nas mensagens carregadas" value={filter} onChange={e=>find(e.target.value)}/></div>}
+  {!chat&&<button className="gc-reload"  disabled={busy} onClick={()=>refresh()}><FiRefreshCw/> Atualizar</button>}
+  <div role={chat?'log':undefined} className={chat?'gc-history':'gc-stream'} ref={history} onScroll={e=>{const el=e.currentTarget;stick.current=el.scrollHeight-el.scrollTop-el.clientHeight<60;}}>
+  {chat&&more&&<button onClick={()=>refresh(pages+1)}>Ver anteriores</button>}
+  {!visible.length&&<p>{more?'Nada nesta página.':filter?'Nenhuma mensagem encontrada.':chat?'Comece a conversa por aqui.':'Nenhum registro aqui ainda.'}</p>}
+  {visible.map(r=><article key={r.id} className={(r.mine?'gc-mine ':'')+(r.kind==='PLAN'||r.photo||r.exerciseId?'gc-wide':'')}>
+    <small>{r.mine?'Você':peer||(studentMode?'Personal':'Aluno')} · {new Date(r.createdAt).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}</small>
     {r.kind==='PLAN'?<>
       <strong>{statuses[r.status]}</strong>
       <PlanView user={user} planId={r.id} content={r.content} plan={r.plan} approved={studentMode&&r.status==='APPROVED'} onAsk={ask}/>
@@ -102,7 +117,24 @@ export default function CoachChat({studentId,user,studentMode=false,linkId,api=c
     {r.photo&&<><img loading="lazy" alt="Foto compartilhada pelo aluno" src={r.photo}/>
     {studentMode&&r.mine&&<button disabled={busy} onClick={()=>window.confirm('Apagar esta foto da conversa?')&&action(()=>api('removePhoto',{student:studentId,linkId,id:r.id}))}>Apagar foto</button>}</>}
   </article>)}
-  {more&&<button onClick={()=>refresh(pages+1)}>Ver anteriores</button>}
+  </div>
+  {(notes||mode==='Conversa')&&<form onSubmit={e=>{
+   e.preventDefault();
+   if(!text.trim()&&(notes||!photo))return;
+   if(notes)send('NOTE',note.trim(),{},()=>setNote(''));
+   else send('MESSAGE',msg.trim(),{exerciseId:exercise,photo},()=>{stick.current=true;find('');setMsg('');setExercise('');setPhoto(null);});
+  }}>
+   {!notes&&<select aria-label="Exercício da conversa" value={exercise} onChange={e=>setExercise(e.target.value)} disabled={busy}><option value="">Vincular exercício e vídeo (opcional)</option>{exercises.map(ex=><option key={ex.id} value={ex.id}>{ex.name}</option>)}</select>}
+   <textarea rows={2} ref={box} aria-label={notes?'Nota privada':'Mensagem'} placeholder={notes?'Anotar para a próxima sessão…':'Escreva uma mensagem…'} maxLength={2000} value={text} disabled={busy} onChange={e=>(notes?setNote:setMsg)(e.target.value)}/>
+   {studentMode&&photo&&<><img src={photo} alt="Prévia da foto"/><button type="button" onClick={()=>setPhoto(null)} disabled={busy}>Remover anexo</button><p>Ao enviar, você compartilha esta foto com seu personal.</p></>}
+   <div>{studentMode&&<label><FiCamera/> Foto<input type="file" disabled={busy} accept="image/jpeg,image/png,image/webp" onChange={async e=>{
+      const file=e.target.files[0];e.target.value='';if(!file)return;
+      setBusy(true);setPhoto(null);setError('');
+      try{setPhoto(await compress(file));}catch{setError('Selecione uma foto JPG, PNG ou WebP de até 14 MB.');}finally{setBusy(false);}
+    }}/></label>}
+    <button disabled={busy||(!text.trim()&&(notes||!photo))} type="submit"><FiSend/>{busy?'Salvando…':notes?'Salvar nota':'Enviar'}</button></div>
+  </form>}
+  {!chat&&more&&<button onClick={()=>refresh(pages+1)}>Ver anteriores</button>}
   </>}
  </section>;
 }

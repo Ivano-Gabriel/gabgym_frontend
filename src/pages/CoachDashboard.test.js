@@ -49,7 +49,8 @@ test('Hub navega e pagamentos não contam alunos sem cobrança',async()=>{
    days:[{date:'2026-12-31',meals:0,workouts:0}],payment:[null,'PAID','DUE',null][id]})));
  render(<CoachDashboard/>);
  const card=(await screen.findByText('Pagamentos')).closest('button');
- expect(card).toHaveTextContent('50%');
+ expect(card).not.toHaveTextContent('%');
+ expect(card).toHaveTextContent('1 de 2 em dia');
  fireEvent.click(card);
  expect(screen.getByText('Sem cobrança · 1')).toBeInTheDocument();
  fireEvent.click(screen.getByText('Hub'));

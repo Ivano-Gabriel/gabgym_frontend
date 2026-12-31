@@ -140,7 +140,7 @@ export default function StudentCoachPanel({userId,user}){
       </>}
     </div>
     {active&&<>
-      <CoachChat key={link.id} linkId={link.id} studentId={userId} user={user} studentMode/>
+      <CoachChat peer={'@'+link.coachUsername} key={link.id} linkId={link.id} studentId={userId} user={user} studentMode/>
       <div className="gg-pupil-manage">
         {confirm?<div className="gg-pupil-card">
           <strong>Encerrar o vínculo com @{link.coachUsername}?</strong>

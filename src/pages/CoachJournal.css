@@ -1,0 +1,60 @@
+.pc-shell .cj{
+ --cj-line:#e3edff21;--cj-quiet:#b3bfcd;--cj-card:#121a23;
+ display:grid;gap:11px;grid-template-columns:minmax(0,1fr);
+ color:#f4faff;font:550 14px/1.4 Manrope,Arial,sans-serif;font-variant-numeric:tabular-nums
+}
+.cj button,.cj select,.cj input,.cj textarea{
+ min-height:44px;min-width:0;color:inherit;font:inherit;background:none;padding:0;border:0
+}
+.cj button,.cj-line,.cj-totals span{display:flex;align-items:center;gap:8px;text-align:left}
+.cj button:disabled{opacity:.55;cursor:default}
+.cj :focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.cj button:active:not(:disabled){opacity:.8}
+.cj svg{width:18px;height:18px;flex:none}
+.cj p,.cj small{color:var(--cj-quiet);font-size:13px;margin:0}
+.cj h2{font-size:20px;margin:0}
+.cj>h2,.cj>.cj-line{margin-top:9px}
+.cj-line{justify-content:space-between}
+.cj-hero{
+ border-radius:24px;overflow:hidden;border:1px solid var(--cj-line);padding:21px 17px 0;
+ background:linear-gradient(90deg,#08121ef7,#0a141f40),linear-gradient(0deg,#080f18 0%,transparent 80%),/* webpackIgnore: true */ url('/coach/11.webp') center/cover
+}
+.cj-hero small{font-size:11px;letter-spacing:1.2px;font-weight:850;color:var(--lime);text-transform:uppercase}
+.cj-hero h1{margin:24px 0 0;color:white;font:650 15px/1.35 Manrope,Arial,sans-serif;letter-spacing:0;text-transform:none}
+.cj-hero>strong{display:block;font-size:clamp(28px,8vw,45px);font-weight:900;letter-spacing:-1.5px}
+.cj-totals,.cj-actions,.cj-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.cj-totals{border-top:1px solid var(--cj-line);margin-top:16px}
+.cj-totals button{padding:14px 0;flex-direction:column;align-items:start;gap:2px}
+.cj-totals span{font-size:12px;color:#dce5f3;gap:4px}
+.cj-totals svg,.cj-entry>svg,.cj-link svg,.cj-actions svg,.cj [role=status]{color:var(--lime)}
+.cj-totals b{max-width:100%;font-size:clamp(14px,4vw,20px)}
+.cj-income,.cj-roster,.cj-entry,.cj-actions button,.cj-dialog{
+ border:1px solid var(--cj-line);background:var(--cj-card);border-radius:16px
+}
+.cj-income,.cj-roster,.cj-entry{padding:0 14px}
+.cj summary{cursor:pointer;min-height:48px;padding:14px 0;font-weight:700;color:inherit}
+.cj summary small{float:right;color:var(--lime)}
+.cj-income button{width:100%;border-top:1px solid var(--cj-line)}
+.cj-income span{flex:1}
+.cj .cj-link{color:var(--lime);font-weight:750}
+.cj-actions button{font-size:13px;padding:10px;min-height:49px;gap:6px}
+.cj-actions button span{flex:1}
+.cj-actions button span+svg{width:15px;color:var(--cj-quiet)}
+.cj-roster{max-height:310px;overflow:auto}
+.cj-roster details+details{border-top:1px solid var(--cj-line)}
+.cj-roster .cj-actions{margin:10px 0}
+.cj-roster button{background:rgba(var(--pc-rgb),.08);padding:8px}
+.cj-entry{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;padding:14px;gap:11px}
+.cj-entry strong,.cj-entry b{display:block;margin-top:4px;white-space:pre-wrap}
+.cj-entry>button,.cj-dialog .cj-line button{justify-content:center;min-width:44px;color:var(--cj-quiet)}
+.cj-entry div button{color:var(--lime);font-size:13px}
+.cj select,.cj input,.cj textarea{width:100%;background:#0a111b;border:1px solid #384757;border-radius:12px;padding:10px;font-size:16px;color:white}
+.cj .cj-filters select{font-size:14px;text-overflow:ellipsis}
+.cj-dialog{width:min(92%,450px);max-height:88dvh;overflow:auto;margin:auto;padding:18px;color:inherit;box-shadow:0 12px 50px #0009}
+.cj-dialog::backdrop{background:#03060bba;backdrop-filter:blur(4px)}
+.cj-dialog form,.cj-dialog label{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.cj-dialog label{gap:5px;font-size:13px}
+.cj-dialog textarea{resize:vertical}
+.cj-dialog .cj-save{background:var(--lime);color:var(--pc-ink,#041627);font-weight:800;border-radius:12px;justify-content:center}
+#cj-log{scroll-margin-top:20px}
+@media(max-width:340px){.cj-actions button span+svg{display:none}}

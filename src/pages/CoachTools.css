@@ -1,0 +1,49 @@
+html:has(.pc-shell),body:has(.pc-shell),.App:has(.pc-shell),.App main:has(.pc-shell){background:#080d12!important;scrollbar-width:none}
+html:has(.pc-shell)::-webkit-scrollbar,.pc-shell ::-webkit-scrollbar,body:has(.pc-shell)::-webkit-scrollbar{display:none}
+.App main:has(.pc-shell[data-tone=cromo]),body:has([data-tone=cromo]){background:#020203!important}
+.pc-shell{--surface:color-mix(in srgb,var(--lime) 6%,#0b0d10);--border:#b5d9f222;--soft:#bdc9d5;--mm-lime:var(--lime);font-family:Manrope,Arial,sans-serif;font-variant-numeric:tabular-nums}
+.pc-shell *{scrollbar-width:none}
+.pc-shell>header{height:66px}
+.pc-shell>header button{width:40px;color:#dfecfa;border:1px solid var(--border);border-radius:14px}
+.pc-shell>header img,.pc-shell>nav img{filter:var(--pc-symbol)}
+.pc-shell>nav{background:#0e1216fa;box-shadow:0 -8px 35px #0004}
+.pc-shell>nav button,.pc-shell .pc-back,.pc-shell .pc-switch button{color:var(--soft);font-family:inherit}
+.pc-shell>nav button[aria-current],.pc-shell .pc-switch button[aria-pressed=true],.pc-shell .pc-avatar{color:var(--lime);background:rgba(var(--pc-rgb),.13)}
+.pc-shell .pc-primary{color:var(--pc-ink);border-radius:14px;font:800 14px Manrope,Arial,sans-serif}
+.pc-shell .pc-switch{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--border);border-radius:17px;padding:5px;margin-top:14px;background:var(--surface)}
+.pc-shell :is(.pd-person,.pd-panel,.pc-day,.pc-row,.pt-account>button){background:var(--surface);border-color:var(--border);color:#f5f9ff}
+.pc-shell :is(.pc-row i,.pd-person summary,.pd-summary h3){color:var(--lime)}
+.pc-shell :is(.pc-row small,.pc-day p,.pc-stats,.pd-panel p,.pd-person small,.pd-summary p,.pd-panel label,.pd-setting label,.pc-profile>p),.pc-shell>p{color:var(--soft)}
+.pc-shell :is(input:not([type=checkbox]),select,textarea){color-scheme:dark;background:#080b0e;color:#f5f8ff;border-color:#afccff35}
+.pc-shell .cp-plan{--mint:var(--lime);--edge:var(--border);--soft:#bccbd7}
+.pc-shell .pc-row{padding:16px 10px;gap:11px}
+.pc-shell .pc-row>svg,.pc-shell .pd-person>button svg{color:var(--lime)}
+.pc-shell .pc-row strong{font-weight:800;line-height:1.4}
+.pc-shell .pc-row i{display:block;font-style:normal}
+.pc-shell .pc-avatar{font-size:13px;width:42px;height:42px}
+.pc-shell .pc-stats{font-size:12px;gap:6px 12px}
+.pt-banner{background:linear-gradient(90deg,#090e15f5,#090e1560 76%,#0001),var(--pt-img) center 33%/cover;border-radius:20px;border:1px solid var(--border);margin:10px 0 16px;padding:18px;min-height:142px;display:flex;flex-direction:column;justify-content:flex-end}
+.pt-banner small{color:var(--lime);font-weight:800}
+.pt-banner h2{margin:6px 0;font-size:29px}
+.pt-banner p{margin:0}
+.pt-agenda h3,.pt-account h3{font-size:17px;margin:20px 0 10px}
+.pt-account>button,.pt-sheet button{display:flex;align-items:center;color:white;gap:10px;border-radius:16px;padding:16px;border:1px solid var(--border);background:var(--surface);font:700 15px Manrope,Arial,sans-serif;width:100%}
+.pt-account>button{margin:12px 0}
+.pt-account>button i{width:24px;height:24px;border-radius:50%}
+.pt-account>button[aria-pressed=true]{border-color:var(--lime)}
+.pt-account>button svg:last-child{margin-left:auto}
+.pc-shell dialog.pt-sheet{position:fixed;inset:auto 0 0;margin:0 auto;max-width:740px;width:100%;background:transparent;padding:0;color:white;max-height:90dvh;border:0;animation:pt-open .36s cubic-bezier(.22,1,.31,1)}
+.pc-shell .pt-sheet::backdrop{background:#02060bc2;backdrop-filter:blur(6px)}
+.pc-shell .pt-sheet.pt-leave{animation:pt-close .2s ease-in both}
+.pt-sheet>section{background:linear-gradient(160deg,rgba(var(--pc-rgb),.075),transparent 66%),#0b1015;padding:10px 18px calc(22px + env(safe-area-inset-bottom));border:1px solid var(--border);border-radius:26px 26px 0 0}
+.pt-sheet>section:before{content:'';display:block;margin:auto;width:40px;height:4px;background:#fff4;border-radius:20px}
+.pt-sheet header{display:flex;align-items:center;justify-content:space-between;margin:16px 0}
+.pt-sheet header h2{margin:0}
+.pt-sheet header button{width:42px;padding:10px}
+.pt-sheet svg{color:var(--lime);width:21px;height:21px;flex:none}
+.pt-sheet .pt-grid,.pt-sheet .pt-list{display:grid;gap:9px}
+.pt-sheet .pt-grid{grid-template-columns:1fr 1fr}
+.pt-sheet .pt-grid button{align-items:flex-start;flex-direction:column;font-size:14px;padding:13px}
+@keyframes pt-open{from{transform:translateY(105%)}to{transform:translateY(0)}}
+@keyframes pt-close{to{transform:translateY(105%)}}
+@media(prefers-reduced-motion:reduce){.pc-shell dialog.pt-sheet{animation:none!important}}

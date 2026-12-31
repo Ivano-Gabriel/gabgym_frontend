@@ -1,0 +1,28 @@
+.App main:has(.pa-login){padding:0!important;display:block!important;background:#090e15!important}
+.pa-login{background:#090e15;min-height:100dvh;color:#f5faff;font:600 15px/1.45 Manrope,Arial,sans-serif;text-align:left;--ice:#6dc8ff}
+.pa-login *{box-sizing:border-box}
+.pa-login section{max-width:500px;margin:auto;padding:0 21px 36px}
+.pa-login header,.pa-login header a,.pa-login .pa-submit{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.pa-login header{height:70px}
+.pa-login a{color:var(--ice);text-decoration:none;font-weight:800}
+.pa-login header a:first-child{color:white;font-weight:950;letter-spacing:-.6px;font-size:clamp(14px,4vw,18px)}
+.pa-login header a:last-child{font-size:13px}
+.pa-login header img{width:31px;filter:hue-rotate(78deg)}
+.pa-login i,.pa-login b,.pa-login small{color:var(--ice)}
+.pa-login .pa-photo{min-height:clamp(178px,29svh,300px);background-size:cover;background-position:center 33%;display:flex;flex-direction:column;justify-content:flex-end;margin:0 -21px 22px;padding:22px 21px 0}
+.pa-login small{font-weight:850;letter-spacing:2px;font-size:11px}
+.pa-login h1{font:850 clamp(36px,10vw,54px)/1.1 Manrope,Arial,sans-serif;letter-spacing:-.05em;margin:9px 0;color:white}
+.pa-login p{margin:0;color:#bac9da;max-width:295px}
+.pa-login form,.pa-login label{display:grid;gap:16px;margin:0}
+.pa-login label{gap:8px;font-size:14px;font-weight:750}
+.pa-login input{width:100%;height:52px;background:#101c29;color:#fafdff;border:1px solid #2c4157;font:500 16px Manrope,Arial,sans-serif;padding:0 14px;border-radius:14px}
+.pa-login input:focus{outline:2px solid var(--ice)}
+.pa-login .pa-input-wrap{position:relative}
+.pa-login input[name=password]{padding-right:88px}
+.pa-login .pa-show-password{position:absolute;right:5px;top:4px;background:none;border:none;color:var(--ice);font-weight:700;height:44px;padding:0 9px}
+.pa-login .pa-submit{color:#07121b;background:var(--ice);border:0;border-radius:15px;min-height:54px;font:850 15px Manrope,Arial,sans-serif;padding:0 17px}
+.pa-login button{cursor:pointer}
+.pa-login button:disabled{opacity:.65}
+.pa-login .pa-submit span:last-child{font-size:24px}
+.pa-login footer{margin:24px 0;text-align:center;color:#becbdb;font-size:14px}
+.pa-login .pa-error{color:#ffcb94}

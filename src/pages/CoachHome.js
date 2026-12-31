@@ -3,7 +3,7 @@ import {
   FiArrowRight,FiArrowUpRight,FiCalendar,FiChevronRight,FiCreditCard,
   FiMessageCircle,FiUserCheck,FiUserPlus,FiUsers
 } from 'react-icons/fi';
-import {FaUtensils} from 'react-icons/fa';
+import {FaDumbbell,FaUtensils} from 'react-icons/fa';
 import './CoachHome.css';
 
 const studentName=s=>s.name?.trim()||s.username;
@@ -22,6 +22,8 @@ export function metrics(active){
     return result;
   }
   return {
+    engagement:group(s=>currentDay(s)?.workouts>0||currentDay(s)?.meals>0),
+    recorded:group(s=>s.workoutDays!=null?s.workoutDays>0:null),
     training:group(s=>s.target>0&&s.workoutDays!=null?s.workoutDays>=Number(s.target):null),
     food:group(s=>currentDay(s)?.meals!=null?currentDay(s).meals>0:null),
     payments:group(s=>['PAID','DUE'].includes(s.payment)?s.payment==='PAID':null),
@@ -29,31 +31,42 @@ export function metrics(active){
   };
 }
 
-function Card({kind,title,period,Icon,image,group,openMetric}){
+function Card({kind,title,period,Icon,image,group,onClick,goal=false}){
   const {done,remaining,unknown}=group;
+  const hero=kind==='students';
   const total=done.length+remaining.length;
   const percent=total?Math.round(100*done.length/total):null;
-  const training=kind==='training';
-  const food=kind==='food';
-  const result=training?'com meta atingida':food?'com registro':'em dia';
   const students=remaining.length?remaining:unknown.length?unknown:done;
-  const today=currentDay(students[0])?.date;
-  const overdue=kind==='payments'?remaining.filter(s=>s.dueDate&&s.dueDate<today):[];
-  const status=remaining.length?(training?'Em andamento':food?'Sem registro':'Em aberto'):
-    unknown.length?(training?'Sem meta':food?'Sem dados':'Sem cobrança'):
-    training?'Meta atingida':food?'Registrou':'Em dia';
-  const noData=training?'Definir metas de treino':food?'Ver registros':'Definir cobranças';
-  return <button type="button" className={'ch-card ch-'+kind} onClick={()=>openMetric(kind)}>
+  const status=remaining.length?(goal?'Em andamento':'Sem registro'):
+    unknown.length?(goal?'Sem meta':'Sem dados'):goal?'Meta atingida':'Com registro';
+  return <button type="button" className={'ch-card ch-'+kind} onClick={onClick}>
     <img alt="" className="ch-bg" src={'/coach/'+image+'.webp'}/>
-    <span className="ch-kicker">{Icon&&<Icon/>}{period}<FiArrowUpRight/></span>
-    <strong className="ch-title">{title}{training&&<em>.</em>}</strong>
+    <span className="ch-kicker"><Icon/>{period}<FiArrowUpRight/></span>
+    <strong className="ch-title">{title}{hero&&<em>.</em>}</strong>
     {total?<><span className="ch-number">{percent}<span>%</span></span>
-      <span className="ch-result">{done.length} de {total} {result}</span>
+      <span className="ch-result">{done.length} de {total} {hero?'com treino ou alimentação':goal?'na meta':'com registro'}</span>
       <span className="ch-track" aria-hidden="true"><span style={{width:percent+'%'}}/></span></>:
-      <span className="ch-setup">{noData} <FiArrowRight/></span>}
-    <span className="ch-context">{overdue.length?'Em atraso':status} · {names(overdue.length?overdue:students)}</span>
-    {training&&total>0&&remaining.length>0&&unknown.length>0&&
+      <span className="ch-result">Sem dados</span>}
+    <span className="ch-context">{status} · {names(students)}</span>
+    {goal&&remaining.length>0&&unknown.length>0&&
       <span className="ch-context">Sem meta · {names(unknown)}</span>}
+  </button>;
+}
+
+function Payments({group,today,month,onClick}){
+  const {done,remaining,unknown}=group;
+  const count=done.length+remaining.length;
+  const overdue=remaining.filter(s=>s.dueDate&&s.dueDate<today);
+  const people=overdue.length?overdue:remaining.length?remaining:count?done:unknown;
+  const status=overdue.length?'Em atraso':remaining.length?'Em aberto':count?'Em dia':'Configurar';
+  return <button type="button" className="ch-payment" onClick={onClick}>
+    <img alt="" className="ch-bg" src="/coach/money.jpg" loading="lazy"/>
+    <FiCreditCard/>
+    <span><strong>Pagamentos</strong>
+      <small>{count?done.length+' de '+count+' em dia · ':''}{month}</small>
+      <small>{status} · {names(people)}</small>
+    </span>
+    <FiChevronRight/>
   </button>;
 }
 
@@ -67,6 +80,7 @@ function Alert({Icon,title,rows,onClick}){
 
 export default function CoachHome({active,pending,waiting,user,go,openMetric,onCreate}){
   const totals=metrics(active);
+  const hasGoals=totals.training.done.length+totals.training.remaining.length>0;
   const firstAccess=active.filter(s=>s.firstAccess);
   const today=active.map(currentDay).find(Boolean)?.date;
   const date=today?new Date(today+'T12:00:00-03:00'):new Date();
@@ -93,9 +107,10 @@ export default function CoachHome({active,pending,waiting,user,go,openMetric,onC
       <button type="button" onClick={()=>go('Convidar')}>Convidar aluno<FiArrowRight/></button>
     </div>:<>
       <div className="ch-grid">
-        <Card kind="training" title="TREINOS" period="Últimos 7 dias" image="1" group={totals.training} openMetric={openMetric}/>
-        <Card kind="food" title="Alimentação" period="Hoje" Icon={FaUtensils} image="12" group={totals.food} openMetric={openMetric}/>
-        <Card kind="payments" title="Pagamentos" period={formatted({month:'long'})} Icon={FiCreditCard} image="3" group={totals.payments} openMetric={openMetric}/>
+        <Card kind="students" title="Alunos" period="Hoje" Icon={FiUsers} image="1" group={totals.engagement} onClick={()=>go('Alunos')}/>
+        <Card kind="training" title="Treino" period="Últimos 7 dias" Icon={FaDumbbell} image="3"
+          group={hasGoals?totals.training:totals.recorded} goal={hasGoals} onClick={()=>openMetric('training')}/>
+        <Card kind="food" title="Alimentação" period="Hoje" Icon={FaUtensils} image="12" group={totals.food} onClick={()=>openMetric('food')}/>
       </div>
       {upcoming.length>0&&<section className="ch-list">
         <h2>Próximas aulas</h2>
@@ -119,6 +134,7 @@ export default function CoachHome({active,pending,waiting,user,go,openMetric,onC
         </button>)}
         {byStreak.length>5&&<button type="button" className="ch-all" onClick={()=>openMetric('streak')}>Ver todos os alunos <FiArrowRight/></button>}
       </section>
+      <Payments group={totals.payments} today={today} month={formatted({month:'long'})} onClick={()=>openMetric('payments')}/>
     </>}
   </section>;
 }

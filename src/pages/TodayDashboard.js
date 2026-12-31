@@ -1,3 +1,4 @@
+import {useCoachDiet,DietNotice} from '../components/CoachFood';
 import {DayGoal,RecordIcon,RestLink} from '../components/DayExtras';
 import {playCue} from '../components/Sound';
 import {DayPulse} from '../components/Pulse';
@@ -60,7 +61,8 @@ export default function TodayDashboard({settings={food:true,workout:true,weight:
   const totals = useMemo(() => summarizeDay(logs), [logs]);
   const estimates=suggestDailyGoals(user);
   const waterGoal=user?goalOrEstimate(localStorage.getItem('gabgym:water-goal:'+user.id),estimates?.water,250,10000):null;
-  const foodGoal=user?goalOrEstimate(localStorage.getItem('gabgym:daily-goal:'+user.id),estimates?.calories,1200,7000):null;
+  const {diet,energy}=useCoachDiet(settings.food?user?.id:null,refreshVersion);
+  const foodGoal=energy||(user?goalOrEstimate(localStorage.getItem('gabgym:daily-goal:'+user.id),estimates?.calories,1200,7000):null);
   const waterProgress = waterGoal ? calorieProgress(totals.water, waterGoal) : null;
   const kcalProgress = foodGoal ? calorieProgress(totals.calories, foodGoal) : null;
   const dateLabel = new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
@@ -107,6 +109,7 @@ export default function TodayDashboard({settings={food:true,workout:true,weight:
     </header>
     {loading?<p role="status">{t('today.sync')}</p>:error?<div role="alert">{t(error)} <button onClick={reload}>{t('journal.retry')}</button></div>:<>
       {locale==='pt-BR'&&<Mamaco settings={settings} logs={logs} totals={totals} goal={foodGoal}/>}
+      <DietNotice diet={diet}/>
       {settings.food&&<>
         <div className="volt-meters">
           {[[t('journal.food'),totals.calories,foodGoal,kcalProgress,'kcal','food'],[t('journal.water'),totals.water,waterGoal,waterProgress,'ml','water']].map(([name,value,target,progress,unit,image])=>
@@ -158,6 +161,7 @@ export default function TodayDashboard({settings={food:true,workout:true,weight:
           </div>
           <span className="gg-today-hero-watermark" aria-hidden="true">GABGYM / 01</span>
         </header>
+        <DietNotice diet={diet}/>
         {!loading&&!error&&user&&locale==='pt-BR'&&<Mamaco settings={settings} logs={logs} totals={totals} goal={foodGoal}/>}
         {loading && <div className="gg-today-state" role="status">{t('today.sync')}</div>}
         {error && <div className="gg-today-error" role="alert">

@@ -44,6 +44,7 @@ export function AccessForm({student,onClose,load}){
 export function Setting({s,kind,load}){
  const bill=kind==='payments';
  const initial=bill?s.payment||'NONE':String(s.target||'');
+ const [amount,setAmount]=useState(s.amount==null?'':String(s.amount).replace('.',','));
  const current=(bill?s.dueDate:s.nextDate)||'';
  const [value,change]=useState(initial),[day,pick]=useState(current),[status,set]=useState('');
  const today=s.days.at(-1)?.date;
@@ -51,7 +52,7 @@ export function Setting({s,kind,load}){
    e.preventDefault();if(status==='Salvando…')return;
    set('Salvando…');
    try{
-     await coach(bill?'payment':'schedule',{student:s.id,linkId:s.linkId,...bill?{payment:value,dueDate:value==='NONE'?null:day||null,period:s.period}:{target:Number(value)||null,nextDate:day||null}});
+     await coach(bill?'payment':'schedule',{student:s.id,linkId:s.linkId,...bill?{payment:value,amount:amount?Number(amount.replace(',','.')):null,dueDate:value==='NONE'?null:day||null,period:s.period}:{target:Number(value)||null,nextDate:day||null}});
      set('Salvo');await load();
    }catch{set('Erro ao salvar. Confira a data e atualize a turma.');}
  }
@@ -61,8 +62,9 @@ export function Setting({s,kind,load}){
  {bill?<><option value="NONE">Sem cobrança</option><option value="DUE">Em aberto</option><option value="PAID">Pago</option></>:<>
  <option value="">Sem meta</option>{[1,2,3,4,5,6,7].map(n=><option key={n} value={n}>{n}</option>)}</>}
  </select></label>
+ {bill&&value!=='NONE'&&<label>Valor da mensalidade (R$)<input type="text" inputMode="decimal" pattern="[0-9]{1,8}([.,][0-9]{1,2})?" placeholder="0,00" value={amount} onChange={e=>{setAmount(e.target.value);set('');}}/></label>}
  {(!bill||value!=='NONE')&&<label>{bill?'Vencimento neste mês':'Próxima aula'} (opcional)
- <input type="date" value={day} min={bill?s.period:today} max={bill&&s.period?new Date(Date.UTC(Number(s.period.slice(0,4)),Number(s.period.slice(5,7)),0)).toISOString().slice(0,10):undefined} onChange={e=>{pick(e.target.value);set('');}}/></label>}
+ <input type="date" value={day} min={bill?s.period:day===current?undefined:today} max={bill&&s.period?new Date(Date.UTC(Number(s.period.slice(0,4)),Number(s.period.slice(5,7)),0)).toISOString().slice(0,10):undefined} onChange={e=>{pick(e.target.value);set('');}}/></label>}
  <button className="pc-primary" disabled={status==='Salvando…'}>Salvar</button> <small role="status">{status}</small>
  </form>;
 }
@@ -75,7 +77,7 @@ const labels={
 function detail(s,k){
  const today=s.days.at(-1);
  if(k==='training')return s.workoutDays+(s.target?' de '+s.target:'')+' dias com treino'+(s.nextDate?' · Aula '+date(s.nextDate):'');
- if(k==='payments')return !s.payment?'Configurar':s.payment==='PAID'?'Recebido':!s.dueDate?'Em aberto':(s.dueDate<today.date?'Em atraso desde ':'Vence em ')+date(s.dueDate);
+ if(k==='payments')return !s.payment?'Configurar':s.payment==='PAID'?'Recebido'+(s.amount!=null?' · '+Number(s.amount).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):''):!s.dueDate?'Em aberto':(s.dueDate<today.date?'Em atraso desde ':'Vence em ')+date(s.dueDate);
  if(k==='food')return today.meals+' registros · '+Math.round(today.calories||0)+' kcal';
  return s.streak+' dias seguidos'+(s.lastActive?' · Último registro '+date(s.lastActive):'');
 }
@@ -84,11 +86,11 @@ export function Breakdown({kind,active,go,load}){
  return <section className="pd-summary">
  <h2>{labels[kind][0]}</h2>
  {kind==='payments'&&<p>Controle manual do mês atual. Marcar um pagamento não envia cobranças.</p>}
- {kind==='training'&&<p>Cada dia com treino conta uma vez. Defina a meta individual para incluir o aluno no percentual.</p>}
+ {kind==='training'&&<p>Sem metas, o painel mostra quem registrou treino em 7 dias. Com metas, mostra quem cumpriu a meta individual.</p>}
  {['remaining','unknown','done'].map(key=>!!group[key].length&&<section key={key}>
  <h3>{labels[kind][['done','remaining','unknown'].indexOf(key)+1]} · {group[key].length}</h3>
  {group[key].map(s=><div className="pd-person" key={s.id}>
- <button onClick={()=>go('Alunos',s.id)}><span><strong>{title(s)}</strong><small>{detail(s,kind)}</small></span><FiChevronRight/></button>
+ <button onClick={()=>go('Alunos',s.id,kind==='food'?'Dieta':kind==='training'?'Planos':'Diário')}><span><strong>{title(s)}</strong><small>{detail(s,kind)}</small></span><FiChevronRight/></button>
  {['training','payments'].includes(kind)&&<details><summary>{kind==='payments'?'Editar pagamento':'Editar meta e aula'}</summary>
  <Setting s={s} kind={kind} load={load}/></details>}
  </div>)}</section>)}

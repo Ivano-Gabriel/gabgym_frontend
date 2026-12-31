@@ -1,3 +1,4 @@
+import {DietPanel,useCoachDiet} from '../components/CoachFood';
 import Mamaco from '../components/Mamaco';
 import {RecordIcon} from '../components/DayExtras';
 import {feedback} from '../components/feedback';
@@ -87,7 +88,9 @@ export default function NutritionTodayPage() {
       : quantityMode === 'servings' && isValidServingCount(servings) ? scaleFood(selectedFood, servings) : null
     : null;
   const profileEstimate=suggestDailyGoals(user);
-  const target=goalOrEstimate(dailyGoal,profileEstimate?.calories,1200,7000);
+  const [dietRefresh,bumpDiet]=useState(0);
+  const {diet,energy}=useCoachDiet(user?.id,dietRefresh);
+  const target=energy||goalOrEstimate(dailyGoal,profileEstimate?.calories,1200,7000);
 
   const displayProgress=target?calorieProgress(totals.calories,target):null;
   const hydrationTarget=goalOrEstimate(waterGoal,profileEstimate?.water,250,10000);
@@ -106,6 +109,21 @@ export default function NutritionTodayPage() {
     setServings('1');
     setGrams(String(parseReferenceGrams(food) || 100));
     setMessage('');
+  };
+  const pickFromPlan = f => {
+    const original=foods.find(row=>row.id===f.foodId&&f.foodId!=null&&row.name===f.name);
+    setCatalogOpen(true);
+    if(original&&isValidServingCount(f.servings)){
+      setShowCustom(false);
+      chooseFood(original);
+      setServings(String(f.servings));
+    }else{
+      setSelectedFood(null);
+      setShowCustom(true);
+      setCustom({name:f.name,grams:'',calories:f.calories??'',protein:'',carbs:'',fat:''});
+      requestAnimationFrame(()=>foodSectionRef.current?.querySelector('.gg-daily-manual input')?.focus());
+    }
+    setMessage('Confira a porção da ficha antes de registrar · '+f.portion);
   };
   const saveGoals = () => {
     if (!user) return;
@@ -213,7 +231,7 @@ export default function NutritionTodayPage() {
     <main className="gg-daily">
       <div className="gg-daily-wrap">
         {!loading&&user&&<Energy value={totals.calories} goal={target}>
-          <small>{todayLabel()} · {profileEstimate&&!dailyGoal?'Meta pelo perfil':dailyGoal?'Meta manual':'Sem meta'}</small>
+          <small>{todayLabel()} · {energy?'Ficha do personal':profileEstimate&&!dailyGoal?'Meta pelo perfil':dailyGoal?'Meta manual':'Sem meta'}</small>
           {profileEstimate&&<p>Repouso ≈ {profileEstimate.resting} · Manutenção ≈ {profileEstimate.maintenance} kcal. O cálculo já considera sua rotina de atividade.</p>}
         </Energy>}
         {loading && <div className="gg-daily-state" role="status">Carregando seu diário de hoje…</div>}
@@ -223,6 +241,7 @@ export default function NutritionTodayPage() {
         {!loading && user && (
           <>
             <Mamaco settings={settings} logs={logs} totals={totals} goal={target} page="food"/>
+            <DietPanel diet={diet} total={totals.calories} reload={()=>bumpDiet(v=>v+1)} pick={pickFromPlan}/>
             <QuickPlate key={user.id} userId={user.id} simple={simple} busy={busy} onSave={entry=>perform(()=>addDiaryLog(entry),"Prato registrado por porções.","food")} />
             {simple?<section className="gg-simple-module-summary" aria-label="Resumo do dia"><div><span>Calorias de hoje</span><strong>{totals.calories.toLocaleString('pt-BR')} kcal</strong></div><div><span>Água de hoje</span><strong>{totals.water.toLocaleString('pt-BR')} ml</strong></div><button type="button" disabled={busy} onClick={()=>addWater(250)}>+ 250 ML</button></section>:<>
             <section className="gg-consumption" aria-label="Resumo do dia">
@@ -234,7 +253,7 @@ export default function NutritionTodayPage() {
                 </button>
               </header>
               {!target&&<p className="gg-consumption-example">Configure seu perfil ou defina sua meta. Nada de 2.300 kcal iguais para todos.</p>}
-              {profileEstimate&&!dailyGoal&&<p className="gg-consumption-example">ESTIMATIVA PELO PERFIL · AJUSTÁVEL, NÃO É PRESCRIÇÃO NUTRICIONAL.</p>}
+              {!energy&&profileEstimate&&!dailyGoal&&<p className="gg-consumption-example">ESTIMATIVA PELO PERFIL · AJUSTÁVEL, NÃO É PRESCRIÇÃO NUTRICIONAL.</p>}
               {target && <p className={'gg-consumption-feedback ' + (displayProgress.stage === 'over' ? 'is-over' : '')} aria-live="polite">
                 {displayProgress.stage === 'over'
                   ? 'Acima da sua referência em ' + Math.abs(displayProgress.remaining).toLocaleString('pt-BR') + ' kcal. Continue registrando normalmente.'
@@ -410,6 +429,7 @@ export default function NutritionTodayPage() {
                 </button>
               </div>
               {editGoals && <div className="gg-daily-goal-editor" id="gg-daily-goal-editor">
+                {energy&&<p>A referência da ficha está ativa. A meta manual volta no modo livre.</p>}
                 <label>REFERÊNCIA ALIMENTAR (KCAL/DIA)
                   <input type="number" min="1200" max="7000" inputMode="numeric" value={dailyGoal} placeholder="Opcional"
                     onChange={event => setDailyGoal(event.target.value)} />
