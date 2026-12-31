@@ -42,6 +42,7 @@
 .gc-chat.gc-full .gc-history{height:auto;flex:1 0 145px}
 .gc-chat.gc-full form{flex:none}
 .gc-chat.gc-full form>img{max-height:110px}
-body:has(.gc-full) :is(.mm-float,.gg-header,.gg-daily-nav,.pc-shell>nav){display:none!important}
+body:has(.gc-full) :is(.mm-float,.gg-header,.gg-daily-navigation,.pc-shell>nav){display:none!important}
 .pc-shell .gc-chat>button.gc-reload{color:var(--lime)}
 .pc-shell .cp-plan button:not([class*=primary]):not([aria-pressed=true]){border-color:var(--border)}
+.gc-chat.gc-full *{box-sizing:border-box}

@@ -1,3 +1,4 @@
+import {createPortal} from 'react-dom';
 import React,{useState,useEffect,useRef,useCallback} from 'react';
 import {FiMaximize2,FiMinimize2,FiSend,FiCamera,FiLock,FiRefreshCw} from 'react-icons/fi';
 import {coach} from '../services/coachService';
@@ -91,7 +92,7 @@ export default function CoachChat({peer,studentId,user,studentMode=false,linkId,
  const visible=(data||[]).filter(r=>notes?r.kind==='NOTE':mode==='Fotos'?r.photo:mode==='Planos'?r.kind==='PLAN':r.kind!=='NOTE').filter(r=>!chat||r.content.toLowerCase().includes(filter.toLowerCase()));
  if(chat)visible.reverse();
  const pending=studentMode&&chat&&data?.find(row=>row.kind==='PLAN'&&row.status==='PENDING');
- return <section className={full?'gc-chat gc-full':'gc-chat'}>
+ const panel=<section className={full?'gc-chat gc-full':'gc-chat'}>
   {!embedded&&<div className="gc-modes">{['Conversa','Planos','Dieta','Fotos',...studentMode?[]:['Notas']].map(m=>
    <button key={m} aria-pressed={mode===m} onClick={()=>{setError('');change(m);}} disabled={busy}>{m==='Planos'?'Treino':m}</button>)}</div>}
   {mode==='Dieta'?<CoachFood {...{studentId,linkId,user,studentMode}} studentName={studentMode?user?.name:peer} onChat={discuss}/>:failed?<button role="alert" onClick={()=>refresh()}>Conversa indisponível. Tentar novamente</button>:!data?<p>Buscando mensagens…</p>:<>
@@ -137,4 +138,5 @@ export default function CoachChat({peer,studentId,user,studentMode=false,linkId,
   {!chat&&more&&<button onClick={()=>refresh(pages+1)}>Ver anteriores</button>}
   </>}
  </section>;
+ return full&&studentMode?createPortal(panel,document.body):panel;
 }
