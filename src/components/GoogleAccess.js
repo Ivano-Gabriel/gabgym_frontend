@@ -1,3 +1,4 @@
+import {professionalLanding} from '../services/businessRoute';
 import React,{useEffect,useState} from 'react';
 import {FcGoogle} from 'react-icons/fc';
 import {googleStatus,startGoogle,createGoogleProfile,logoutUser} from '../services/apiService';
@@ -40,7 +41,7 @@ export function GoogleSetup({role,setup}){
     wait(true);
     try{
       const actual=await createGoogleProfile(handle,kind,setup);
-      window.location.replace(actual==='PERSONAL'?'/painel-personal':'/');
+      window.location.replace(professionalLanding(actual));
     }catch(err){
       wait(false);
       warn(err.response?.status===409?'Esse usuário já existe. Escolha outro.':'Não foi possível salvar. Tente novamente.');
@@ -56,7 +57,7 @@ export function GoogleSetup({role,setup}){
       <label>Nome de usuário<input autoComplete="username" name="handle" required minLength={3} maxLength={40} placeholder="Seu nome no GabGym"/></label>
       {error&&<p role="alert">{error}</p>}
       <button disabled={busy}>Criar perfil de {kind==='PERSONAL'?'personal':'aluno'}</button>
-      <button type="button" disabled={busy} onClick={async()=>{try{await logoutUser();}finally{window.location.replace(kind==='PERSONAL'?'/login-personal':'/login');}}}>Cancelar e voltar ao login</button>
+      <button type="button" disabled={busy} onClick={async()=>{sessionStorage.removeItem('gg:open-business');try{await logoutUser();}finally{window.location.replace(kind==='PERSONAL'?'/login-personal':'/login');}}}>Cancelar e voltar ao login</button>
     </form>
   </main>;
 }

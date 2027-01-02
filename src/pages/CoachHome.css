@@ -115,3 +115,12 @@
 }
 @media(hover:hover){.ch-home button:hover{border-color:var(--accent)}}
 .ch-home .ch-card.ch-students .ch-title{font:850 clamp(27px,7.3vw,38px)/1.05 Manrope,Arial,sans-serif;letter-spacing:-.045em;margin:9px 0 5px}
+.ch-home .ch-rhythm h2{margin:16px 0 2px}
+.ch-bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding-block:14px}
+.ch-home .ch-bars button{display:grid;justify-items:center;padding:8px 1px;color:var(--quiet);font-size:12px;text-transform:capitalize;border-radius:11px;border:1px solid transparent}
+.ch-bars button[aria-pressed=true]{background:rgba(var(--rgb),.1);border-color:rgba(var(--rgb),.35);color:var(--accent)}
+.ch-bars button strong{font-size:14px}
+.ch-bars span{display:flex;align-items:flex-end;height:55px;width:60%;max-width:26px;border-radius:5px;background:#ffffff14}
+.ch-bars i{border-radius:inherit;width:100%;background:linear-gradient(0deg,rgba(var(--rgb),.35),var(--accent))}
+.ch-rhythm summary{padding:14px 0;border-top:1px solid var(--line);cursor:pointer;font-size:13px}
+.ch-home .ch-list-title{font-size:12px}

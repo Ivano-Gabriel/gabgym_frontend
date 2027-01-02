@@ -5,7 +5,7 @@ import MemberMenu from './components/MemberMenu';
 import SleepPage from './pages/SleepPage';
 import {playCue} from './components/Sound';
 import NetworkStatus from './components/NetworkStatus';
-import BusinessPage from './pages/BusinessPage';
+
 import './styles/mobileGym.css';
 import React, { useRef, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
@@ -67,6 +67,11 @@ import './styles/premiumModules.css';
 import './styles/premiumRefinements.css';
 import './styles/adaptivePolish.css';
 
+
+function OpenBusiness(){
+  React.useEffect(()=>{window.location.reload();},[]);
+  return <p role="status">Abrindo o GabGym Business…</p>;
+}
 
 function RequireAuth({ children, admin = false, professional = false }) {
   if (!isLoggedIn()) return <Navigate to={professional ? "/login-personal" : "/login"} replace />;
@@ -223,7 +228,7 @@ function AppContent() {
           <Route path="/me-ajude" element={<MeAjudePage />} />
           <Route path="/plano-de-treino/:days" element={<TrainingPlanPage />} />
           <Route path="/exercicios/:group" element={<MuscleGroupPage />} />
-          <Route path="/business" element={<BusinessPage />} />
+          <Route path="/business" element={<OpenBusiness />} />
           <Route path="/portfolio" element={<PortfolioPage />} />
           <Route path="/about-me" element={<AboutMePage />} />
           <Route path="/routine-generator" element={<RoutineGeneratorPage />} />

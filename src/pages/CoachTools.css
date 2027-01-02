@@ -47,3 +47,16 @@ html:has(.pc-shell)::-webkit-scrollbar,.pc-shell ::-webkit-scrollbar,body:has(.p
 @keyframes pt-open{from{transform:translateY(105%)}to{transform:translateY(0)}}
 @keyframes pt-close{to{transform:translateY(105%)}}
 @media(prefers-reduced-motion:reduce){.pc-shell dialog.pt-sheet{animation:none!important}}
+
+.pt-sheet .pt-business{grid-column:1/-1;display:flex;gap:14px;align-items:center;text-decoration:none;padding:13px 16px;border:1px solid var(--border);border-radius:16px;background:linear-gradient(100deg,rgba(var(--pc-rgb),.14),#0c1219bd),var(--gg-unit-photo) center 55%/cover;color:white;font-weight:800}
+.pt-business small{display:block;font-weight:500;color:#d8e6ef;margin-top:3px}
+.pt-business svg:last-child{margin-left:auto}
+
+.pt-week{margin:14px 0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(3px,1vw,9px)}
+.pt-week button{display:grid;justify-items:center;gap:5px;border:1px solid var(--border);background:var(--surface);color:var(--soft);font:600 11px Manrope,sans-serif;border-radius:13px;padding:11px 0;text-transform:capitalize}
+.pt-week b{color:white;font-size:17px}
+.pt-week span{color:var(--lime);font-weight:800}
+.pt-week button[aria-pressed=true],.pt-week button[aria-pressed=true] *{background:var(--lime);color:var(--pc-ink)}
+.pt-actions{display:flex;gap:18px}
+.pt-actions button{font-weight:700;font-size:14px}
+.pt-agenda p[role=status]{border-radius:14px;background:var(--surface);border:1px solid var(--border);padding:14px;font-size:14px;color:var(--lime)}

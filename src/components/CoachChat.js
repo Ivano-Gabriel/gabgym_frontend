@@ -35,7 +35,8 @@ export default function CoachChat({peer,studentId,user,studentMode=false,linkId,
  const [data,setData]=useState(null),[msg,setMsg]=useState(''),[note,setNote]=useState('');
  const [exercise,setExercise]=useState(''),[photo,setPhoto]=useState(null);
  const [busy,setBusy]=useState(false),[error,setError]=useState(''),[failed,setFailed]=useState(false);
- const [pages,setPages]=useState(1),[more,setMore]=useState(false);
+ const [more,setMore]=useState(false);
+ const pages=useRef(1),previous=useRef(null),loading=useRef(false);
  const version=useRef(0),box=useRef(null),history=useRef(null),stick=useRef(true);
  const [full,expand]=useState(false);
  useEffect(()=>{
@@ -59,24 +60,38 @@ export default function CoachChat({peer,studentId,user,studentMode=false,linkId,
    change('Conversa');
    setTimeout(()=>box.current?.focus(),0);
  };
- const refresh=useCallback(async(count=pages)=>{
+ const refresh=useCallback(async(count=pages.current,check=false)=>{
+   if(check&&loading.current)return;
+   loading.current=true;
    const current=++version.current;
    try{
+     if(check&&previous.current&&count<=10){
+       const state=await api('thread.state',{student:studentId,linkId,take:count*100});
+       if(current!==version.current||JSON.stringify(state)===previous.current)return;
+     }
      let rows=[],page;
      for(let n=0;n<count;n++){
        page=await api('thread',{student:studentId,linkId,...(rows.length?{before:rows[0].id}:{})});
+       if(current!==version.current)return;
        rows=[...page,...rows];
        if(page.length<100)break;
      }
      if(current===version.current){
-       setFailed(false);setData(rows.reverse());setMore(page.length===100);setPages(count);
+       rows.reverse();
+       previous.current=JSON.stringify(rows.map(r=>[r.id,r.status,Boolean(r.photo)]));
+       setFailed(false);setData(rows);setMore(page.length===100);pages.current=count;
      }
-   }catch(e){if(current===version.current){setFailed(true);setData(null);}}
- },[api,studentId,linkId,pages]);
+   }catch(e){
+     if(current===version.current){previous.current=null;setFailed(true);setData(null);}
+   }finally{if(current===version.current)loading.current=false;}
+ },[api,studentId,linkId]);
  useEffect(()=>{
-   refresh();
-   const id=setInterval(()=>{if(!document.hidden)refresh();},mode==='Conversa'?12000:45000);
-   return ()=>clearInterval(id);
+   if(mode==='Dieta')return;
+   const check=()=>{if(!document.hidden)refresh(pages.current,true);};
+   check();
+   const id=setInterval(check,mode==='Conversa'?12000:45000);
+   document.addEventListener('visibilitychange',check);
+   return ()=>{clearInterval(id);document.removeEventListener('visibilitychange',check);};
  },[refresh,mode]);
  const action=async(fn,done)=>{
    if(busy)return false;
@@ -105,7 +120,7 @@ export default function CoachChat({peer,studentId,user,studentMode=false,linkId,
   <input type="search" aria-label="Buscar na conversa" placeholder="Buscar nas mensagens carregadas" value={filter} onChange={e=>find(e.target.value)}/></div>}
   {!chat&&<button className="gc-reload"  disabled={busy} onClick={()=>refresh()}><FiRefreshCw/> Atualizar</button>}
   <div role={chat?'log':undefined} className={chat?'gc-history':'gc-stream'} ref={history} onScroll={e=>{const el=e.currentTarget;stick.current=el.scrollHeight-el.scrollTop-el.clientHeight<60;}}>
-  {chat&&more&&<button onClick={()=>refresh(pages+1)}>Ver anteriores</button>}
+  {chat&&more&&<button onClick={()=>refresh(pages.current+1)}>Ver anteriores</button>}
   {!visible.length&&<p>{more?'Nada nesta página.':filter?'Nenhuma mensagem encontrada.':chat?'Comece a conversa por aqui.':'Nenhum registro aqui ainda.'}</p>}
   {visible.map(r=><article key={r.id} className={(r.mine?'gc-mine ':'')+(r.kind==='PLAN'||r.photo||r.exerciseId?'gc-wide':'')}>
     <small>{r.mine?'Você':peer||(studentMode?'Personal':'Aluno')} · {new Date(r.createdAt).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}</small>
@@ -135,7 +150,7 @@ export default function CoachChat({peer,studentId,user,studentMode=false,linkId,
     }}/></label>}
     <button disabled={busy||(!text.trim()&&(notes||!photo))} type="submit"><FiSend/>{busy?'Salvando…':notes?'Salvar nota':'Enviar'}</button></div>
   </form>}
-  {!chat&&more&&<button onClick={()=>refresh(pages+1)}>Ver anteriores</button>}
+  {!chat&&more&&<button onClick={()=>refresh(pages.current+1)}>Ver anteriores</button>}
   </>}
  </section>;
  return full&&studentMode?createPortal(panel,document.body):panel;

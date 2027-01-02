@@ -38,3 +38,9 @@
 .pc-shell>nav button:nth-child(3) svg{background:var(--lime);color:#082314;border-radius:13px;width:44px;height:40px;padding:8px;margin-top:-19px;box-shadow:0 0 14px #4cf98835}
 .pc-shell .pc-switch{gap:2px;margin-bottom:14px;flex-wrap:wrap}
 .pc-shell .pc-switch button{font-weight:bold;font-size:13px;flex:1;padding:4px}
+
+@media(prefers-reduced-motion:no-preference){
+ .pc-shell>header button[aria-busy=true] svg{animation:pc-spin .85s linear infinite}
+ @keyframes pc-spin{to{transform:rotate(360deg)}}
+}
+.pc-shell :is(button,a,input,select,textarea,summary):focus-visible{outline:2px solid var(--lime);outline-offset:3px}

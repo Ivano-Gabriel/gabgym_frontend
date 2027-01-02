@@ -1,3 +1,4 @@
+import {professionalLanding,managementPath} from '../services/businessRoute';
 import GoogleAccess from '../components/GoogleAccess';
 import React,{useEffect,useState} from 'react';
 import {Link,useNavigate} from 'react-router-dom';
@@ -34,7 +35,9 @@ export default function ProfessionalAuthPage({mode='login'}) {
           setError('Esta conta pertence à área de aluno ou administrativa. Use o acesso correspondente.');
           return;
         }
-        navigate('/painel-personal',{replace:true});
+        const next=professionalLanding(response.data.role);
+        if(next===managementPath)window.location.replace(next);
+        else navigate(next,{replace:true});
       }
     }catch(err){
       if(err.response?.status===404)setError('O acesso profissional ainda não está disponível neste servidor.');

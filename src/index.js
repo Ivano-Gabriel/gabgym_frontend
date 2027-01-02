@@ -1,3 +1,4 @@
+import {businessRoute,professionalLanding} from './services/businessRoute';
 import {enableFeedback} from './components/Sound';
 import {GoogleSetup} from './components/GoogleAccess';
 import {restoreSession,logoutUser,finishGoogle} from './services/apiService';
@@ -25,19 +26,24 @@ const start=()=>root.render(
 enableFeedback();
 reportWebVitals();
 async function boot(){
-  if(/^\/(academia|business)\/?$/i.test(window.location.pathname)){
-    const {default:Business}=await import("./business/Business");
-    document.title="GabGym Business · Academia";
-    root.render(<Business/>);
-    return;
-  }
+  const business=businessRoute(window.location.pathname,window.location.search);
+  const callback=window.location.pathname==='/auth/google';
   try{
-    const callback=window.location.pathname==='/auth/google';
     const query=new URLSearchParams(window.location.search);
     if(callback)window.history.replaceState(null,'','/login');
-    const result=callback?await finishGoogle(query.has('error')?null:query.get('code')):await restoreSession();
+    const result=business==='demo'?null:callback?await finishGoogle(query.has('error')?null:query.get('code')):await restoreSession();
     if(result?.setup)return root.render(<GoogleSetup {...result}/>);
-    if(callback)return window.location.replace(result.role==='PERSONAL'?'/painel-personal':'/');
+    if(callback)return window.location.replace(professionalLanding(result.role));
+    if(business){
+      if(business==='live'&&result?.role!=='PERSONAL'){
+        if(!result)sessionStorage.setItem('gg:open-business',String(Date.now()));
+        return window.location.replace(result?'/':'/login-personal');
+      }
+      const {default:Business}=await import('./business/Business');
+      document.title='GabGym Business · Academia';
+      root.render(<Business live={business==='live'}/>);
+      return;
+    }
     start();
   }catch{
     root.render(<main className="gg-experience-wait">

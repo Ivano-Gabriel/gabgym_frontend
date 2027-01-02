@@ -1,5 +1,5 @@
 import React,{useState} from 'react';
-import {FiChevronRight,FiCopy,FiArrowLeft} from 'react-icons/fi';
+import {FiChevronRight,FiCopy,FiArrowLeft,FiEye,FiEyeOff} from 'react-icons/fi';
 import {pupilAccess} from '../services/apiService';
 import {coach} from '../services/coachService';
 import {metrics} from './CoachHome';
@@ -10,7 +10,7 @@ const date=d=>d.slice(5).split('-').reverse().join('/');
 export function AccessForm({student,onClose,load}){
  const [name,setName]=useState(student?.name||''),[handle,setHandle]=useState(student?.username||'');
  const [busy,setBusy]=useState(false),[error,fail]=useState(''),[ticket,setTicket]=useState('');
- const [copied,copy]=useState('');
+ const [copied,copy]=useState(''),[visible,reveal]=useState(false);
  const username=handle.trim().toLowerCase();
  const message='Seu acesso ao GabGym\n'+window.location.origin+'/login\nUsuário: '+username+'\nSenha temporária: '+ticket+'\nEntre em até 72 horas e defina sua senha pessoal.';
  async function submit(e){
@@ -26,16 +26,25 @@ export function AccessForm({student,onClose,load}){
  return <section className="pd-panel">
  <button className="pc-back" disabled={busy} onClick={onClose}><FiArrowLeft/> Alunos</button>
  {ticket?<><h2>Acesso de {name}</h2>
- <p>Envie em particular. A senha aparece só agora e funciona uma vez.</p>
- <textarea aria-label="Acesso do aluno" readOnly rows={7} value={message} onFocus={e=>e.target.select()}/>
- <button className="pc-primary" onClick={async()=>{try{await navigator.clipboard.writeText(message);copy('Dados copiados');}catch{copy('Selecione o texto para copiar.');}}}><FiCopy/> Copiar acesso</button>
+ <p>Login <strong>@{username}</strong> · Senha de uso único, válida por 72 horas. Envie em particular antes de sair desta tela.</p>
+ <button type="button" className="pc-back" aria-expanded={visible} onClick={()=>reveal(!visible)}>
+   {visible?<><FiEyeOff/>Ocultar acesso</>:<><FiEye/>Mostrar acesso</>}
+ </button>
+ {visible&&
+ <textarea aria-label="Acesso do aluno" readOnly rows={7} value={message} spellCheck={false} autoComplete="off" onFocus={e=>e.target.select()}/>}
+ <button className="pc-primary" onClick={async()=>{try{await navigator.clipboard.writeText(message);copy('Dados copiados');}catch{reveal(true);copy('Selecione o texto para copiar.');}}}><FiCopy/> Copiar acesso</button>
  <p role="status">{copied}</p><button className="pc-back" onClick={onClose}>Concluir</button></>:
  <form onSubmit={submit}>
  <h2>{student?'Renovar acesso de '+title(student):'Criar conta de aluno'}</h2>
  {student?<p>A senha anterior de @{username} deixará de funcionar. Só é possível renovar antes do primeiro acesso.</p>:<>
  <p>A conta já nasce vinculada à sua turma. O aluno só precisa entrar pelo navegador, confirmar o vínculo e definir uma senha.</p>
- <label>Nome do aluno<input required value={name} maxLength={80} autoComplete="off" onChange={e=>setName(e.target.value)}/></label>
- <label>Login do aluno<input required value={handle} pattern="[a-zA-Z0-9_.\-]{3,40}" maxLength={40} autoCapitalize="none" autoComplete="off" spellCheck="false" onChange={e=>setHandle(e.target.value)}/></label>
+ <label>Nome do aluno<input required disabled={busy} value={name} maxLength={80} autoComplete="off" onChange={e=>setName(e.target.value)}/></label>
+ <label>Login do aluno<input required disabled={busy} value={handle} pattern="[a-zA-Z0-9_.\-]{3,40}" maxLength={40} autoCapitalize="none" autoComplete="off" spellCheck="false" onChange={e=>setHandle(e.target.value)}/></label>
+ {name.trim().length>=3&&<button className="pc-back" disabled={busy} type="button" onClick={()=>{
+    const suggestion=name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'.').slice(0,40).replace(/^\.|\.$/g,'');
+    if(suggestion.length>=3){setHandle(suggestion);fail('');}
+    else fail('Escolha um login com ao menos 3 letras ou números.');
+ }}>Sugerir login pelo nome</button>}
  <p>De 3 a 40 caracteres. Use letras sem acento, números, ponto, traço ou sublinhado.</p></>}
  {error&&<p role="alert">{error}</p>}
  <button className="pc-primary" disabled={busy||!name.trim()}>{busy?'Gerando…':student?'Gerar nova senha':'Criar e gerar senha'}</button></form>}
@@ -75,20 +84,23 @@ const labels={
  streak:['Halter da turma','Em sequência','Sem sequência','Sem dados']
 };
 function detail(s,k){
- const today=s.days.at(-1);
- if(k==='training')return s.workoutDays+(s.target?' de '+s.target:'')+' dias com treino'+(s.nextDate?' · Aula '+date(s.nextDate):'');
- if(k==='payments')return !s.payment?'Configurar':s.payment==='PAID'?'Recebido'+(s.amount!=null?' · '+Number(s.amount).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):''):!s.dueDate?'Em aberto':(s.dueDate<today.date?'Em atraso desde ':'Vence em ')+date(s.dueDate);
- if(k==='food')return today.meals+' registros · '+Math.round(today.calories||0)+' kcal';
+ const today=s.days?.at(-1);
+ if(k==='training')return s.workoutDays==null?'Sem dados':s.workoutDays+(s.target?' de '+s.target:'')+((s.target||s.workoutDays)===1?' dia com treino':' dias com treino')+(s.nextDate?' · Aula '+date(s.nextDate):'');
+ if(k==='payments')return !s.payment?'Configurar':s.payment==='PAID'?'Recebido'+(s.amount!=null?' · '+Number(s.amount).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):''):!s.dueDate?'Em aberto':(s.dueDate<today?.date?'Em atraso desde ':'Vence em ')+date(s.dueDate);
+ if(k==='food')return !today?'Sem dados':today.meals+' registros · '+Math.round(today.calories||0)+' kcal';
  return s.streak+' dias seguidos'+(s.lastActive?' · Último registro '+date(s.lastActive):'');
 }
 export function Breakdown({kind,active,go,load}){
- const group=metrics(active)[kind];
+ const totals=metrics(active);
+ const recorded=kind==='training'&&!totals.training.done.length&&!totals.training.remaining.length;
+ const group=recorded?totals.recorded:totals[kind];
+ const headings=recorded?['Treinos em 7 dias','Com treino','Sem treino registrado','Sem dados']:labels[kind];
  return <section className="pd-summary">
- <h2>{labels[kind][0]}</h2>
+ <h2>{headings[0]}</h2>
  {kind==='payments'&&<p>Controle manual do mês atual. Marcar um pagamento não envia cobranças.</p>}
- {kind==='training'&&<p>Sem metas, o painel mostra quem registrou treino em 7 dias. Com metas, mostra quem cumpriu a meta individual.</p>}
+ {kind==='training'&&<p>{recorded?'Dias com treino registrado. Defina uma meta individual em “Editar meta e aula”.':'Percentual calculado apenas entre alunos com meta semanal definida.'}</p>}
  {['remaining','unknown','done'].map(key=>!!group[key].length&&<section key={key}>
- <h3>{labels[kind][['done','remaining','unknown'].indexOf(key)+1]} · {group[key].length}</h3>
+ <h3>{headings[['done','remaining','unknown'].indexOf(key)+1]} · {group[key].length}</h3>
  {group[key].map(s=><div className="pd-person" key={s.id}>
  <button onClick={()=>go('Alunos',s.id,kind==='food'?'Dieta':kind==='training'?'Planos':'Diário')}><span><strong>{title(s)}</strong><small>{detail(s,kind)}</small></span><FiChevronRight/></button>
  {['training','payments'].includes(kind)&&<details><summary>{kind==='payments'?'Editar pagamento':'Editar meta e aula'}</summary>

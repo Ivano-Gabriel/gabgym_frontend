@@ -28,7 +28,15 @@
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
+    <div id="root">
+      <style>
+        .gg-start{display:grid;place-content:center;justify-items:center;gap:18px;height:100dvh;background:#080e11;color:#ebf3f6;font:600 15px system-ui}
+        .gg-start img{object-fit:contain;animation:lift-start 1.3s ease-in-out infinite alternate}
+        @keyframes lift-start{to{transform:translateY(-7px) rotate(5deg)}}
+        @media(prefers-reduced-motion:reduce){.gg-start img{animation:none}}
+      </style>
+      <div class="gg-start" role="status"><img src="/halter.webp" width="92" height="80" alt="">Abrindo o GabGym…</div>
+    </div>
     <!--
       This HTML file is a template.
       If you open it directly in the browser, you will see an empty page.

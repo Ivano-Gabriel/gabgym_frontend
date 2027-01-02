@@ -1,4 +1,5 @@
-import React from 'react';
+import React,{useState} from 'react';
+import {quiet} from './CoachRoster';
 import {
   FiArrowRight,FiArrowUpRight,FiCalendar,FiChevronRight,FiCreditCard,
   FiMessageCircle,FiUserCheck,FiUserPlus,FiUsers
@@ -22,7 +23,7 @@ export function metrics(active){
     return result;
   }
   return {
-    engagement:group(s=>currentDay(s)?.workouts>0||currentDay(s)?.meals>0),
+    engagement:group(s=>currentDay(s)?currentDay(s).workouts>0||currentDay(s).meals>0:null),
     recorded:group(s=>s.workoutDays!=null?s.workoutDays>0:null),
     training:group(s=>s.target>0&&s.workoutDays!=null?s.workoutDays>=Number(s.target):null),
     food:group(s=>currentDay(s)?.meals!=null?currentDay(s).meals>0:null),
@@ -78,7 +79,41 @@ function Alert({Icon,title,rows,onClick}){
   </button>;
 }
 
-export default function CoachHome({active,pending,waiting,user,go,openMetric,onCreate}){
+function Rhythm({active,go}){
+  const [selected,set]=useState('');
+  const dates=active.find(s=>s.days?.length)?.days.map(d=>d.date)||[];
+  if(dates.length!==7)return null;
+  const breakdown=dates.map(date=>{
+    const tracked=active.filter(s=>s.days?.some(d=>d.date===date&&(d.workouts>0||d.meals>0)));
+    return {date,tracked};
+  });
+  const current=breakdown.find(day=>day.date===selected)||breakdown.at(-1);
+  return <section className="ch-list ch-rhythm">
+    <h2>Ritmo da turma</h2>
+    <small>Alunos com treino ou alimentação por dia</small>
+    <div className="ch-bars">
+      {breakdown.map(({date,tracked})=>{
+        const label=new Date(date+'T12:00:00-03:00').toLocaleDateString('pt-BR',{weekday:'short',timeZone:'America/Maceio'}).replace('.','');
+        return <button key={date} aria-pressed={date===current.date} onClick={()=>set(date)}
+            aria-label={label+', '+date.slice(5).split('-').reverse().join('/')+', '+tracked.length+' de '+active.length+' alunos'}>
+          <strong>{tracked.length}</strong>
+          <span><i style={{height:(100*tracked.length/active.length)+'%'}}/></span>
+          {label}
+        </button>;
+      })}
+    </div>
+    <details key={current.date}>
+      <summary>{current.date===dates.at(-1)?'Hoje':current.date.slice(5).split('-').reverse().join('/')} · {current.tracked.length} de {active.length} com registro</summary>
+      {active.map(s=><button type="button" key={s.linkId} className="ch-row" onClick={()=>go('Alunos',s.id)}>
+        <strong>{studentName(s)}</strong><span>{current.tracked.includes(s)?'Com registro':'Sem registro'}</span><FiChevronRight/>
+      </button>)}
+    </details>
+  </section>;
+}
+
+export default function CoachHome({active,pending,waiting,user,go,openMetric,onCreate,setFilters}){
+  const filtered=(filter)=>{go('Alunos');setFilters({filter});};
+  const quietStudents=active.filter(quiet);
   const totals=metrics(active);
   const hasGoals=totals.training.done.length+totals.training.remaining.length>0;
   const firstAccess=active.filter(s=>s.firstAccess);
@@ -97,7 +132,7 @@ export default function CoachHome({active,pending,waiting,user,go,openMetric,onC
     </button>}</div>
     <Alert Icon={FiUserCheck} title="Pedidos de vínculo" rows={pending} onClick={()=>openMetric('pending')}/>
     <Alert Icon={FiMessageCircle} title="Aguardando resposta" rows={waiting} onClick={()=>openMetric('chat')}/>
-    <Alert Icon={FiUsers} title="Aguardando primeiro acesso" rows={firstAccess} onClick={()=>go('Alunos')}/>
+
     {!active.length?<div className="ch-start">
       <img alt="" className="ch-bg" src="/coach/1.webp"/>
       <small>@{user.username}</small>
@@ -112,8 +147,10 @@ export default function CoachHome({active,pending,waiting,user,go,openMetric,onC
           group={hasGoals?totals.training:totals.recorded} goal={hasGoals} onClick={()=>openMetric('training')}/>
         <Card kind="food" title="Alimentação" period="Hoje" Icon={FaUtensils} image="12" group={totals.food} onClick={()=>openMetric('food')}/>
       </div>
+      <Alert Icon={FiMessageCircle} title="Sem registro há 3+ dias" rows={quietStudents} onClick={()=>filtered('quiet')}/>
+      <Alert Icon={FiUsers} title="Aguardando primeiro acesso" rows={firstAccess} onClick={()=>filtered('access')}/>
       {upcoming.length>0&&<section className="ch-list">
-        <h2>Próximas aulas</h2>
+        <button type="button" className="ch-list-title" onClick={()=>go('Agenda')}><span><strong>Próximas aulas</strong></span>Ver agenda <FiArrowUpRight/></button>
         {upcoming.slice(0,3).map(s=><button key={s.id} className="ch-row" type="button" onClick={()=>go('Alunos',s.id)}>
           <FiCalendar/><strong>{studentName(s)}</strong>
           <span>{s.nextDate===today?'Hoje':s.nextDate.slice(5).split('-').reverse().join('/')}</span><FiChevronRight/>
@@ -134,6 +171,7 @@ export default function CoachHome({active,pending,waiting,user,go,openMetric,onC
         </button>)}
         {byStreak.length>5&&<button type="button" className="ch-all" onClick={()=>openMetric('streak')}>Ver todos os alunos <FiArrowRight/></button>}
       </section>
+      <Rhythm active={active} go={go}/>
       <Payments group={totals.payments} today={today} month={formatted({month:'long'})} onClick={()=>openMetric('payments')}/>
     </>}
   </section>;
