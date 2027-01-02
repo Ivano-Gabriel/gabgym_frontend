@@ -5,7 +5,7 @@ import {url,publishableKey} from './project';
 
 const storageKey='gabgym-auth-v2';
 const client=createClient(url,publishableKey,{auth:{
-  storageKey,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false
+  storageKey,flowType:"pkce",persistSession:true,autoRefreshToken:true,detectSessionInUrl:false
 }});
 function failure(status){
   return Object.assign(new Error('Falha na operação do GabGym'),{response:{status}});
@@ -30,13 +30,62 @@ function remember(session,profile){
   localStorage.setItem('userId',String(profile.id));
   localStorage.setItem('username',profile.username);
 }
+const googleKey='gg:google';
+const hasGoogle=user=>user?.identities?.some(i=>i.provider==='google');
+let settings;
+export async function googleStatus(link){
+  if(typeof fetch!=='function')return null;
+  settings??=fetch(url+'/auth/v1/settings',{headers:{apikey:publishableKey}})
+    .then(r=>r.ok?r.json():null).catch(()=>null);
+  if(!(await settings)?.external?.google){settings=null;return null;}
+  return link&&hasGoogle((await client.auth.getSession()).data.session?.user)?'linked':'ready';
+}
+export async function startGoogle(role,link){
+  const uid=link?sessionStorage.getItem('authToken'):null;
+  if(link&&(!uid||(await client.auth.getUser()).data.user?.id!==uid))throw failure(401);
+  const options={redirectTo:window.location.origin+'/auth/google',skipBrowserRedirect:true,queryParams:{prompt:'select_account'}};
+  const {data,error}=await client.auth[link?'linkIdentity':'signInWithOAuth']({provider:'google',options});
+  if(error||!data?.url)throw failure(503);
+  sessionStorage.setItem(googleKey,JSON.stringify({role,uid,time:Date.now(),flowId:data.flowId}));
+  window.location.assign(data.url);
+}
+export async function finishGoogle(code){
+  const flow=JSON.parse(sessionStorage.getItem(googleKey)||'null');
+  sessionStorage.removeItem(googleKey);
+  if(!code||!flow||Date.now()-flow.time>900000)throw failure(401);
+  const {data,error}=await client.auth.exchangeCodeForSession(code,flow.flowId?{flowId:flow.flowId}:undefined);
+  if(error||!data?.session)throw failure(401);
+  const {user}=data.session;
+  if(!hasGoogle(user)||(flow.uid&&user.id!==flow.uid)){
+    await logoutUser();
+    throw failure(401);
+  }
+  sessionStorage.setItem(googleKey,JSON.stringify({role:flow.role,setup:user.id}));
+  return restoreSession();
+}
+export async function createGoogleProfile(handle,kind,uid){
+  const {data:{session}}=await client.auth.getSession();
+  if(!uid||session?.user.id!==uid)throw failure(401);
+  const {data}=await rpc('gym_google',{handle,kind});
+  remember(session,data);
+  sessionStorage.removeItem(googleKey);
+  return data.role;
+}
 export async function restoreSession(){
   sessionStorage.removeItem('authToken');
   sessionStorage.removeItem('role');
   const {data:{session}}=await client.auth.getSession();
   if(!session){clearAuthSession();return;}
-  const {data}=await act('profile');
+  const {data}=hasGoogle(session.user)
+    ?await rpc('gym_google',{handle:null,kind:null}):await act('profile');
+  if(!data){
+    clearAuthSession();
+    const pending=JSON.parse(sessionStorage.getItem(googleKey)||'null');
+    return {setup:session.user.id,role:pending?.setup===session.user.id?pending.role:'ALUNO'};
+  }
+  sessionStorage.removeItem(googleKey);
   remember(session,data);
+  return {role:data.role};
 }
 window.addEventListener('storage',event=>{
   if(event.key!==storageKey)return;

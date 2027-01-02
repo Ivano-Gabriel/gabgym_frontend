@@ -1,3 +1,4 @@
+import GoogleAccess from '../components/GoogleAccess';
 import React, { useEffect, useState } from 'react';
 import {useTranslation} from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
@@ -103,6 +104,8 @@ export default function LoginPage() {
         <span aria-hidden="true">→</span>
       </button>
     </form>
+    {!mfaRequired&&<GoogleAccess/>}
+
     <p className="mm-reset">Usava a versão antiga? <Link to="/signup">Crie uma nova conta</Link>.</p>
   </AuthShell>;
 }

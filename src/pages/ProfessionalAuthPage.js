@@ -1,3 +1,4 @@
+import GoogleAccess from '../components/GoogleAccess';
 import React,{useEffect,useState} from 'react';
 import {Link,useNavigate} from 'react-router-dom';
 import {registerProfessional,loginUser,warmUpApi,logoutUser} from '../services/apiService';
@@ -80,6 +81,8 @@ export default function ProfessionalAuthPage({mode='login'}) {
         Cadastro autodeclarado, sem verificação de credenciais.
       </p>}
     </form>
+    <GoogleAccess role="PERSONAL"/>
+
     <footer>{signup?'Já tem acesso?':'Primeiro acesso?'} <Link to={signup?'/login-personal':'/cadastro-personal'}>{signup?'Entrar':'Criar conta profissional'}</Link></footer>
   </section></div>;
 }

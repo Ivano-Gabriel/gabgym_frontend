@@ -25,8 +25,8 @@ Deno.serve(async req=>{
      if(!auth?.startsWith('Bearer '))return reply(401);
      const identity=await call('/auth/v1/user',{},auth,'GET');
      if(!identity.ok)return reply(401);
-     const {id,app_metadata}=await identity.json();
-     if(!id||app_metadata?.gym_role!=='PERSONAL')return reply(403);
+     const {id}=await identity.json();
+     if(!id)return reply(403);
      const profile=await call('/rest/v1/rpc/gym_action',{op:'profile',p:{}},auth);
      if(!profile.ok||(await profile.json()).role!=='PERSONAL')return reply(403);
      if(!await limit('trainer:'+id))return reply(429);

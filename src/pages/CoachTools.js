@@ -1,3 +1,4 @@
+import GoogleAccess from '../components/GoogleAccess';
 import React,{useEffect,useRef,useState} from 'react';
 import {FiHome,FiUsers,FiCalendar,FiBookOpen,FiMessageCircle,FiX,FiArrowRight,FiLogOut,FiUser,FiSliders,FiCreditCard,FiActivity,FiCoffee,FiCheck} from 'react-icons/fi';
 import {updateUser} from '../services/apiService';
@@ -45,6 +46,8 @@ export function Account({tab,user,theme,choose,load,go}){
    try{await updateUser(user.id,{name:name.trim()});await load();set('Perfil atualizado.');}catch{set('Não foi possível salvar o perfil.');}
  }}><label>Nome profissional<input required value={name} maxLength={80} onChange={e=>setName(e.target.value)}/></label>
  <button disabled={!name.trim()||status==='Salvando…'} className="pc-primary">Salvar perfil</button> <small role="status">{status}</small></form>
+    <GoogleAccess link role="PERSONAL"/>
+
  <button onClick={()=>go('Preferências')}><FiSliders/> Preferências <FiArrowRight/></button></>}
  </div>;
 }

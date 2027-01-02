@@ -1,3 +1,4 @@
+import GoogleAccess from '../components/GoogleAccess';
 import React, { useState } from 'react';
 import {useTranslation} from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
@@ -66,5 +67,7 @@ export default function SignupPage() {
         <span aria-hidden="true">→</span>
       </button>
     </form>
+    <GoogleAccess/>
+
   </AuthShell>;
 }
